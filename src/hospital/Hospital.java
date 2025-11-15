@@ -6,6 +6,10 @@ public class Hospital {
 		private ArrayList<Staff> staffList;
 	  private ArrayList<Patient> patientList;
 	  
+	  // INEDITT KOOO
+	  // ISA PANG EDITT
+	  
+	  
 	  public Hospital(String name){
 	    this.name = name;
 	    this.staffList = new ArrayList<>();

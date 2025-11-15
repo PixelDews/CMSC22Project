@@ -13,6 +13,10 @@ public class Patient {
 	  private static final String MALE = "M";
 	  private static final String FEMALE = "F";
 	  
+	  public void Testfunc() {
+		  System.out.print("HI!");
+	  }
+	  
 	  public Patient(String name, String dateOfBirth, String sex, String notes, String status){
 	    this.ID = "PAT-" + (++numOfPatients);
 	    this.name = name;

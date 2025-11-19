@@ -9,6 +9,7 @@ public class LabExam {
 	  private Staff physician;
 	  private Patient patient;
 	  private String status;
+	  private Hospital hospital;  // Add hospital field
 	  private ArrayList<Staff> staff;
 
 	  private static int numOfExams = 0;
@@ -26,12 +27,13 @@ public class LabExam {
 	  public static final String PCR = "PCR";
 	  public static final String XRAY = "X-Ray";
 	  
-	  LabExam(String type, Staff physician, Patient patient){
+	  public LabExam(String type, Staff physician, Patient patient){
 			this.id = "EXAM-" + (++numOfExams);
 			this.type=type;
 			this.physician = physician;
 			this.patient = patient;
 			this.status = LabExam.REQUESTED;
+			this.staff = new ArrayList<Staff>();
 	  }
 	  
 	  public String getID(){ return this.id; }
@@ -49,6 +51,17 @@ public class LabExam {
 
 	  public ArrayList<Staff> getStaff(){ return this.staff; }
 	  public void addStaff(Staff staff) {this.staff.add(staff);}
+
+	  public String getDate_Requested() {
+		return date_Requested;
+	}
+
+	  public void setDate_Requested(String date_Requested) {
+		  this.date_Requested = date_Requested;
+	  }
+
+	  public Hospital getHospital() {return hospital;}
+	  public void setHospital(Hospital hospital) {this.hospital = hospital;}
 
 
 }

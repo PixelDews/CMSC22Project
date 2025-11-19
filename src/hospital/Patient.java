@@ -9,7 +9,7 @@ public class Patient {
 	  private String sex;
 	  private String notes;  // TextArea notes.getText() returns a String
 	  private String status;  // getters and setters
-	  private ArrayList<LabExam> pendingTests;
+	  private ArrayList<LabExam> pendingExams;
 	  private Hospital hospital;
 	  
 	  private static int numOfPatients = 0;
@@ -28,14 +28,15 @@ public class Patient {
 	    this.dateOfBirth = dateOfBirth;
 	    this.sex = sex;
 	    this.status = Patient.NO_PENDING;
+	    this.pendingExams = new ArrayList<LabExam>();
 	  }
 	  
 	  public void orderTest(LabExam test) {
-		  this.addPendingTest(test);
+		  this.addPendingExam(test);
 		  this.setStatus(Patient.HAS_PENDING);
 		  test.setPatient(this);
 	  }
-			  
+	  
 	  // Setters and Getters
 	  public String getID(){ return this.id; }
 
@@ -54,8 +55,8 @@ public class Patient {
 	  public void setHospital(Hospital hospital) {this.hospital = hospital;}
 	  public Hospital getHospital(){ return this.hospital; }
 
-	  public ArrayList<LabExam> getPendingTests() {return pendingTests;}
-	  public void addPendingTest(LabExam test) {this.pendingTests.add(test);}
-	  public void removePendingTest(LabExam test) {this.pendingTests.remove(test);}
+	  public ArrayList<LabExam> getPendingExams() {return pendingExams;}
+	  public void addPendingExam(LabExam exam) {this.pendingExams.add(exam);}
+	  public void removePendingExam(LabExam exam) {this.pendingExams.remove(exam);}
 
 }

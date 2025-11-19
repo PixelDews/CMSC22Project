@@ -1,20 +1,23 @@
 package hospital;
+
 import java.util.ArrayList;
 
 public class LogBook {
+	
 	ArrayList<Log> logs;		 
 	
-	LogBook(){
+	public LogBook(){
 		this.logs = new ArrayList<>();
 	}
 	
-	public void addToLogbook(Log log){
-		logs.add(log);
-	}
+    public void addToLogbook(String author, String tag, String message, String timestamp){
+        Log logEntry = new Log(author, tag, message, timestamp);
+        logs.add(logEntry);
+    }
+    
 	
 	public ArrayList<Log> getLogs() {
 		return logs;
 	}
-	
 	
 }

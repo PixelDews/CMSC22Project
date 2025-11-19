@@ -1,6 +1,6 @@
 package utils;
-import java.util.ArrayList;
 
+import java.util.ArrayList;
 import hospital.*;
 
 public class Search {
@@ -145,7 +145,6 @@ public class Search {
 
 	        }
 	        
-
 	        if (matchAllKeywords) {
 	            if (allMatch) found.add(log);
 	        } else {

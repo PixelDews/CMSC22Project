@@ -28,10 +28,9 @@ public class Staff {
 	    this.status = Staff.INACTIVE;
 	  }
 	  
-	  public void assignTest(LabExam test) {
-		  this.setAssignment(test);
+	  public void assignExam(LabExam exam) {
+		  this.setAssignment(exam);
 		  this.setStatus(Staff.ACTIVE);
-		  test.addStaff(this);
 	  }
 	  
 	  //Helpers

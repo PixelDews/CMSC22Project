@@ -1,31 +1,39 @@
 package hospital;
 
 public class Log {
-  private String id;	
-  private String author;
-  private String tag;
-  private String message;
-  private String timestamp;		//May setters and getters each
+	String ID;	
+	String author;
+	String tag;
+	String message;
+	String timestamp;		//May setters and getters each
   
-  final static String SYSTEM = "System"; //If in case na system yung nag log and hindi user
-  private static int numOfLogs = 0;
+	private static int numOfLogs = 0;
+	
+	public final static String SYSTEM = "System"; //If in case na system yung nag log and hindi user
+	
+	public final static String PATIENT = "Patient";
+	public final static String STAFF = "Staff";
+	
+	Log(String author, String tag, String message, String timestamp){
+		this.ID = "LOG-" + (++numOfLogs);
+		this.author=author;
+	    this.tag=tag;
+	    this.message=message;
+	    this.timestamp=timestamp;
+	  }
+	
+	public String getID() {return ID;}
+	public void setID(String ID) {this.ID = ID;}
 
-  Log(String author, String tag, String message, String timestamp){
-	this.id = "LOG-" + (++numOfLogs);
-	this.author = author;
-	this.tag = tag;
-	this.message = message;
-	this.timestamp = timestamp;
-  }
+	public String getAuthor() {return author;}
+	public void setAuthor(String author) {this.author = author;}
 
-  // Setters and Getters
-  public String getID() {return id;}
-  
-  public String getAuthor() {return author;}
+	public String getTag() {return tag;}
+	public void setTag(String tag) {this.tag = tag;}
 
-  public String getTag() {return tag;}
-  
-  public String getMessage() {return message;}
-  
-  public String getTimestamp() {return timestamp;}
+	public String getMessage() {return message;}
+	public void setMessage(String message) {this.message = message;}
+
+	public String getTimestamp() {return timestamp;}
+	public void setTimestamp(String timestamp) {this.timestamp = timestamp;}
 }

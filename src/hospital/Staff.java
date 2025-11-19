@@ -2,9 +2,9 @@ package hospital;
 
 public class Staff {
 	  private String ID;	// Implement automated ID generation
-		private String name;
-		private String role;
-		private String status;
+	  private String name;
+	  private String role;
+	  private String status;
 	  private LabExam assignment;
 	  private Hospital hospital;
 	  
@@ -14,10 +14,10 @@ public class Staff {
 	  public static final String INACTIVE = "Inactive";
 	  
 	  public static final String MEDTECH = "MedTech";
-		public static final String PATHOLOGIST = "Pathologist";
-		public static final String PHLEBOTOMIST = "Phlebotomist";
-		public static final String CLERK = "Clerk";
-		public static final String OTHER = "Other";
+	  public static final String PATHOLOGIST = "Pathologist";
+	  public static final String PHLEBOTOMIST = "Phlebotomist";
+	  public static final String CLERK = "Clerk";
+	  public static final String OTHER = "Other";
 	  
 	  public Staff(String name, String role, String status){
 	    this.ID = "STF-" + (++numOfStaff);

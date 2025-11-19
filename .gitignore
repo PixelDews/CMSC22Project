@@ -4,6 +4,7 @@
 /build/
 /out/
 /bin/
+/bin1/
 /target/
 
 # ----------------------------
@@ -62,3 +63,4 @@ generated/
 *.zip
 *.tar.gz
 *.rar
+/bin1/

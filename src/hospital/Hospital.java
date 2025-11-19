@@ -20,58 +20,92 @@ public class Hospital {
     public void addStaff(Staff staff) {
         staffList.add(staff);
         staff.setHospital(this);
-        logAction("Staff Added", "STAFF", "Added staff: " + staff.getName(), getCurrentTimestamp());
+        logAction(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName(), getCurrentTimestamp());
     }
 
     public void deleteStaff(Staff staff) {
         if(staff.getStatus().equals(Staff.ACTIVE)) return;
         staffList.remove(staff);
-        logAction("Staff Deleted", "STAFF", "Deleted staff: " + staff.getName(), getCurrentTimestamp());
+        logAction(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName(), getCurrentTimestamp());
     }
 
     public void addPatient(Patient patient) {
         patientList.add(patient);
         patient.setHospital(this);
-        logAction("Patient Added", "PATIENT", "Added patient: " + patient.getName(), getCurrentTimestamp());
+        logAction(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName(), getCurrentTimestamp());
     }
 
     public void deletePatient(Patient patient) {
         // Check if the patient has any pending lab exams (i.e., status is not completed or cancelled)
         boolean hasPendingExams = false;
-        for (LabExam exam : patient.getPendingLabExams(patient)) {
-            if (!exam.getStatus().equals(LabExam.COMPLETED) && !exam.getStatus().equals(LabExam.CANCELLED)) {
+        for (LabExam exam : patient.getPendingExams()) {
+            if (!exam.getStatus().equals(LabExam.COMPLETED) || !exam.getStatus().equals(LabExam.CANCELLED)) {
                 hasPendingExams = true;
                 break;
             }
         }
+        
         if (hasPendingExams) {
             System.out.println("Cannot delete patient with pending exams.");
             return; // Don't delete if there are pending exams
         }
 
         patientList.remove(patient);
-        logAction("Patient Deleted", "PATIENT", "Deleted patient: " + patient.getName(), getCurrentTimestamp());
+        logAction(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName(), getCurrentTimestamp());
     }
     
-    public void addLabExam(LabExam labExam) {
+
+    public LabExam requestLabExam(String type, Staff physician, Patient patient) {
+    	LabExam labExam = new LabExam(type, physician, patient);
+    	labExam.setDate_Requested(getCurrentTimestamp());
+        labExam.setHospital(this);
         labExams.add(labExam);
-        labExam.setHospital(this);  //set the exam with this hospital
+        return labExam;
     }
-
-    public ArrayList<LabExam> getAllLabExams() {
-        return this.labExams;  //return all lab exams
+    
+    public void orderLabExam(LabExam labExam) {
+    	for(LabExam exam: this.labExams) {
+    		if(labExam == exam) {
+    			exam.setStatus(LabExam.ORDERED);
+    			exam.getPatient().addPendingExam(labExam);
+    			return;
+    		}
+    	}
     }
+    
+    public void assignLabExam(LabExam labExam, ArrayList<Staff> staff) {
+    	
+    	for(LabExam exam: this.labExams) {
+    		if(labExam == exam) {
+    			exam.setStatus(LabExam.IN_PROGRESS);
+    	    	for(Staff s: staff) {
+    	    		s.assignExam(exam);
+    	    		exam.addStaff(s);
+    	    	}
+    		}
+    	}
+    }
+    
+    public void completeLabExam(LabExam labExam) {
+    	for(LabExam exam: this.labExams) {
+    		if(labExam == exam) {
+    			exam.setStatus(LabExam.COMPLETED);
+    			exam.getPatient().removePendingExam(labExam);
+    		}
+    	}
+    }
+    
 
+    public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
+    
 
     public void logAction(String action, String tag, String message, String timestamp) {
         logBook.addToLogbook(action, tag, message, timestamp);
     }
 
-    public String getCurrentTimestamp() {
-        return java.time.LocalDateTime.now().toString();
-    }
+    
+    public String getCurrentTimestamp() {return java.time.LocalDateTime.now().toString();}
+	public ArrayList<Staff> getStaffList() {return this.staffList;}
+	public String getName() {return name;}
 
-	public ArrayList<Staff> getStaffList() {
-		return this.staffList;
-	}
 }

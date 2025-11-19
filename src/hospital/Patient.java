@@ -1,49 +1,61 @@
 package hospital;
 
+import java.util.ArrayList;
+
 public class Patient {
-	  private String ID;	// Implement automated ID generation
+	  private String id;	// Implement automated ID generation
 	  private String name;
 	  private String dateOfBirth;  // DatePicker dob.getValue() feeds LocalDate dateOfBirth. use dateOfBirth.toString() to get equivalent String
 	  private String sex;
 	  private String notes;  // TextArea notes.getText() returns a String
 	  private String status;  // getters and setters
+	  private ArrayList<LabExam> pendingTests;
 	  private Hospital hospital;
+	  
 	  private static int numOfPatients = 0;
 	  
-	  private static final String MALE = "M";
-	  private static final String FEMALE = "F";
+	  // STATUS
+	  public static final String HAS_PENDING = "Has Pending Lab Tests";
+	  public static final String  NO_PENDING  = "No Pending Lab Tests";
+
+	  // SEX
+	  public static final String MALE = "M";
+	  public static final String FEMALE = "F";
 	  
-	  public void Testfunc() {
-		  System.out.print("HI!");
-	  }
-	  
-	  public Patient(String name, String dateOfBirth, String sex, String notes, String status){
-	    this.ID = "PAT-" + (++numOfPatients);
+	  public Patient(String name, String dateOfBirth, String sex){
+	    this.id = "PAT-" + (++numOfPatients);
 	    this.name = name;
 	    this.dateOfBirth = dateOfBirth;
 	    this.sex = sex;
-	    this.notes = notes;
-	    this.status = status;
+	    this.status = Patient.NO_PENDING;
 	  }
 	  
-	  public void updatePatient(String notes, String status){
-	    setNotes(notes);
-	    setStatus(status);
+	  public void orderTest(LabExam test) {
+		  this.addPendingTest(test);
+		  this.setStatus(Patient.HAS_PENDING);
+		  test.setPatient(this);
 	  }
-		
-	  public String getID(){ return this.ID; }
-	  public String getName(){ return this.name; }
-	  public String getDateOfBirth(){ return this.dateOfBirth; }
-	  public String getSex(){ return this.sex; }
-	  public String getNotes(){ return this.notes; }
-	  public String getStatus(){ return this.status; }
-	  public Hospital getHospital(){ return this.hospital; }
-	  
-	  public void setNotes(String notes){ this.notes = notes; }
-	  public void setStatus(String status){ this.status = status; }
+			  
+	  // Setters and Getters
+	  public String getID(){ return this.id; }
 
-	  public void setHospital(Hospital hospital2) {
-		// TODO Auto-generated method stub
-		
-	  }
+	  public String getName(){ return this.name; }
+
+	  public String getDateOfBirth(){ return this.dateOfBirth; }
+	  
+	  public String getSex(){ return this.sex; }
+
+	  public void setNotes(String notes){ this.notes = notes; }
+	  public String getNotes(){ return this.notes; }
+
+	  public void setStatus(String status){ this.status = status; }
+	  public String getStatus(){ return this.status; }
+
+	  public void setHospital(Hospital hospital) {this.hospital = hospital;}
+	  public Hospital getHospital(){ return this.hospital; }
+
+	  public ArrayList<LabExam> getPendingTests() {return pendingTests;}
+	  public void addPendingTest(LabExam test) {this.pendingTests.add(test);}
+	  public void removePendingTest(LabExam test) {this.pendingTests.remove(test);}
+
 }

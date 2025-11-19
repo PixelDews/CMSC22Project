@@ -8,9 +8,10 @@ public class Log {
   private String timestamp;		//May setters and getters each
   
   final static String SYSTEM = "System"; //If in case na system yung nag log and hindi user
-	  
-  Log(String id, String author, String tag, String message, String timestamp){
-	this.id = id;
+  private static int numOfLogs = 0;
+
+  Log(String author, String tag, String message, String timestamp){
+	this.id = "LOG-" + (++numOfLogs);
 	this.author = author;
 	this.tag = tag;
 	this.message = message;

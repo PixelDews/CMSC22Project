@@ -5,14 +5,7 @@ import hospital.*;
 
 public class Search {
 
-	  // LOGBOOK SEARCH FIELDS
-	  public static final String BY_ID = "by id";
-	  public static final String BY_TIMESTAMP = "by timestamp";
-	  public static final String BY_AUTHOR = "by author";
-	  public static final String BY_MESSAGE = "by message";
-	  public static final String BY_TAG = "by tag";
-	      
-		// Search staff regardless of field
+	// Search staff regardless of field
 	  public static ArrayList<Staff> searchAllStaff(String query, ArrayList<Staff> data){
 	    
 		ArrayList<Staff> found = new ArrayList<Staff>();

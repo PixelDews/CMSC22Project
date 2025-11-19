@@ -11,6 +11,8 @@ public class LabExam {
 	  private String status;
 	  private ArrayList<Staff> staff;
 
+	  private static int numOfExams = 0;
+	  
 	  public static final String REQUESTED = "Requested";
 	  public static final String ORDERED = "Ordered";
 	  public static final String IN_PROGRESS = "In-progress";
@@ -23,6 +25,14 @@ public class LabExam {
 	  public static final String LIPID_PROFILE = "Lipid Profile";
 	  public static final String PCR = "PCR";
 	  public static final String XRAY = "X-Ray";
+	  
+	  LabExam(String type, Staff physician, Patient patient){
+			this.id = "EXAM-" + (++numOfExams);
+			this.type=type;
+			this.physician = physician;
+			this.patient = patient;
+			this.status = LabExam.REQUESTED;
+	  }
 	  
 	  public String getID(){ return this.id; }
 	  public String getType(){ return this.type; }

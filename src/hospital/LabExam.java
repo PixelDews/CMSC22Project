@@ -8,6 +8,7 @@ public class LabExam {
 	  private Staff orderingPhysician;
 	  private ArrayList<Staff> performingStaffs = new ArrayList<Staff>();
 	  private String status;
+	  private Hospital hospital;  // Add hospital field
 	  
 	  public static final String ORDERED = "Ordered";
 	  public static final String IN_PROGRESS = "In-progress";
@@ -26,5 +27,9 @@ public class LabExam {
 	  public String getDate(){ return this.date; }
 	  public Staff getOrderingPhysician(){ return this.orderingPhysician; }
 	  public ArrayList<Staff> getPerformingStaffs(){ return this.performingStaffs; }
-
+	  public String getStatus() { return this.status; }
+	  public Hospital getHospital() { return this.hospital; }
+	  public void setHospital(Hospital hospital) { this.hospital = hospital; }
+	  public void setStatus(String status) { this.status = status; }
+	  public void setOrderingPhysician (Staff staff) { this.orderingPhysician = staff; }
 }

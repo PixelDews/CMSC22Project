@@ -1,5 +1,7 @@
 package hospital;
 
+import java.util.ArrayList;
+
 public class Patient {
 	  private String ID;	// Implement automated ID generation
 	  private String name;
@@ -10,8 +12,8 @@ public class Patient {
 	  private Hospital hospital;
 	  private static int numOfPatients = 0;
 	  
-	  private static final String MALE = "M";
-	  private static final String FEMALE = "F";
+	  public static final String MALE = "M";
+	  public static final String FEMALE = "F";
 	  
 	  public void Testfunc() {
 		  System.out.print("HI!");
@@ -42,8 +44,23 @@ public class Patient {
 	  public void setNotes(String notes){ this.notes = notes; }
 	  public void setStatus(String status){ this.status = status; }
 
-	  public void setHospital(Hospital hospital2) {
+	  public void setHospital(Hospital hospital) {
 		// TODO Auto-generated method stub
-		
+		  this.hospital = hospital;
+	
 	  }
+	  
+	  public ArrayList<LabExam> getPendingLabExams(Patient patient) {
+		    ArrayList<LabExam> pendingExams = new ArrayList<>();
+		    
+		    // Get all lab exams from hospital
+		    for (LabExam exam : patient.getHospital().getAllLabExams()) {
+		        // Check if this exam is ordered for the current patient
+		        if (exam.getOrderingPhysician() != null && exam.getOrderingPhysician().getHospital() == this.hospital &&  exam.getStatus().equals(LabExam.ORDERED)) {
+		            pendingExams.add(exam);
+		        }
+		    }
+		    return pendingExams;
+		}
+
 }

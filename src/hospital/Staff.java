@@ -37,6 +37,7 @@ public class Staff {
 	  public String getName(){ return this.name; }
 	  public String getRole(){ return this.role; }
 	  public String getStatus(){ return status; }
+	  public Hospital getHospital() { return this.hospital; }
 	  
 	  //Setters
 	  public void setRole(String role){ this.role = role; }

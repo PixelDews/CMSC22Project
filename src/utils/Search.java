@@ -13,7 +13,7 @@ public class Search {
 	  public static final String BY_TAG = "by tag";
 	      
 		// Search staff regardless of field
-	  public ArrayList<Staff> searchAllStaff(String query, ArrayList<Staff> data){
+	  public static ArrayList<Staff> searchAllStaff(String query, ArrayList<Staff> data){
 	    
 		ArrayList<Staff> found = new ArrayList<Staff>();
 		  
@@ -30,7 +30,7 @@ public class Search {
 	  }
 	   
 	  // Search patients regardless of field
-	  public ArrayList<Patient> searchAllPatients(String query, ArrayList<Patient> data){
+	  public static ArrayList<Patient> searchAllPatients(String query, ArrayList<Patient> data){
 		ArrayList<Patient> found = new ArrayList<Patient>();
 		  
 		for(Patient patient: data) {
@@ -47,7 +47,7 @@ public class Search {
 	  }
 	  
 	  // Search logs regardless of field
-	  public ArrayList<Log> searchAllLogs(String query, ArrayList<Log> data){
+	  public static ArrayList<Log> searchAllLogs(String query, ArrayList<Log> data){
 	    
 		ArrayList<Log> found = new ArrayList<Log>();
 
@@ -67,7 +67,7 @@ public class Search {
 	  // Filter logs given a field
 	  // If match all keywords is true, kahit hindi pasok sa fields, ididisplay mo parin, else, magiging strict sa keywords
 	  
-	  public ArrayList<Log> filterLogsByFields(String keyword, String author, String tag, String timeStamp, boolean matchAllKeywords, ArrayList<Log> data)
+	  public static ArrayList<Log> filterLogsByFields(String keyword, String author, String tag, String timeStamp, boolean matchAllKeywords, ArrayList<Log> data)
 	  {
 		ArrayList<Log> found = new ArrayList<Log>();
 		

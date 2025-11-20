@@ -55,8 +55,9 @@ public class Staff {
 	  public void setHospital(Hospital hospital){ this.hospital = hospital; }
 	  public Hospital getHospital() {return this.hospital;}
 	  
+	  // UPDATES HERE
+	  public void setName(String name) { this.name = name; }
+	  public void setRole(String role) { this.role = role; }
 
-
-	  
 
 }

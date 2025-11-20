@@ -4,7 +4,7 @@ module CMSC22Project {
     requires javafx.controls;
     // maybe FXML
     requires javafx.fxml;
-	requires javafx.graphics;
+    requires transitive javafx.graphics; // make Stage accessible
     // packages visible outside the module
     exports hospital;
     exports ui;

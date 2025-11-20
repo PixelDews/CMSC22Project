@@ -3,14 +3,9 @@ package ui;
 import java.util.ArrayList;
 
 import hospital.*;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
 import utils.Search;
 
-public class Main extends Application {
+public class Main {
     public static void main(String[] args) {
         
         LogBook logBook = new LogBook();

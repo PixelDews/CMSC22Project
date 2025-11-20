@@ -35,8 +35,7 @@ public class Main {
         hospital.orderLabExam(exam1);
         
         // assigned but not completed
-        ArrayList<Staff> toBeAssigned = new ArrayList<>(Arrays.asList(medTech, clerk));
-        hospital.assignLabExam(exam1, toBeAssigned);
+        hospital.assignLabExam(exam1, clerk);
                 
         // Check pending exams for patient1
         ArrayList<LabExam> pendingExams = patient1.getPendingExams();

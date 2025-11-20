@@ -19,8 +19,7 @@ public class MainApp extends Application {
 		{		
 			
 			AppTab appTab = new AppTab();
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/logbook_scene.fxml"));
-            BorderPane root = loader.load();
+            BorderPane root = new BorderPane();
             root.setTop(appTab);
             
             Scene scene = new Scene(root);

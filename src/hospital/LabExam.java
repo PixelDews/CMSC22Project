@@ -21,6 +21,14 @@ public class LabExam {
 	  public static final String PCR = "PCR";
 	  public static final String XRAY = "X-Ray";
 	  
+	  //constructor
+	  public LabExam(String ID,String testType,String date,Staff orderingPhysician){
+		  this.ID = ID;
+		  this.testType = testType;
+		  this.date = date;
+		  this.orderingPhysician = orderingPhysician;
+	  }
+	  
 	  public String getID(){ return this.ID; }
 	  public String getTestType(){ return this.testType; }
 	  public String getDate(){ return this.date; }

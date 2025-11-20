@@ -73,15 +73,14 @@ public class Hospital {
     	}
     }
     
-    public void assignLabExam(LabExam labExam, ArrayList<Staff> staff) {
+    public void assignLabExam(LabExam labExam, Staff staff) {
     	
     	for(LabExam exam: this.labExams) {
     		if(labExam == exam) {
     			exam.setStatus(LabExam.IN_PROGRESS);
-    	    	for(Staff s: staff) {
-    	    		s.assignExam(exam);
-    	    		exam.addStaff(s);
-    	    	}
+    			staff.setAssignment(labExam);
+    			staff.setStatus(Staff.ACTIVE);
+    	    	exam.setStaff(staff);
     		}
     	}
     }
@@ -91,6 +90,10 @@ public class Hospital {
     		if(labExam == exam) {
     			exam.setStatus(LabExam.COMPLETED);
     			exam.getPatient().removePendingExam(labExam);
+    			exam.getStaff().setAssignment(null);
+    			exam.getStaff().setStatus(Staff.INACTIVE);
+    			exam.setStaff(null);
+    			exam.setPhysician(null);
     		}
     	}
     }

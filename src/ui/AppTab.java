@@ -11,11 +11,13 @@ public class AppTab extends TabPane {
 
 	AppTab(){
 		FXMLLoader logbookLoader = new FXMLLoader(getClass().getResource("/logbook_scene.fxml"));
-		FXMLLoader patientLoader = new FXMLLoader(getClass().getResource("/patientsfxml.fxml"));
+		FXMLLoader patientLoader = new FXMLLoader(getClass().getResource("/patients_scene.fxml"));
+		FXMLLoader staffLoader = new FXMLLoader(getClass().getResource("/staff_scene.fxml"));
 
 	    try {
 		    Node logbookRoot = logbookLoader.load();
 		    Node patientRoot = patientLoader.load();
+		    Node staffRoot = staffLoader.load();
 		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");
@@ -25,6 +27,7 @@ public class AppTab extends TabPane {
 
 		    tabLogbook.setContent(logbookRoot);
 		    tabPatient.setContent(patientRoot);
+		    tabStaff.setContent(staffRoot);
 		    
 		    tabStaff.setClosable(false);
 		    tabPatient.setClosable(false);
@@ -32,7 +35,6 @@ public class AppTab extends TabPane {
 		    tabLabReqs.setClosable(false);
 		    tabLogbook.setClosable(false);
 		    
-		    tabStaff.setContent(getClip());
 
 		    // Create toolbar and add buttons
 		    this.getTabs().addAll(tabStaff, tabPatient, tabLabExs, tabLabReqs, tabLogbook);

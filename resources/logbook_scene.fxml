@@ -20,10 +20,11 @@
          <children>
             <TableView prefHeight="523.0" prefWidth="675.0">
               <columns>
+                  <TableColumn prefWidth="75.0" text="ID" />
                 <TableColumn prefWidth="126.39998531341553" text="Timestamp" />
                 <TableColumn prefWidth="96.79995727539062" text="Author" />
                   <TableColumn prefWidth="89.60005187988281" text="Tag" />
-                  <TableColumn prefWidth="359.20000610351565" text="Message" />
+                  <TableColumn prefWidth="283.9999938964844" text="Message" />
               </columns>
                <VBox.margin>
                   <Insets bottom="5.0" left="5.0" top="5.0" />

@@ -16,64 +16,100 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <VBox prefHeight="600.0" prefWidth="900.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="600.0" prefWidth="1089.0" BorderPane.alignment="CENTER">
          <children>
-            <VBox prefHeight="200.0" prefWidth="100.0">
+            <TableView prefHeight="523.0" prefWidth="675.0">
+              <columns>
+                <TableColumn prefWidth="126.39998531341553" text="Timestamp" />
+                <TableColumn prefWidth="96.79995727539062" text="Author" />
+                  <TableColumn prefWidth="89.60005187988281" text="Tag" />
+                  <TableColumn prefWidth="359.20000610351565" text="Message" />
+              </columns>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="5.0" top="5.0" />
+               </VBox.margin>
+            </TableView>
+            <HBox prefHeight="38.0" prefWidth="700.0" spacing="5.0">
                <children>
-                  <HBox prefHeight="36.0" prefWidth="900.0" spacing="5.0">
-                     <children>
-                        <Label text="Author:" />
-                        <TextField prefHeight="26.0" prefWidth="167.0" />
-                        <Label text="Tag:" />
-                        <TextField prefHeight="26.0" prefWidth="167.0" />
-                        <Button mnemonicParsing="false" text="Append Entry" />
-                        <Button mnemonicParsing="false" text="Clear" />
-                     </children>
-                     <padding>
-                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                     </padding>
-                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
-                     <children>
-                        <Label text="Message" />
-                        <TextArea prefHeight="200.0" prefWidth="200.0" promptText="Message" />
-                     </children>
-                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                     </VBox.margin>
-                  </VBox>
-               </children>
-            </VBox>
-            <HBox prefHeight="59.0" prefWidth="900.0" spacing="5.0">
-               <children>
-                  <Label text="Filter:" />
-                  <TextField prefHeight="26.0" prefWidth="164.0" />
-                  <ComboBox prefHeight="26.0" prefWidth="118.0" promptText="Author" />
-                  <ComboBox prefHeight="26.0" prefWidth="114.0" promptText="Tag" />
-                  <DatePicker />
-                  <CheckBox mnemonicParsing="false" text="Match Keywords" />
-                  <Button mnemonicParsing="false" text="Apply" />
-                  <Button mnemonicParsing="false" text="Reset" />
+                  <Label text="Filter:" translateY="5.0" />
+                  <TextField prefHeight="26.0" prefWidth="161.0" promptText="keyword(s)" />
+                  <ComboBox prefHeight="26.0" prefWidth="136.0" promptText="Author" />
+                  <ComboBox prefHeight="26.0" prefWidth="133.0" promptText="Tag" />
+                  <DatePicker prefHeight="26.0" prefWidth="180.0" />
                </children>
                <VBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </VBox.margin>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
             </HBox>
-            <TableView>
-              <columns>
-                <TableColumn prefWidth="228.00002443790436" resizable="false" text="Timestamp" />
-                <TableColumn prefWidth="150.39996337890625" resizable="false" text="Author" />
-                  <TableColumn prefWidth="88.0" resizable="false" text="Tag" />
-                  <TableColumn minWidth="0.0" prefWidth="436.7999572753906" resizable="false" text="Message" />
-              </columns>
-            </TableView>
+            <HBox prefHeight="37.0" prefWidth="690.0" spacing="10.0">
+               <children>
+                  <HBox prefHeight="26.0" prefWidth="449.0" spacing="10.0">
+                     <children>
+                        <CheckBox mnemonicParsing="false" text="Match All Keywords" />
+                        <Button mnemonicParsing="false" text="Apply" />
+                        <Button mnemonicParsing="false" text="Reset" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="BASELINE_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="Export as CSV" />
+                        <Button mnemonicParsing="false" text="Export as TXT" />
+                     </children>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </HBox>
          </children>
-         <BorderPane.margin>
-            <Insets />
-         </BorderPane.margin>
       </VBox>
    </center>
+   <right>
+      <VBox prefHeight="590.0" prefWidth="212.0" spacing="30.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox>
+               <children>
+                  <Label text="Author:" />
+                  <TextField />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Label text="Tag:" />
+                  <TextField />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Label text="Message:" />
+                  <TextArea prefHeight="92.0" prefWidth="191.0" />
+               </children>
+            </VBox>
+            <HBox prefHeight="40.0" prefWidth="177.0" spacing="5.0">
+               <children>
+                  <Button mnemonicParsing="false" text="Append Entry" />
+                  <Button mnemonicParsing="false" text="Clear" />
+               </children>
+               <padding>
+                  <Insets bottom="5.0" right="5.0" top="5.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="5.0" right="5.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="20.0" left="5.0" right="5.0" top="30.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+         </padding>
+      </VBox>
+   </right>
 </BorderPane>

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import hospital.*;
 import utils.Search;
 
-public class Main {
+public class Test {
     public static void main(String[] args) {
         
         LogBook logBook = new LogBook();

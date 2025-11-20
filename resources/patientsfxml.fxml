@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Text?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
    <left>
       <TableView prefHeight="550.0" prefWidth="674.0" BorderPane.alignment="CENTER">
@@ -56,6 +55,7 @@
             <Button layoutX="12.0" layoutY="378.0" mnemonicParsing="false" text="Add" />
             <Button layoutX="61.0" layoutY="378.0" mnemonicParsing="false" text="Update" />
             <Button layoutX="129.0" layoutY="378.0" mnemonicParsing="false" text="Delete" />
+            <Text layoutX="44.0" layoutY="452.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name:" />
          </children>
       </AnchorPane>
    </right>

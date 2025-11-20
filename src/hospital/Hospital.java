@@ -1,44 +1,111 @@
 package hospital;
+
 import java.util.ArrayList;
 
 public class Hospital {
-	  private String name;
-		private ArrayList<Staff> staffList;
-	  private ArrayList<Patient> patientList;
-	  
-	  // INEDITT KOOO
-	  // ISA PANG EDITT
-	  
-	  
-	  //dev lang to
-	  
-	  public Hospital(String name){
-	    this.name = name;
-	    this.staffList = new ArrayList<>();
-	    this.patientList = new ArrayList<>();
-	  }
-	  
-	  public void addStaff(Staff staff){
-	    staffList.add(staff);
-	    staff.setHospital(this);
-	    // Log
-	  }
-	  
-	  public void deleteStaff(Staff staff){
-	    if(staff.getStatus() == Staff.ACTIVE) return;
-	    staffList.remove(staff);
-	    // Log
-	  }
-	  
-	  public void addPatient(Patient patient){
-	    patientList.add(patient);
-	    patient.setHospital(this);
-	    // Log
-	  }
-	  
-	  public void deletePatient(Patient patient){
-	    // Check if Patient has pending lab tests
-	    // Log
-	  }
+    private String name;
+    private ArrayList<Staff> staffList;
+    private ArrayList<Patient> patientList;
+    private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
+    private LogBook logBook; // Add LogBook to manage logs
+
+    public Hospital(String name, LogBook logBook) {
+        this.name = name;
+        this.staffList = new ArrayList<>();
+        this.patientList = new ArrayList<>();
+        this.logBook = logBook; // Initialize LogBook
+        this.labExams = new ArrayList<>();  // Initialize the labExams list
+    }
+
+    public void addStaff(Staff staff) {
+        staffList.add(staff);
+        staff.setHospital(this);
+        logAction(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName(), getCurrentTimestamp());
+    }
+
+    public void deleteStaff(Staff staff) {
+        if(staff.getStatus().equals(Staff.ACTIVE)) return;
+        staffList.remove(staff);
+        logAction(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName(), getCurrentTimestamp());
+    }
+
+    public void addPatient(Patient patient) {
+        patientList.add(patient);
+        patient.setHospital(this);
+        logAction(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName(), getCurrentTimestamp());
+    }
+
+    public void deletePatient(Patient patient) {
+        // Check if the patient has any pending lab exams (i.e., status is not completed or cancelled)
+        boolean hasPendingExams = false;
+        for (LabExam exam : patient.getPendingExams()) {
+            if (!exam.getStatus().equals(LabExam.COMPLETED) || !exam.getStatus().equals(LabExam.CANCELLED)) {
+                hasPendingExams = true;
+                break;
+            }
+        }
+        
+        if (hasPendingExams) {
+            System.out.println("Cannot delete patient with pending exams.");
+            return; // Don't delete if there are pending exams
+        }
+
+        patientList.remove(patient);
+        logAction(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName(), getCurrentTimestamp());
+    }
+    
+
+    public LabExam requestLabExam(String type, Staff physician, Patient patient) {
+    	LabExam labExam = new LabExam(type, physician, patient);
+    	labExam.setDate_Requested(getCurrentTimestamp());
+        labExam.setHospital(this);
+        labExams.add(labExam);
+        return labExam;
+    }
+    
+    public void orderLabExam(LabExam labExam) {
+    	for(LabExam exam: this.labExams) {
+    		if(labExam == exam) {
+    			exam.setStatus(LabExam.ORDERED);
+    			exam.getPatient().addPendingExam(labExam);
+    			return;
+    		}
+    	}
+    }
+    
+    public void assignLabExam(LabExam labExam, ArrayList<Staff> staff) {
+    	
+    	for(LabExam exam: this.labExams) {
+    		if(labExam == exam) {
+    			exam.setStatus(LabExam.IN_PROGRESS);
+    	    	for(Staff s: staff) {
+    	    		s.assignExam(exam);
+    	    		exam.addStaff(s);
+    	    	}
+    		}
+    	}
+    }
+    
+    public void completeLabExam(LabExam labExam) {
+    	for(LabExam exam: this.labExams) {
+    		if(labExam == exam) {
+    			exam.setStatus(LabExam.COMPLETED);
+    			exam.getPatient().removePendingExam(labExam);
+    		}
+    	}
+    }
+    
+
+    public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
+    
+
+    public void logAction(String action, String tag, String message, String timestamp) {
+        logBook.addToLogbook(action, tag, message, timestamp);
+    }
+
+    
+    public String getCurrentTimestamp() {return java.time.LocalDateTime.now().toString();}
+	public ArrayList<Staff> getStaffList() {return this.staffList;}
+	public String getName() {return name;}
 
 }

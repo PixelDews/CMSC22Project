@@ -1,5 +1,3 @@
-
-
 module CMSC22Project {
     requires javafx.controls;
     // maybe FXML

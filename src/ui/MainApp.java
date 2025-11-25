@@ -3,7 +3,11 @@ package ui;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
+
 import hospital.Hospital;
+import hospital.Log;
 import hospital.LogBook;
 import javafx.application.*;
 
@@ -45,5 +49,5 @@ public class MainApp extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
+    
 }

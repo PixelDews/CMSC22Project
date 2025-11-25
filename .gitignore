@@ -6,6 +6,7 @@
 /bin/
 /bin1/
 /target/
+bin/
 
 # ----------------------------
 # Gradle Wrapper & Caches

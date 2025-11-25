@@ -1,12 +1,6 @@
 package ui;
 
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.ToolBar;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import javafx.application.*;
@@ -26,9 +20,9 @@ public class MainApp extends Application {
             scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
 
             primaryStage.setScene(scene);
-            primaryStage.sizeToScene();        // Make window fit scene
+            primaryStage.sizeToScene(); 
             primaryStage.setResizable(false);
-            primaryStage.centerOnScreen();     // Center the window on the screen
+            primaryStage.centerOnScreen(); 
             primaryStage.show();
 
 		}

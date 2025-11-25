@@ -6,27 +6,29 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.StaffScene">
    <left>
-      <TableView prefHeight="600.0" prefWidth="577.0" BorderPane.alignment="CENTER">
-        <columns>
-          <TableColumn prefWidth="31.20001184940338" text="ID" />
-          <TableColumn prefWidth="256.7999801635742" text="Name" />
-            <TableColumn prefWidth="111.20004272460938" text="Role" />
-            <TableColumn prefWidth="175.9999938964844" text="Status" />
-        </columns>
-      </TableView>
+      <TableView fx:id="staffTable" prefHeight="600.0" prefWidth="577.0" BorderPane.alignment="CENTER">
+		  <columns>
+		    <TableColumn fx:id="idCol"     prefWidth="31.2"  text="ID" />
+		    <TableColumn fx:id="nameCol"   prefWidth="256.8" text="Name" />
+		    <TableColumn fx:id="roleCol"   prefWidth="111.2" text="Role" />
+		    <TableColumn fx:id="statusCol" prefWidth="176.0" text="Status" />
+		  </columns>
+		</TableView>
    </left>
    <top>
       <AnchorPane prefHeight="50.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="14.0" layoutY="16.0" text="Find:" />
-            <Button layoutX="470.0" layoutY="11.0" mnemonicParsing="false" text="Search" />
-            <Button layoutX="531.0" layoutY="11.0" mnemonicParsing="false" text="Reset" />
-            <TextField layoutX="48.0" layoutY="11.0" prefHeight="26.0" prefWidth="412.0" />
+            <TextField fx:id="findField" layoutX="50.0" layoutY="11.0" prefHeight="26.0" prefWidth="412.0" promptText="Search name/role/status" />
+			<Button fx:id="searchButton" layoutX="470.0" layoutY="11.0" mnemonicParsing="false" text="Search" />
+			<Button fx:id="resetButton" layoutX="531.0" layoutY="11.0" mnemonicParsing="false" text="Reset" />
          </children>
       </AnchorPane>
    </top>
@@ -34,14 +36,19 @@
       <AnchorPane prefHeight="600.0" prefWidth="355.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="18.0" layoutY="182.0" text="Name:" />
+            <TextField fx:id="nameField" layoutX="18.0" layoutY="207.0" prefHeight="26.0" prefWidth="285.0" promptText="Enter name..." />
             <Label layoutX="18.0" layoutY="252.0" text="Role:" />
-            <ComboBox layoutX="62.0" layoutY="248.0" prefWidth="150.0" promptText="Select role..." />
+            <ComboBox fx:id="roleCombo" layoutX="62.0" layoutY="248.0" prefWidth="150.0" promptText="Select role..." />
             <Label layoutX="18.0" layoutY="295.0" text="Status:" />
-            <ComboBox layoutX="62.0" layoutY="291.0" prefWidth="150.0" promptText="Select status..." />
-            <Button layoutX="32.0" layoutY="344.0" mnemonicParsing="false" text="Add" />
-            <Button layoutX="78.0" layoutY="344.0" mnemonicParsing="false" text="Update Selected" />
-            <Button layoutX="190.0" layoutY="344.0" mnemonicParsing="false" text="Delete Selected" />
-            <TextField layoutX="18.0" layoutY="208.0" prefHeight="26.0" prefWidth="289.0" />
+            <ComboBox  fx:id="statusCombo" layoutX="62.0" layoutY="291.0" prefWidth="150.0" promptText="Select status..." />
+            <Button fx:id="addButton" layoutX="32.0" layoutY="344.0" mnemonicParsing="false" text="Add" />
+            <Button fx:id="updateButton" layoutX="78.0" layoutY="344.0" mnemonicParsing="false" text="Update Selected" />
+            <Button fx:id="deleteButton" layoutX="190.0" layoutY="344.0" mnemonicParsing="false" text="Delete Selected" />
+            <ImageView fx:id="imageView" fitHeight="158.0" fitWidth="212.0" layoutX="50.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@download.png" />
+               </image>
+            </ImageView>
          </children>
       </AnchorPane>
    </right>

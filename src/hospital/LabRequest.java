@@ -13,6 +13,7 @@ public class LabRequest {
     private LocalDateTime timestamp; //When the request was created
     private String remarks;          //Notes or comments
 
+    
     //Constructors
     public LabRequest(String requestId, String patientId, String examType, String orderingPhysician) {
         this.requestId = requestId;

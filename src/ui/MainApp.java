@@ -3,11 +3,13 @@ package ui;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import hospital.Hospital;
+import hospital.LogBook;
 import javafx.application.*;
 
 public class MainApp extends Application {
 	
-    	
+	@Override
 	public void start(Stage primaryStage) {
 		try
 		{		
@@ -16,9 +18,17 @@ public class MainApp extends Application {
             BorderPane root = new BorderPane();
             root.setTop(appTab);
             
+            StaffScene staffController = appTab.getStaffController();
+            
             Scene scene = new Scene(root);
             scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
 
+            LogBook logBook = new LogBook();
+            Hospital hospital = new Hospital("Mylah's Hospital", logBook);
+            
+            staffController.setHospital(hospital);
+            
+            primaryStage.setTitle("Hospital Laboratory Logger");
             primaryStage.setScene(scene);
             primaryStage.sizeToScene(); 
             primaryStage.setResizable(false);
@@ -32,6 +42,8 @@ public class MainApp extends Application {
 		}
 	}
 
- 
+    public static void main(String[] args) {
+        launch(args);
+    }
 
 }

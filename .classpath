@@ -7,6 +7,7 @@
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
+<<<<<<< HEAD
 	<classpathentry kind="lib" path="C:/Users/Jericho Russ/Downloads/openjfx-25.0.1_windows-x64_bin-sdk/javafx-sdk-25.0.1/lib/javafx.graphics.jar">
 		<attributes>
 			<attribute name="module" value="true"/>
@@ -63,6 +64,9 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/JavaFX25">
+=======
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/JavaFX21">
+>>>>>>> 5c447e269e13749b769e151c1473ba466683ceac
 		<attributes>
 			<attribute name="module" value="true"/>
 		</attributes>

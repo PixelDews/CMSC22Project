@@ -1,6 +1,5 @@
 package hospital;
 
-import java.util.ArrayList;
 
 public class LabExam {
 	  private String id;	// Implement automated ID generation

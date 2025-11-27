@@ -29,7 +29,6 @@ public class PatientScene {
     @FXML private TextArea notesArea;
 
     @FXML private TextField searchField;
-    @FXML private Button searchButton;
     @FXML private Button resetButton;
 
     @FXML private Button addButton;
@@ -73,7 +72,6 @@ public class PatientScene {
         addButton.setOnAction(e -> addPatient());
         updateButton.setOnAction(e -> updatePatient());
         deleteButton.setOnAction(e -> deletePatient());
-        searchButton.setOnAction(e -> searchPatient());
         resetButton.setOnAction(e -> { searchField.clear(); refreshTable(); });
         searchField.setOnAction(e -> searchPatient()); 	// Press Enter to search
         nameField.setOnAction(e -> addPatient()); 		// Press Enter to add

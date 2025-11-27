@@ -9,7 +9,15 @@ public class Hospital {
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
 
-    public Hospital(String name, LogBook logBook) {
+    public LogBook getLogBook() {
+		return logBook;
+	}
+
+	public void setLogBook(LogBook logBook) {
+		this.logBook = logBook;
+	}
+
+	public Hospital(String name, LogBook logBook) {
         this.name = name;
         this.staffList = new ArrayList<>();
         this.patientList = new ArrayList<>();

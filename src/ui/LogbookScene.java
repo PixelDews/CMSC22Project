@@ -51,6 +51,7 @@ public class LogbookScene {
     @FXML
     private void initialize() {
     	
+    	
         idCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getID()));
         timestampCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTimestamp()));
         authorCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getAuthor()));

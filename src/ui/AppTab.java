@@ -18,7 +18,7 @@ public class AppTab extends TabPane {
 	    try {
 	    	
 	    	FXMLLoader logbookLoader = new FXMLLoader(getClass().getResource("/logbook_scene.fxml"));
-			FXMLLoader patientLoader = new FXMLLoader(getClass().getResource("/patients_scene.fxml"));
+			FXMLLoader patientLoader = new FXMLLoader(getClass().getResource("/patient_scene.fxml"));
 			FXMLLoader staffLoader = new FXMLLoader(getClass().getResource("/staff_scene.fxml"));
 			FXMLLoader labExamLoader = new FXMLLoader(getClass().getResource("/labexam_scene.fxml"));
 			FXMLLoader labRequestLoader = new FXMLLoader(getClass().getResource("/labrequest_scene.fxml"));
@@ -32,7 +32,7 @@ public class AppTab extends TabPane {
 		    this.staffController = staffLoader.getController();
 		    this.patientController = patientLoader.getController();
 		    this.logbookController = logbookLoader.getController();
-		    
+		    		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");
 		    Tab tabLabExs = new Tab("Lab Exams");

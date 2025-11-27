@@ -59,7 +59,14 @@ public class LoginScene {
 			// get controller from AppTab and inject hospital
 			StaffScene staffController = appTab.getStaffController();
 			staffController.setHospital(hospital);
-
+			
+			PatientScene patientController = appTab.getPatientController();
+			patientController.setHospital(hospital);
+			
+			LogbookScene logbookController = appTab.getLogbookController();
+			logbookController.setHospital(hospital);
+			logbookController.setLogBook(hospital.getLogBook());
+			
 			primaryStage.setTitle("Hospital Laboratory Logger");
 			primaryStage.setScene(appScene);
 			primaryStage.sizeToScene();

@@ -24,7 +24,7 @@ public class Hospital {
     }
 
     public void deleteStaff(Staff staff) {
-        if(staff.getStatus().equals(Staff.ACTIVE)) return;
+        if(staff.getStatus().equals(Staff.ACTIVE)) return;  // cannot remove active staff
         staffList.remove(staff);
         logAction(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName(), getCurrentTimestamp());
     }
@@ -36,18 +36,19 @@ public class Hospital {
     }
 
     public void deletePatient(Patient patient) {
-        // Check if the patient has any pending lab exams (i.e., status is not completed or cancelled)
+        // Check if the patient has any pending lab exams
         boolean hasPendingExams = false;
         for (LabExam exam : patient.getPendingExams()) {
+        	// if exam is anything but completed or cancelled
             if (!exam.getStatus().equals(LabExam.COMPLETED) || !exam.getStatus().equals(LabExam.CANCELLED)) {
                 hasPendingExams = true;
                 break;
             }
         }
-        
+        // Don't delete if there are pending exams
         if (hasPendingExams) {
             System.out.println("Cannot delete patient with pending exams.");
-            return; // Don't delete if there are pending exams
+            return; 
         }
 
         patientList.remove(patient);
@@ -73,15 +74,14 @@ public class Hospital {
     	}
     }
     
-    public void assignLabExam(LabExam labExam, ArrayList<Staff> staff) {
+    public void assignLabExam(LabExam labExam, Staff staff) {
     	
     	for(LabExam exam: this.labExams) {
     		if(labExam == exam) {
     			exam.setStatus(LabExam.IN_PROGRESS);
-    	    	for(Staff s: staff) {
-    	    		s.assignExam(exam);
-    	    		exam.addStaff(s);
-    	    	}
+    			staff.setAssignment(labExam);
+    			staff.setStatus(Staff.ACTIVE);
+    	    	exam.setStaff(staff);
     		}
     	}
     }
@@ -91,6 +91,10 @@ public class Hospital {
     		if(labExam == exam) {
     			exam.setStatus(LabExam.COMPLETED);
     			exam.getPatient().removePendingExam(labExam);
+    			exam.getStaff().setAssignment(null);
+    			exam.getStaff().setStatus(Staff.INACTIVE);
+    			exam.setStaff(null);
+    			exam.setPhysician(null);
     		}
     	}
     }

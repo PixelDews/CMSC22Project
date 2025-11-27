@@ -1,35 +1,42 @@
 package ui;
 
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.ToolBar;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
+
+import hospital.Hospital;
+import hospital.Log;
+import hospital.LogBook;
 import javafx.application.*;
 
 public class MainApp extends Application {
 	
-    	
+	@Override
 	public void start(Stage primaryStage) {
 		try
 		{		
 			
 			AppTab appTab = new AppTab();
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/logbook_scene.fxml"));
-            BorderPane root = loader.load();
+            BorderPane root = new BorderPane();
             root.setTop(appTab);
+            
+            StaffScene staffController = appTab.getStaffController();
             
             Scene scene = new Scene(root);
             scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
 
+            LogBook logBook = new LogBook();
+            Hospital hospital = new Hospital("Mylah's Hospital", logBook);
+            
+            staffController.setHospital(hospital);
+            
+            primaryStage.setTitle("Hospital Laboratory Logger");
             primaryStage.setScene(scene);
-            primaryStage.sizeToScene();        // Make window fit scene
+            primaryStage.sizeToScene(); 
             primaryStage.setResizable(false);
-            primaryStage.centerOnScreen();     // Center the window on the screen
+            primaryStage.centerOnScreen(); 
             primaryStage.show();
 
 		}
@@ -39,6 +46,8 @@ public class MainApp extends Application {
 		}
 	}
 
- 
-
+    public static void main(String[] args) {
+        launch(args);
+    }
+    
 }

@@ -1,6 +1,5 @@
 package hospital;
 
-import java.util.ArrayList;
 
 public class LabExam {
 	  private String id;	// Implement automated ID generation
@@ -10,7 +9,7 @@ public class LabExam {
 	  private Patient patient;
 	  private String status;
 	  private Hospital hospital;  // Add hospital field
-	  private ArrayList<Staff> staff;
+	  private Staff staff;
 
 	  private static int numOfExams = 0;
 	  
@@ -33,7 +32,6 @@ public class LabExam {
 			this.physician = physician;
 			this.patient = patient;
 			this.status = LabExam.REQUESTED;
-			this.staff = new ArrayList<Staff>();
 	  }
 	  
 	  public String getID(){ return this.id; }
@@ -49,8 +47,8 @@ public class LabExam {
 	  public Patient getPatient() {return patient;}
 	  public void setPatient(Patient patient) {this.patient = patient;}
 
-	  public ArrayList<Staff> getStaff(){ return this.staff; }
-	  public void addStaff(Staff staff) {this.staff.add(staff);}
+	  public Staff getStaff(){ return this.staff; }
+	  public void setStaff(Staff staff) {this.staff=staff;}
 
 	  public String getDate_Requested() {
 		return date_Requested;

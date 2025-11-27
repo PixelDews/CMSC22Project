@@ -10,6 +10,7 @@ import javafx.scene.control.TabPane;
 public class AppTab extends TabPane {
 	
 	private StaffScene staffController; 
+	private PatientScene patientController;
 	
 	AppTab(){
 		
@@ -28,6 +29,7 @@ public class AppTab extends TabPane {
 		    Node labRequestRoot = labRequestLoader.load();
 		    
 		    this.staffController = staffLoader.getController();
+		    this.patientController = patientLoader.getController();
 		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");
@@ -56,11 +58,9 @@ public class AppTab extends TabPane {
 	
 
 
-	public StaffScene getStaffController() {
-		return this.staffController;
-	}
-
-	public void setStaffController(StaffScene staffController) {
-		this.staffController = staffController;
-	}
+	public StaffScene getStaffController() { return this.staffController; }
+	public void setStaffController(StaffScene staffController) { this.staffController = staffController; }
+	
+	public PatientScene getPatientController() { return this.patientController; }
+	public void setPatientController(PatientScene patientController) { this.patientController = patientController; }
 }

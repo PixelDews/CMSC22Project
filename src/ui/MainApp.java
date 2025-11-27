@@ -31,6 +31,7 @@ public class MainApp extends Application {
             Hospital hospital = new Hospital("Mylah's Hospital", logBook);
             
             staffController.setHospital(hospital);
+            appTab.getPatientController().setHospital(hospital);
             
             primaryStage.setTitle("Hospital Laboratory Logger");
             primaryStage.setScene(scene);

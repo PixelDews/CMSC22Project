@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+   <center>
+      <VBox prefHeight="600.0" prefWidth="1089.0" BorderPane.alignment="CENTER">
+         <children>
+            <TableView prefHeight="523.0" prefWidth="675.0">
+              <columns>
+                  <TableColumn prefWidth="75.0" text="ID" />
+                <TableColumn prefWidth="126.39998531341553" text="Timestamp" />
+                <TableColumn prefWidth="96.79995727539062" text="Author" />
+                  <TableColumn prefWidth="89.60005187988281" text="Tag" />
+                  <TableColumn prefWidth="283.9999938964844" text="Message" />
+              </columns>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="5.0" top="5.0" />
+               </VBox.margin>
+            </TableView>
+            <HBox prefHeight="38.0" prefWidth="700.0" spacing="5.0">
+               <children>
+                  <Label text="Filter:" translateY="5.0" />
+                  <TextField prefHeight="26.0" prefWidth="161.0" promptText="keyword(s)" />
+                  <ComboBox prefHeight="26.0" prefWidth="136.0" promptText="Author" />
+                  <ComboBox prefHeight="26.0" prefWidth="133.0" promptText="Tag" />
+                  <DatePicker prefHeight="26.0" prefWidth="180.0" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </HBox>
+            <HBox prefHeight="37.0" prefWidth="690.0" spacing="10.0">
+               <children>
+                  <HBox prefHeight="26.0" prefWidth="449.0" spacing="10.0">
+                     <children>
+                        <CheckBox mnemonicParsing="false" text="Match All Keywords" />
+                        <Button mnemonicParsing="false" text="Apply" />
+                        <Button mnemonicParsing="false" text="Reset" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="BASELINE_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="Export as CSV" />
+                        <Button mnemonicParsing="false" text="Export as TXT" />
+                     </children>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+   <right>
+      <VBox prefHeight="590.0" prefWidth="212.0" spacing="30.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox>
+               <children>
+                  <Label text="Author:" />
+                  <TextField />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Label text="Tag:" />
+                  <TextField />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Label text="Message:" />
+                  <TextArea prefHeight="92.0" prefWidth="191.0" />
+               </children>
+            </VBox>
+            <HBox prefHeight="40.0" prefWidth="177.0" spacing="5.0">
+               <children>
+                  <Button mnemonicParsing="false" text="Append Entry" />
+                  <Button mnemonicParsing="false" text="Clear" />
+               </children>
+               <padding>
+                  <Insets bottom="5.0" right="5.0" top="5.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="5.0" right="5.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="20.0" left="5.0" right="5.0" top="30.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+         </padding>
+      </VBox>
+   </right>
+</BorderPane>

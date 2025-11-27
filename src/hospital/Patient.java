@@ -1,49 +1,97 @@
+// File: hospital/Patient.java
 package hospital;
 
-public class Patient {
-	  private String ID;	// Implement automated ID generation
-	  private String name;
-	  private String dateOfBirth;  // DatePicker dob.getValue() feeds LocalDate dateOfBirth. use dateOfBirth.toString() to get equivalent String
-	  private String sex;
-	  private String notes;  // TextArea notes.getText() returns a String
-	  private String status;  // getters and setters
-	  private Hospital hospital;
-	  private static int numOfPatients = 0;
-	  
-	  private static final String MALE = "M";
-	  private static final String FEMALE = "F";
-	  
-	  public void Testfunc() {
-		  System.out.print("HI!");
-	  }
-	  
-	  public Patient(String name, String dateOfBirth, String sex, String notes, String status){
-	    this.ID = "PAT-" + (++numOfPatients);
-	    this.name = name;
-	    this.dateOfBirth = dateOfBirth;
-	    this.sex = sex;
-	    this.notes = notes;
-	    this.status = status;
-	  }
-	  
-	  public void updatePatient(String notes, String status){
-	    setNotes(notes);
-	    setStatus(status);
-	  }
-		
-	  public String getID(){ return this.ID; }
-	  public String getName(){ return this.name; }
-	  public String getDateOfBirth(){ return this.dateOfBirth; }
-	  public String getSex(){ return this.sex; }
-	  public String getNotes(){ return this.notes; }
-	  public String getStatus(){ return this.status; }
-	  public Hospital getHospital(){ return this.hospital; }
-	  
-	  public void setNotes(String notes){ this.notes = notes; }
-	  public void setStatus(String status){ this.status = status; }
+import java.util.ArrayList;
 
-	  public void setHospital(Hospital hospital2) {
-		// TODO Auto-generated method stub
-		
-	  }
+public class Patient {
+    private String id;
+    private String name;
+    private String dateOfBirth;
+    private String sex;
+    private String notes;
+    private String status;
+    private ArrayList<LabExam> pendingExams;
+    private Hospital hospital;
+
+    private static int numOfPatients = 0;
+
+    public static final String HAS_PENDING = "Has Pending Lab Tests";
+    public static final String NO_PENDING = "No Pending Lab Tests";
+
+    public static final String MALE = "M";
+    public static final String FEMALE = "F";
+
+    public Patient(String name, String dateOfBirth, String sex){
+        this.id = "PAT-" + (++numOfPatients);
+        this.name = name;
+        this.dateOfBirth = dateOfBirth;
+        this.sex = sex;
+        this.status = Patient.NO_PENDING;
+        this.pendingExams = new ArrayList<>();
+        this.notes = "";
+    }
+
+    public void updatePatient(String name, String dateOfBirth, String sex, String notes) {
+        if(name != null && !name.trim().isEmpty()) this.name = name;
+        if(dateOfBirth != null && !dateOfBirth.trim().isEmpty()) this.dateOfBirth = dateOfBirth;
+        if(sex != null && !sex.trim().isEmpty()) this.sex = sex;
+        if(notes != null) this.notes = notes;
+    }
+    
+    public void addPendingExam(LabExam exam) {
+        this.pendingExams.add(exam);
+        refreshStatus();
+    }
+
+    public void removePendingExam(LabExam exam) {
+        this.pendingExams.remove(exam);
+        refreshStatus();
+    }
+    
+    public void refreshStatus() {
+        if(pendingExams.isEmpty()) this.status = NO_PENDING;
+        else this.status = HAS_PENDING;
+    }
+
+    public void orderTest(LabExam test) {
+        this.addPendingExam(test);
+        this.setStatus(Patient.HAS_PENDING);
+        test.setPatient(this);
+    }
+    
+    public boolean hasPendingExams() { return !getActivePendingExams().isEmpty(); }
+
+    public boolean canBeDeleted() { return getActivePendingExams().isEmpty(); }
+
+    public void cleanupBeforeDeletion() {
+        pendingExams.clear();
+        status = NO_PENDING;
+    }
+
+    public String getID(){ return this.id; }
+
+    public String getName(){ return this.name; }
+
+    public String getDateOfBirth(){ return this.dateOfBirth; }
+
+    public String getSex(){ return this.sex; }
+
+    public void setNotes(String notes){ this.notes = notes; }
+    public String getNotes(){ return this.notes; }
+
+    public void setStatus(String status){ this.status = status; }
+    public String getStatus(){ return this.status; }
+
+    public void setHospital(Hospital hospital) { this.hospital = hospital; }
+    public Hospital getHospital(){ return this.hospital; }
+
+    public ArrayList<LabExam> getPendingExams() { return pendingExams; }
+    public ArrayList<LabExam> getActivePendingExams() {
+        ArrayList<LabExam> active = new ArrayList<>();
+        for(LabExam exam : pendingExams) {
+            if(!exam.getStatus().equals(LabExam.COMPLETED) && !exam.getStatus().equals(LabExam.CANCELLED))
+                active.add(exam);
+        }
+        return active;
+    }
 }

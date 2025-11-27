@@ -1,0 +1,67 @@
+# ----------------------------
+# Build and Output Folders
+# ----------------------------
+/build/
+/out/
+/bin/
+/bin1/
+/target/
+bin/
+
+# ----------------------------
+# Gradle Wrapper & Caches
+# ----------------------------
+.gradle/
+/gradle/
+gradlew
+gradlew.bat
+
+# ----------------------------
+# Eclipse / IntelliJ / VSCode
+# ----------------------------
+# Eclipse
+/.classpath
+/.project
+/.settings/
+
+# IntelliJ IDEA
+/.idea/
+/*.iml
+/out/
+
+# VSCode
+/.vscode/
+
+# ----------------------------
+# OS-Specific Files
+# ----------------------------
+.DS_Store
+Thumbs.db
+
+# ----------------------------
+# Logs and temporary files
+# ----------------------------
+*.log
+*.tmp
+
+# ----------------------------
+# JavaFX / Libraries (optional)
+# ----------------------------
+/lib/
+
+# ----------------------------
+# Generated Sources (optional)
+# ----------------------------
+generated/
+
+# ----------------------------
+# Optional: Ignore .jar or build artifacts if committing only sources
+# ----------------------------
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+/bin1/

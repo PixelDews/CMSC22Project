@@ -21,7 +21,7 @@ public class AppTab extends TabPane {
 			FXMLLoader staffLoader = new FXMLLoader(getClass().getResource("/staff_scene.fxml"));
 			FXMLLoader labExamLoader = new FXMLLoader(getClass().getResource("/labexam_scene.fxml"));
 			FXMLLoader labRequestLoader = new FXMLLoader(getClass().getResource("/labrequest_scene.fxml"));
-
+			
 		    Node logbookRoot = logbookLoader.load();
 		    Node patientRoot = patientLoader.load();
 		    Node staffRoot = staffLoader.load();

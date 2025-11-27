@@ -37,7 +37,7 @@
          <children>
             <ImageView fx:id="imageView" fitHeight="209.0" fitWidth="225.0" layoutX="56.0" layoutY="24.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../CMSC22Project4/resources/download.png" />
+                  <Image url="@../../CMSC22Project/resources/images/profile.png" />
                </image>
             </ImageView>
             <Label layoutX="18.0" layoutY="182.0" text="Name:" />

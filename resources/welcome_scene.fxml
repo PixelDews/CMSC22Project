@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.WelcomeScene">
    <children>
       <ImageView fitHeight="157.0" fitWidth="158.0" layoutX="371.0" layoutY="160.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -19,17 +19,17 @@
             <Font name="System Bold" size="44.0" />
          </font>
       </Label>
-      <Button layoutX="358.0" layoutY="390.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="182.0" text="Continue">
+      <Button fx:id="continueBtn" layoutX="358.0" layoutY="390.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="182.0" text="Continue" onAction="#handleContinue">
          <font>
             <Font name="System Bold" size="23.0" />
          </font>
       </Button>
-      <Button layoutX="541.0" layoutY="55.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="166.0" text="About the App">
+      <Button fx:id="aboutBtn" layoutX="541.0" layoutY="55.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="166.0" text="About the App" onAction="#handleAbout">
          <font>
             <Font name="System Bold" size="16.0" />
          </font>
       </Button>
-      <Button layoutX="740.0" layoutY="55.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="118.0" text="Credits">
+      <Button fx:id="creditsBtn" layoutX="740.0" layoutY="55.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="118.0" text="Credits" onAction="#handleCredits">
          <font>
             <Font name="System Bold" size="16.0" />
          </font>

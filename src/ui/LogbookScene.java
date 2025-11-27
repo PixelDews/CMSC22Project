@@ -1,6 +1,11 @@
 package ui;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import hospital.Hospital;
 import hospital.Log;
@@ -61,19 +66,55 @@ public class LogbookScene {
         messageCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getMessage()));
 
         appendButton.setOnAction(e -> getInputAddtoLog());
-
+        clearButton.setOnAction(e-> clearFields());
     
     }
 	
-    public void refreshTableView() {
+    private void refreshComboBox() {
+        Set<String> authors = new HashSet<>();
+        Set<String> tags = new HashSet<>();
+    	
+    	ArrayList<Log> logs = hospital.getLogBook().getLogs();
+
+        for (Log log : logs) {
+            authors.add(log.getAuthor());
+            tags.add(log.getTag());
+        }
+        
+        
+        List<String> authorList = new ArrayList<>(authors);
+        List<String> tagList = new ArrayList<>(tags);
+
+        // Optionally sort alphabetically
+        Collections.sort(authorList);
+        Collections.sort(tagList);
+
+        // Add blank option at the beginning
+        authorList.add(0, "Author"); 
+        tagList.add(0, "Tag");
+
+        authorCombo.setItems(FXCollections.observableArrayList(authorList));
+        tagCombo.setItems(FXCollections.observableArrayList(tagList));
+
+    }
+    
+    private void clearFields() {
+    	authorField.clear();
+    	tagField.clear();
+    	messageArea.clear();
+    }
+    
+    
+    private void refreshTableView() {
         if (hospital == null) return;
 
         ObservableList<Log> data = FXCollections.observableArrayList(hospital.getLogBook().getLogs());
         logTable.setItems(data);  // update table items
         logTable.refresh();       //  refresh to reflect changes
+        refreshComboBox();
     }
     
-    public void getInputAddtoLog() {
+    private void getInputAddtoLog() {
         String author = authorField.getText();
         String tag = tagField.getText();
         String message = messageArea.getText();
@@ -81,15 +122,8 @@ public class LogbookScene {
     }
     
 	public void addLog(String author, String tag, String message) {
-		Date timestamp = new Date();
-		this.logBook.addToLogbook(author, tag, message, timestamp.toString());
+		this.logBook.addToLogbook(author, tag, message, Hospital.getCurrentTimestamp());
 		refreshTableView();
-		
-		for (int i = 0; i < logBook.getLogs().size(); i++) {
-		    System.out.println(logBook.getLogs().get(i).getMessage());
-		}
-		
-
 	}
 	
 	public LogBook getLogBook() {
@@ -106,6 +140,7 @@ public class LogbookScene {
 
 	public void setHospital(Hospital hospital) {
 		this.hospital = hospital;
+		this.hospital.setLogBookController(this);
 	}
 
 

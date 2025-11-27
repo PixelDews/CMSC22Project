@@ -33,25 +33,6 @@ public class MainApp extends Application {
             Scene loginScene = new Scene(loginRoot);
             primaryStage.setScene(loginScene);
             primaryStage.setTitle("Login");
-			AppTab appTab = new AppTab();
-            BorderPane root = new BorderPane();
-            root.setTop(appTab);
-            
-            StaffScene staffController = appTab.getStaffController();
-            PatientScene patientController = appTab.getPatientController();
-
-            Scene scene = new Scene(root);
-            scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
-
-            LogBook logBook = new LogBook();
-            Hospital hospital = new Hospital("Mylah's Hospital", logBook);
-            
-            staffController.setHospital(hospital);
-            patientController.setHospital(hospital);
-
-            primaryStage.setTitle("Hospital Laboratory Logger");
-            primaryStage.setScene(scene);
-            primaryStage.sizeToScene(); 
             primaryStage.setResizable(false);
             primaryStage.centerOnScreen();
             primaryStage.show();

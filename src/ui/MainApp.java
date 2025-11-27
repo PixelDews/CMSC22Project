@@ -23,7 +23,8 @@ public class MainApp extends Application {
             root.setTop(appTab);
             
             StaffScene staffController = appTab.getStaffController();
-            
+            PatientScene patientController = appTab.getPatientController();
+
             Scene scene = new Scene(root);
             scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
 
@@ -31,8 +32,8 @@ public class MainApp extends Application {
             Hospital hospital = new Hospital("Mylah's Hospital", logBook);
             
             staffController.setHospital(hospital);
-            appTab.getPatientController().setHospital(hospital);
-            
+            patientController.setHospital(hospital);
+
             primaryStage.setTitle("Hospital Laboratory Logger");
             primaryStage.setScene(scene);
             primaryStage.sizeToScene(); 

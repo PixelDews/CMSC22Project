@@ -150,12 +150,6 @@ public class StaffScene {
     // sets Hospital and creates one sample staff, then loads table
     public void setHospital(Hospital hospital) {
         this.hospital = hospital;
-
-        // sample staff
-        Staff mylene = new Staff("Mylah", Staff.MEDTECH);
-        mylene.setStatus(Staff.ACTIVE);
-        hospital.addStaff(mylene);
-
         refreshStaffTable();  // reload table to see changes
     }
 

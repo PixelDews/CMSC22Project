@@ -1,6 +1,9 @@
 package hospital;
 
 import java.util.ArrayList;
+import java.util.Date;
+
+import ui.LogbookScene;
 
 public class Hospital {
     private String name;
@@ -8,8 +11,8 @@ public class Hospital {
     private ArrayList<Patient> patientList;
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
-
-
+    private LogbookScene logBookController;
+    
 	// for logins
 	public static final String USERNAME_LOGIN = "a";  // temp for easy access
     public static final String PASSWORD_LOGIN = "a";
@@ -25,19 +28,19 @@ public class Hospital {
     public void addStaff(Staff staff) {
         staffList.add(staff);
         staff.setHospital(this);
-        logAction(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName(), getCurrentTimestamp());
+        this.logBookController.addLog(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName());
     }
 
     public void deleteStaff(Staff staff) {
         if(staff.getStatus().equals(Staff.ACTIVE)) return;  // cannot remove active staff
         staffList.remove(staff);
-        logAction(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName(), getCurrentTimestamp());
+        this.logBookController.addLog(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName());
     }
 
     public void addPatient(Patient patient) {
         patientList.add(patient);
         patient.setHospital(this);
-        logAction(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName(), getCurrentTimestamp());
+        this.logBookController.addLog(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName());
     }
 
     public void deletePatient(Patient patient) {
@@ -57,7 +60,7 @@ public class Hospital {
         }
 
         patientList.remove(patient);
-        logAction(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName(), getCurrentTimestamp());
+        this.logBookController.addLog(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName());
     }
     
 
@@ -106,12 +109,8 @@ public class Hospital {
     
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
-
-    public void logAction(String action, String tag, String message, String timestamp) {
-        logBook.addToLogbook(action, tag, message, timestamp);
-    }
     
-    public String getCurrentTimestamp() {return java.time.LocalDateTime.now().toString();}
+    public static String getCurrentTimestamp() {Date date = new Date(); return date.toString();}
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}
@@ -122,5 +121,13 @@ public class Hospital {
 
 	public void setLogBook(LogBook logBook) {
 		this.logBook = logBook;
+	}
+
+	public LogbookScene getLogBookController() {
+		return logBookController;
+	}
+
+	public void setLogBookController(LogbookScene logBookController) {
+		this.logBookController = logBookController;
 	}
 }

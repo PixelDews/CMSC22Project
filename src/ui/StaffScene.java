@@ -4,10 +4,8 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.*;
 import java.util.Optional;
 
 import hospital.*;
@@ -21,7 +19,6 @@ public class StaffScene {
     @FXML private TableColumn<Staff, String> nameCol;
     @FXML private TableColumn<Staff, String> roleCol;
     @FXML private TableColumn<Staff, String> statusCol;
-
     @FXML private TextField nameField;
     @FXML private ComboBox<String> roleCombo;
     @FXML private ComboBox<String> statusCombo;
@@ -29,9 +26,9 @@ public class StaffScene {
     @FXML private Button updateButton;
     @FXML private Button deleteButton;
     @FXML private TextField findField;
-    @FXML private Button searchButton;
     @FXML private Button resetButton;
     @FXML private ImageView imageView;
+    @FXML private ComboBox<String> filterCombo;
 
     public StaffScene() {
         // No-arg constructor for FXML
@@ -72,32 +69,61 @@ public class StaffScene {
                 Staff.INACTIVE
         );
         statusCombo.getSelectionModel().selectFirst();
+        
+        // fill filter combo with role/status constants; user can also free-type
+        filterCombo.getItems().addAll(
+                "Role: "   + Staff.MEDTECH,
+                "Role: "   + Staff.PATHOLOGIST,
+                "Role: "   + Staff.PHLEBOTOMIST,
+                "Role: "   + Staff.CLERK,
+                "Role: "   + Staff.OTHER,
+                "Status: " + Staff.ACTIVE,
+                "Status: " + Staff.INACTIVE
+        );
+        filterCombo.setEditable(true); // editable so user can type "active", "clerk", etc.
 
-        // Connect button clicks to their corresponding methods
+        // when user chooses an item from the list
+        filterCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                // keep editor text in sync with selection
+                filterCombo.getEditor().setText(newVal);
+            }
+            searchStaff();  // reapply filters
+        });
+
+        // when user types in the editable box
+        filterCombo.getEditor().textProperty().addListener((obs, oldText, newText) -> {
+            // re-filter table using startsWith logic
+            searchStaff();
+        });
+
+        // connect button clicks to their corresponding methods
         addButton.setOnAction(e -> addStaff());
         deleteButton.setOnAction(e -> deleteStaff());
         updateButton.setOnAction(e -> updateStaff());
-        searchButton.setOnAction(e -> searchStaff());
 
-        // When user presses Enter in search field, apply search
-        findField.setOnAction(e -> searchStaff());
+        // table is filtered as user types
+        findField.textProperty().addListener((obs, oldText, newText) -> searchStaff());
 
-        // When user presses Enter in name field, attempt to add staff
+        // when user presses Enter in name field, attempt to add staff
         nameField.setOnAction(e -> addStaff());
 
-        // Reset button clears search field and reloads table
+        // reset button clears search field and reloads table
         resetButton.setOnAction(e -> {
             findField.clear();
+            if (filterCombo != null) {  // clear filter combo on reset
+                filterCombo.getEditor().clear();
+                filterCombo.setValue(null);
+            }
             refreshStaffTable();
         });
 
-        // Initially disable update/delete until a row is selected
+        //initially disable update/delete until a row is selected
         updateButton.setDisable(true);
         deleteButton.setDisable(true);
 
-        // Listen to table selection:
-        // - when a row is selected, enable update/delete and fill form
-        // - when selection is cleared, disable buttons and clear form fields
+        // when a row is selected, enable update/delete and fill form
+        // when selection is cleared, disable buttons and clear form fields
         staffTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue == null) {
                 updateButton.setDisable(true);
@@ -134,9 +160,8 @@ public class StaffScene {
     }
 
    
-    // Validates inputs
-    // If name exists, offers to update existing staff via confirmation alert
-    // Otherwise, create a new Staff, add to hospital, then refresh table
+    // if name exists, offers to update existing staff via confirmation alert
+    // else create a new Staff, add to hospital, then refresh table
     private void addStaff() {
     	// trim unnecessary
         String name = nameField.getText().trim();
@@ -157,16 +182,16 @@ public class StaffScene {
             return;
         }
 
-        // Default status to INACTIVE if not chosen PS I think this won't run but just because...
+        // default status to INACTIVE if not chosen PS I think this won't run but just because...
         if (status == null || status.isEmpty()) {
-            status = Staff.INACTIVE;  // Default to INACTIVE if no status is selected
+            status = Staff.INACTIVE;
         }
 
-        // Check if a staff member with the same name already exists
+        // check if a staff member with the same name already exists
         Staff existingStaff = null;
         for (Staff s : hospital.getStaffList()) {
             if (s.getName().equalsIgnoreCase(name)) {
-                existingStaff = s;
+                existingStaff = s;  // then it already exists
                 break;
             }
         }
@@ -191,42 +216,42 @@ public class StaffScene {
             // show the dialog and respond to user's choice
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == updateButtonType) {
-                // If user clicks "update", update with the details from the form
+                // if user clicks "update", update with the details from the form
                 existingStaff.setRole(role);
                 existingStaff.setStatus(status);
 
                 // console debugger
                 System.out.println("Updated Staff: " + existingStaff.getName() + " | Role: " + existingStaff.getRole() +  " | Status: " + existingStaff.getStatus());
 
-                // Refresh table and reselect updated staff
+                // refresh table and reselect updated staff
                 refreshStaffTable();
                 staffTable.getSelectionModel().select(existingStaff);
                 showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
             }
             
-            return;  // else don't create a new staff
+            return;  // else don't update existing staff
         }
 
-        // if no duplicate staff found, create a new staff member
+        // if no duplicate staff found, create a new staff member instrad
         Staff newStaff = new Staff(name, role);
         newStaff.setStatus(status);
         hospital.addStaff(newStaff);
 
-        // Debugger in console
+        // debugger in console
         System.out.println("Added New Staff: " + newStaff.getName() + " | Role: " + newStaff.getRole() + " | Status: " + newStaff.getStatus());
 
-        // Refresh table and select the newly added staff
+        // refresh table and select the newly added staff
         refreshStaffTable();
         staffTable.getSelectionModel().select(newStaff);
 
-        // Clear fields after adding the new staff member
+        // clear fields after adding new staff
         clearFields();
 
         showAlert(Alert.AlertType.INFORMATION, "Success", "New staff member added successfully.");
     }
 
     
-    // Resets input fields to their default states
+    // resets input fields to their default states
     private void clearFields() {
         nameField.clear();
         roleCombo.getSelectionModel().selectFirst();
@@ -234,7 +259,7 @@ public class StaffScene {
     }
 
     
-    // Ensures a staff is selected
+    // ensures a staff is selected
     // Prevents deletion of ACTIVE staff
     private void deleteStaff() {
         Staff selected = staffTable.getSelectionModel().getSelectedItem();  // retrieve selected
@@ -259,7 +284,7 @@ public class StaffScene {
             return;
         }
 
-        // delete
+        // perform deletion
         hospital.deleteStaff(selected);
 
         // reapply current search filter so list remains filtered after delete
@@ -267,7 +292,7 @@ public class StaffScene {
     }
 
     
-    // If new name clashes with another staff, offers to update that staff instead
+    // if new name clashes with another staff, offers to update that staff instead
     // else updates the currently selected Staff and refreshes table
     @FXML
     private void updateStaff() {
@@ -309,26 +334,23 @@ public class StaffScene {
             ButtonType updateButtonType = new ButtonType("Update");
             ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
             alert.getButtonTypes().setAll(updateButtonType, cancelButtonType);
-
-            // modify button bar alignment
-            DialogPane dialogPane = alert.getDialogPane();
-            HBox buttonBar = (HBox) dialogPane.lookup(".button-bar"); 
-
-            // align buttons to the right side
-            buttonBar.setAlignment(Pos.CENTER_RIGHT);
-            buttonBar.setSpacing(1000);
+            alert.getDialogPane().applyCss();
+            ButtonBar bar = (ButtonBar) alert.getDialogPane().lookup(".button-bar");
+            if (bar != null) {
+                bar.setButtonOrder(ButtonBar.BUTTON_ORDER_NONE);
+            }
 
             // show the alert and wait for the user's response
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == updateButtonType) {
-                // If the user clicks "update", update that existing staff
+                // if the user clicks "update", update that existing staff
                 existingStaff.setRole(newRole);
                 existingStaff.setStatus(newStatus);
 
-                // Debugger in console
+                // debugger in console
                 System.out.println("Updated Staff: " + existingStaff.getName() + " | Role: " + existingStaff.getRole() +  " | Status: " + existingStaff.getStatus());
 
-                // Refresh the table and reselect that staff
+                // refresh the table and reselect that staff
                 searchStaff();  // retain search field
                 staffTable.getSelectionModel().select(existingStaff);
                 showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
@@ -351,7 +373,7 @@ public class StaffScene {
     }
 
     
-    // Reloads table
+    // reloads table to reflect changes
     private void refreshStaffTable() {
         if (hospital == null) return;
 
@@ -362,43 +384,120 @@ public class StaffScene {
     }
 
     
-    // Reads text from findField
-    // If empty, loads full table
-    // else filters staff by ID, name, role (i.e. if contains...)
-    // or status (exact or prefix match like "act" -> "active")
+    // reads text from findField AND filterCombo
+    // if both empty, loads full table
     private void searchStaff() {
-        String query = findField.getText().trim().toLowerCase();
+        if (hospital == null) return;
 
-        // if search is empty, show full list
-        if (query.isEmpty()) {
+        // base text query
+        String query = (findField.getText() == null)
+                ? ""
+                : findField.getText().trim().toLowerCase();
+
+        // take the text the user sees in the filter combo (editor > value)
+        String rawFilterText = null;
+        if (filterCombo != null) {
+            String editorText = filterCombo.getEditor().getText();
+            if (editorText != null && !editorText.trim().isEmpty()) {
+                rawFilterText = editorText;
+            } else if (filterCombo.getValue() != null) {
+                rawFilterText = filterCombo.getValue();
+            }
+        }
+
+        // normalize to our known constants (ACTIVE, INACTIVE, MEDTECH, etc)
+        String filterToken = normalizeFilterText(rawFilterText); // may return null
+
+        // if nothing at all, just show everything
+        if ((query == null || query.isEmpty()) &&
+            (filterToken == null || filterToken.isEmpty())) {
             refreshStaffTable();
             return;
         }
-        ObservableList<Staff> filtered = FXCollections.observableArrayList();
 
-        // check each staff depending on query
+        ObservableList<Staff> filtered = FXCollections.observableArrayList();
+        
+        // get info
         for (Staff s : hospital.getStaffList()) {
             String id     = s.getID().toLowerCase();
             String name   = s.getName().toLowerCase();
             String role   = s.getRole().toLowerCase();
             String status = s.getStatus().toLowerCase();
 
-            boolean matchesId     = id.contains(query);
-            boolean matchesName   = name.contains(query);
-            boolean matchesRole   = role.contains(query);
+            boolean matchesSearch = true;
+            if (!query.isEmpty()) {  // if search field is not empty
+                boolean matchesId     = id.contains(query);
+                boolean matchesName   = name.contains(query);
+                matchesSearch = matchesId || matchesName;  // check id and name
+            }
 
-            // exact/prefix match for status so "active" != "inactive"
-            boolean matchesStatus = status.equals(query) || status.startsWith(query);
+            // role/status filter from filterCombo (startsWith logic)
+            boolean matchesFilter = true;
+            if (filterToken != null && !filterToken.isEmpty()) {
+                matchesFilter = role.startsWith(filterToken) || status.startsWith(filterToken);
+            }
 
-            if (matchesId || matchesName || matchesRole || matchesStatus) {
-                filtered.add(s);
+            if (matchesSearch && matchesFilter) {
+                filtered.add(s);  // get row matches
             }
         }
 
-        // show only the matching staff in the table
         staffTable.setItems(filtered);
     }
 
+    // helper to interpret what user typed/selected in filterCombo
+    //supports things like "status", "status: act", "role: clerk", "cl", "medtech", "active", etc.
+    private String normalizeFilterText(String raw) {
+        if (raw == null) return null;
+        String t = raw.trim().toLowerCase();
+        if (t.isEmpty()) return null;
+
+        // strip leading "status" or "role" and optional colon
+        if (t.startsWith("status")) {
+            t = t.substring("status".length()).trim();
+            if (t.startsWith(":")) {
+            	t = t.substring(1).trim();
+            }
+        } else if (t.startsWith("role")) {
+            t = t.substring("role".length()).trim();
+            if (t.startsWith(":")) {
+            	t = t.substring(1).trim();
+            }
+        }
+
+        if (t.isEmpty()) {
+        	return null; // user only typed "status" or "role"
+        }
+
+        // map by startsWith to known constants so prefixes are safe
+        String lc = t;
+
+        if (Staff.ACTIVE.toLowerCase().startsWith(lc))     {
+        	return Staff.ACTIVE.toLowerCase();
+        }
+        if (Staff.INACTIVE.toLowerCase().startsWith(lc))   {
+        	return Staff.INACTIVE.toLowerCase();
+        }
+
+        if (Staff.MEDTECH.toLowerCase().startsWith(lc))       {
+        	return Staff.MEDTECH.toLowerCase();
+        }
+        if (Staff.PATHOLOGIST.toLowerCase().startsWith(lc))   {
+        	return Staff.PATHOLOGIST.toLowerCase();
+        }
+        if (Staff.PHLEBOTOMIST.toLowerCase().startsWith(lc))  {
+        	return Staff.PHLEBOTOMIST.toLowerCase();
+        }
+        if (Staff.CLERK.toLowerCase().startsWith(lc))         {
+        	return Staff.CLERK.toLowerCase();
+        }
+        if (Staff.OTHER.toLowerCase().startsWith(lc))         {
+        	return Staff.OTHER.toLowerCase();
+        }
+
+        // use whatever they typed, still using startsWith on role/status
+        return lc;
+    }
    
     // show alert with given type, title, message
     // esc key will close 

@@ -15,9 +15,9 @@
    <left>
       <TableView fx:id="staffTable" prefHeight="600.0" prefWidth="577.0" BorderPane.alignment="CENTER">
 		  <columns>
-		    <TableColumn fx:id="idCol"     prefWidth="31.2"  text="ID" />
-		    <TableColumn fx:id="nameCol"   prefWidth="256.8" text="Name" />
-		    <TableColumn fx:id="roleCol"   prefWidth="111.2" text="Role" />
+		    <TableColumn fx:id="idCol" prefWidth="31.2" text="ID" />
+		    <TableColumn fx:id="nameCol" prefWidth="256.8" text="Name" />
+		    <TableColumn fx:id="roleCol" prefWidth="111.2" text="Role" />
 		    <TableColumn fx:id="statusCol" prefWidth="176.0" text="Status" />
 		  </columns>
 		</TableView>
@@ -26,29 +26,29 @@
       <AnchorPane prefHeight="50.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="14.0" layoutY="16.0" text="Find:" />
-            <TextField fx:id="findField" layoutX="50.0" layoutY="11.0" prefHeight="26.0" prefWidth="412.0" promptText="Search name/role/status" />
-			<Button fx:id="searchButton" layoutX="470.0" layoutY="11.0" mnemonicParsing="false" text="Search" />
-			<Button fx:id="resetButton" layoutX="531.0" layoutY="11.0" mnemonicParsing="false" text="Reset" />
+            <TextField fx:id="findField" layoutX="50.0" layoutY="11.0" prefHeight="26.0" prefWidth="324.0" promptText="Search id/name..." />
+			<Button fx:id="resetButton" layoutX="385.0" layoutY="11.0" mnemonicParsing="false" text="Reset" />
+            <ComboBox fx:id="filterCombo" editable="true" layoutX="440.0" layoutY="11.0" prefHeight="26.0" prefWidth="131.0" promptText="Filter by..." />
          </children>
       </AnchorPane>
    </top>
    <right>
       <AnchorPane prefHeight="600.0" prefWidth="355.0" BorderPane.alignment="CENTER">
          <children>
+            <ImageView fx:id="imageView" fitHeight="209.0" fitWidth="225.0" layoutX="56.0" layoutY="24.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../CMSC22Project4/resources/download.png" />
+               </image>
+            </ImageView>
             <Label layoutX="18.0" layoutY="182.0" text="Name:" />
             <TextField fx:id="nameField" layoutX="18.0" layoutY="207.0" prefHeight="26.0" prefWidth="285.0" promptText="Enter name..." />
             <Label layoutX="18.0" layoutY="252.0" text="Role:" />
             <ComboBox fx:id="roleCombo" layoutX="62.0" layoutY="248.0" prefWidth="150.0" promptText="Select role..." />
             <Label layoutX="18.0" layoutY="295.0" text="Status:" />
-            <ComboBox  fx:id="statusCombo" layoutX="62.0" layoutY="291.0" prefWidth="150.0" promptText="Select status..." />
+            <ComboBox fx:id="statusCombo" layoutX="62.0" layoutY="291.0" prefWidth="150.0" promptText="Select status..." />
             <Button fx:id="addButton" layoutX="32.0" layoutY="344.0" mnemonicParsing="false" text="Add" />
             <Button fx:id="updateButton" layoutX="78.0" layoutY="344.0" mnemonicParsing="false" text="Update Selected" />
             <Button fx:id="deleteButton" layoutX="190.0" layoutY="344.0" mnemonicParsing="false" text="Delete Selected" />
-            <ImageView fx:id="imageView" fitHeight="158.0" fitWidth="212.0" layoutX="50.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@download.png" />
-               </image>
-            </ImageView>
          </children>
       </AnchorPane>
    </right>

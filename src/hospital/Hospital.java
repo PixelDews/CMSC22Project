@@ -101,15 +101,14 @@ public class Hospital {
     
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
-    
 
     public void logAction(String action, String tag, String message, String timestamp) {
         logBook.addToLogbook(action, tag, message, timestamp);
     }
-
     
     public String getCurrentTimestamp() {return java.time.LocalDateTime.now().toString();}
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
+	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}
 
 }

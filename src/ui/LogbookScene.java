@@ -6,7 +6,10 @@ import hospital.Hospital;
 import hospital.Log;
 import hospital.LogBook;
 import hospital.Patient;
+import hospital.Staff;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -29,7 +32,7 @@ public class LogbookScene {
     @FXML private TableColumn<Log, String> timestampCol;
     @FXML private TableColumn<Log, String> authorCol;
     @FXML private TableColumn<Log, String> tagCol;
-    @FXML private TableColumn<Log, String> messagecol;
+    @FXML private TableColumn<Log, String> messageCol;
 
     @FXML private TextField authorField;
 	@FXML private TextField tagField;
@@ -51,21 +54,23 @@ public class LogbookScene {
     @FXML
     private void initialize() {
     	
-    	
         idCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getID()));
         timestampCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTimestamp()));
         authorCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getAuthor()));
         tagCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTag()));
+        messageCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getMessage()));
 
-        
         appendButton.setOnAction(e -> getInputAddtoLog());
 
     
     }
 	
     public void refreshTableView() {
-    	
-    	
+        if (hospital == null) return;
+
+        ObservableList<Log> data = FXCollections.observableArrayList(hospital.getLogBook().getLogs());
+        logTable.setItems(data);  // update table items
+        logTable.refresh();       //  refresh to reflect changes
     }
     
     public void getInputAddtoLog() {

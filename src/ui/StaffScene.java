@@ -255,7 +255,7 @@ public class StaffScene {
     private void clearFields() {
         nameField.clear();
         roleCombo.getSelectionModel().selectFirst();
-        statusCombo.getSelectionModel().select(Staff.INACTIVE);
+        statusCombo.getSelectionModel().select(Staff.ACTIVE);
     }
 
     
@@ -387,14 +387,14 @@ public class StaffScene {
     // reads text from findField AND filterCombo
     // if both empty, loads full table
     private void searchStaff() {
-        if (hospital == null) return;
+        if (hospital == null) {
+        	return;
+        }
 
         // base text query
-        String query = (findField.getText() == null)
-                ? ""
-                : findField.getText().trim().toLowerCase();
+        String query = (findField.getText() == null) ? "" : findField.getText().trim().toLowerCase();
 
-        // take the text the user sees in the filter combo (editor > value)
+        // take the text the user sees in the filter combo
         String rawFilterText = null;
         if (filterCombo != null) {
             String editorText = filterCombo.getEditor().getText();
@@ -405,33 +405,34 @@ public class StaffScene {
             }
         }
 
-        // normalize to our known constants (ACTIVE, INACTIVE, MEDTECH, etc)
-        String filterToken = normalizeFilterText(rawFilterText); // may return null
+        // normalize to our known constants (ACTIVE, INACTIVE, MEDTECH, etc.)
+        String filterToken = normalizeFilterText(rawFilterText);  // may return null
 
-        // if nothing at all, just show everything
-        if ((query == null || query.isEmpty()) &&
-            (filterToken == null || filterToken.isEmpty())) {
+        // if text field is empty, just show everything
+        if ((query == null || query.isEmpty()) && (filterToken == null || filterToken.isEmpty())) {
             refreshStaffTable();
             return;
         }
 
         ObservableList<Staff> filtered = FXCollections.observableArrayList();
         
-        // get info
         for (Staff s : hospital.getStaffList()) {
-            String id     = s.getID().toLowerCase();
-            String name   = s.getName().toLowerCase();
-            String role   = s.getRole().toLowerCase();
+        	// get info
+            String id = s.getID().toLowerCase();
+            String name = s.getName().toLowerCase();
+            String role = s.getRole().toLowerCase();
             String status = s.getStatus().toLowerCase();
 
             boolean matchesSearch = true;
             if (!query.isEmpty()) {  // if search field is not empty
-                boolean matchesId     = id.contains(query);
-                boolean matchesName   = name.contains(query);
+                boolean matchesId = id.contains(query);
+                boolean matchesName = name.contains(query);
+                boolean matchesStatus = status.contains(status);
+                // TODO
                 matchesSearch = matchesId || matchesName;  // check id and name
             }
 
-            // role/status filter from filterCombo (startsWith logic)
+            // get role/status filter from filterCombo (startsWith logic)
             boolean matchesFilter = true;
             if (filterToken != null && !filterToken.isEmpty()) {
                 matchesFilter = role.startsWith(filterToken) || status.startsWith(filterToken);
@@ -442,17 +443,23 @@ public class StaffScene {
             }
         }
 
-        staffTable.setItems(filtered);
+        staffTable.setItems(filtered);  // show row items that match search/filters
     }
 
     // helper to interpret what user typed/selected in filterCombo
     //supports things like "status", "status: act", "role: clerk", "cl", "medtech", "active", etc.
     private String normalizeFilterText(String raw) {
-        if (raw == null) return null;
+        if (raw == null) {
+        	return null;
+        }
+        
         String t = raw.trim().toLowerCase();
-        if (t.isEmpty()) return null;
+        
+        if (t.isEmpty()) {
+        	return null;
+        }
 
-        // strip leading "status" or "role" and optional colon
+        // strip leading "status" or "role" and if user types colon
         if (t.startsWith("status")) {
             t = t.substring("status".length()).trim();
             if (t.startsWith(":")) {

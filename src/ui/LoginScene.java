@@ -66,6 +66,7 @@ public class LoginScene {
 			LogbookScene logbookController = appTab.getLogbookController();
 			logbookController.setHospital(hospital);
 			logbookController.setLogBook(hospital.getLogBook());
+			this.hospital.setLogBookController(logbookController);
 			
 			primaryStage.setTitle("Hospital Laboratory Logger");
 			primaryStage.setScene(appScene);

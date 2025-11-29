@@ -58,7 +58,7 @@ public class Hospital {
 
     public LabExam requestLabExam(String type, Staff physician, Patient patient) {
     	LabExam labExam = new LabExam(type, physician, patient);
-    	labExam.setDate_Requested(getCurrentTimestamp());
+    	labExam.setDateRequested(getCurrentTimestamp());
         labExam.setHospital(this);
         labExams.add(labExam);
         return labExam;
@@ -99,6 +99,21 @@ public class Hospital {
     	}
     }
     
+ // Returns all lab exams in the hospital
+    public ArrayList<LabExam> getLabExams() {
+        return this.labExams;
+    }
+
+    // Adds a new LabExam (so the LabRequestScene add works)
+    public void addLabExam(LabExam exam) {
+        exam.setHospital(this);
+        labExams.add(exam);
+    }
+
+    // Removes a LabExam (so the LabRequestScene delete works)
+    public void removeLabExam(LabExam exam) {
+        labExams.remove(exam);
+    }
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
 

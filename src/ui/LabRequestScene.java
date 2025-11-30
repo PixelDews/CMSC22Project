@@ -5,6 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.util.StringConverter;
 import hospital.*;
 
 public class LabRequestScene {
@@ -54,18 +55,53 @@ public class LabRequestScene {
         requestIdCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getRequestId()));
         patientNameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPatient().getName()));
         examTypeCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getExamType()));
-        assignedStaffCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getAssignedStaff().getName()));
+        assignedStaffCol.setCellValueFactory(data -> {
+            Staff staff = data.getValue().getAssignedStaff();
+            return new SimpleStringProperty(staff != null ? staff.getName() : "Not Assigned");
+        });
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
         dateRequestedCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDateRequested()));
     }
 
-    // Sets up combo box options
+    // Sets up combo box options and display formats
     private void setupComboBoxes() {
         // Set exam types from LabExam constants
         examTypeComboBox.getItems().addAll(LabExam.getAvailableTypes());
         
         // Set status options from LabRequest constants
         statusComboBox.getItems().addAll(LabRequest.getAvailableStatuses());
+        
+        // Setup patient ComboBox to display patient names
+        patientComboBox.setConverter(new StringConverter<Patient>() {
+            @Override
+            public String toString(Patient patient) {
+                return patient == null ? "Select Patient" : patient.getName() + " (" + patient.getID() + ")";
+            }
+            
+            @Override
+            public Patient fromString(String string) {
+                return null; // Not needed for display
+            }
+        });
+        
+        // Setup staff ComboBox to display staff names and roles
+        staffComboBox.setConverter(new StringConverter<Staff>() {
+            @Override
+            public String toString(Staff staff) {
+                return staff == null ? "Select Staff" : staff.getName() + " - " + staff.getRole();
+            }
+            
+            @Override
+            public Staff fromString(String string) {
+                return null; // Not needed for display
+            }
+        });
+        
+        // Add prompt text to combo boxes
+        patientComboBox.setPromptText("Select Patient");
+        examTypeComboBox.setPromptText("Select Exam Type");
+        staffComboBox.setPromptText("Select Staff");
+        statusComboBox.setPromptText("Select Status");
     }
 
     // Sets up button and selection handlers
@@ -91,6 +127,13 @@ public class LabRequestScene {
                 disableButtons();
             }
         });
+        
+        // Refresh data when scene becomes visible
+        requestTable.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                refreshAllData();
+            }
+        });
     }
 
     // Auto-fills request ID when patient is selected
@@ -98,6 +141,8 @@ public class LabRequestScene {
         Patient selectedPatient = patientComboBox.getValue();
         if (selectedPatient != null) {
             requestIdField.setText(selectedPatient.getID());
+        } else {
+            requestIdField.clear();
         }
     }
 
@@ -139,7 +184,7 @@ public class LabRequestScene {
         LabRequest newRequest = new LabRequest(patient, examType, staff, status, notes);
         hospital.addLabRequest(newRequest);
         
-        refreshTable();
+        refreshAllData();
         clearForm();
         showAlert("Success", "Lab request added successfully.");
     }
@@ -154,7 +199,7 @@ public class LabRequestScene {
         String notes = notesTextArea.getText();
 
         selectedRequest.updateRequest(examType, staff, status, notes);
-        refreshTable();
+        refreshAllData();
         showAlert("Success", "Lab request updated successfully.");
     }
 
@@ -169,7 +214,7 @@ public class LabRequestScene {
 
         if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             hospital.removeLabRequest(selectedRequest);
-            refreshTable();
+            refreshAllData();
             clearForm();
             disableButtons();
             showAlert("Success", "Lab request deleted successfully.");
@@ -190,7 +235,7 @@ public class LabRequestScene {
             if (request.getRequestId().toLowerCase().contains(query) ||
                 request.getPatient().getName().toLowerCase().contains(query) ||
                 request.getExamType().toLowerCase().contains(query) ||
-                request.getAssignedStaff().getName().toLowerCase().contains(query) ||
+                (request.getAssignedStaff() != null && request.getAssignedStaff().getName().toLowerCase().contains(query)) ||
                 request.getStatus().toLowerCase().contains(query) ||
                 request.getDateRequested().toLowerCase().contains(query)) {
                 filtered.add(request);
@@ -233,6 +278,20 @@ public class LabRequestScene {
             requestTable.setItems(FXCollections.observableArrayList(hospital.getAllLabRequests()));
         }
     }
+    
+    // Refreshes all data including dropdowns
+    private void refreshAllData() {
+        if (hospital != null) {
+            // Refresh patient dropdown
+            patientComboBox.setItems(FXCollections.observableArrayList(hospital.getPatientList()));
+            
+            // Refresh staff dropdown
+            staffComboBox.setItems(FXCollections.observableArrayList(hospital.getStaffList()));
+            
+            // Refresh table
+            refreshTable();
+        }
+    }
 
     // Shows alert dialog
     private void showAlert(String title, String message) {
@@ -246,11 +305,11 @@ public class LabRequestScene {
     // Sets hospital and populates dropdowns
     public void setHospital(Hospital hospital) {
         this.hospital = hospital;
-        
-        // Populate patient and staff dropdowns
-        patientComboBox.setItems(FXCollections.observableArrayList(hospital.getPatientList()));
-        staffComboBox.setItems(FXCollections.observableArrayList(hospital.getStaffList()));
-        
-        refreshTable();
+        refreshAllData();
+    }
+    
+    // Public method to refresh data from other scenes
+    public void refreshData() {
+        refreshAllData();
     }
 }

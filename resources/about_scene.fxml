@@ -1,16 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label layoutX="259.0" layoutY="192.0" text="ABOUT!!!" textFill="RED">
+      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="123.0" prefWidth="761.0" text="Mylah Doctors is a robust JavaFX-based application designed to streamline hospital laboratory operations. It integrates Object-Oriented Programming (OOP) principles with a user-friendly graphical interface, allowing staff to manage patients, laboratory exams, and requests efficiently. The app simulates real-world hospital workflows by providing a centralized system for recording, tracking, and reporting lab activities. Every action is automatically logged in a digital audit trail, ensuring transparency, accountability, and traceability of hospital operations." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label fx:id="welcomeLabel" layoutX="356.0" layoutY="33.0" text="ABOUT THE APP" textFill="#d51920">
          <font>
-            <Font name="System Bold" size="12.0" />
+            <Font name="System Bold Italic" size="24.0" />
          </font>
       </Label>
+      <Label fx:id="welcomeLabel1" layoutX="62.0" layoutY="97.0" text="Mylah Doctors: Hospital Laboratory Digital Logbook" textFill="#d51920">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="welcomeLabel11" layoutX="62.0" layoutY="227.0" text="Functionalities" textFill="#d51920">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="254.0" text="A. Staff Management" textAlignment="JUSTIFY" textFill="#d51920" wrapText="true">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="272.0" text="- Add, update, delete Staff records (name, role, status)." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="290.0" text="- Prevents deletion of Staff with active requests. Search staff by name, role, or status." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="308.0" text="B. Patient Management" textAlignment="JUSTIFY" textFill="#d51920" wrapText="true">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="326.0" text="- Search and filter patient records." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="344.0" text="- Register and update patient details (name, DOB, sex, notes). Prevent deletion of patients linked to requests/exams." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="362.0" text="C. Laboratory Exams" textAlignment="JUSTIFY" textFill="#d51920" wrapText="true">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="380.0" text="- Record lab tests (e.g., CBC, Urinalysis, PCR)." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="398.0" text="- Assign ordering physician and performing staff. " textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="416.0" text="- Update results, remarks, and track exam status (Ordered, In-progress, Completed, Cancelled)." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="434.0" text="D. Laboratory Requests" textAlignment="JUSTIFY" textFill="#d51920" wrapText="true">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="452.0" text="- Log incoming requests for exams. Assign staff, update request status (new, in progress, done). " textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="470.0" text="- Each action is automatically added to the audit trail. (Audit trail is the logbook that records every changes.)" textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="488.0" text="E. Digital Logbook" textAlignment="JUSTIFY" textFill="#d51920" wrapText="true">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="506.0" text="- Displays all system events in a searchable, sortable table (Timestamp, Author, Tag, Message)." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="524.0" text="- Supports keyword/date filtering. Export logs as TXT or CSV for reporting." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
+      <ImageView fitHeight="51.0" fitWidth="113.0" layoutX="34.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/logo.png" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>

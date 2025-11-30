@@ -11,6 +11,7 @@ public class AppTab extends TabPane {
 	
 	private StaffScene staffController; 
 	private PatientScene patientController;
+	private LogbookScene logbookController;
 	
 	AppTab(){
 		
@@ -30,7 +31,8 @@ public class AppTab extends TabPane {
 		    
 		    this.staffController = staffLoader.getController();
 		    this.patientController = patientLoader.getController();
-		    
+		    this.logbookController = logbookLoader.getController();
+		    		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");
 		    Tab tabLabExs = new Tab("Lab Exams");
@@ -57,10 +59,13 @@ public class AppTab extends TabPane {
 	}
 	
 
-
+	// setters and getters
 	public StaffScene getStaffController() { return this.staffController; }
 	public void setStaffController(StaffScene staffController) { this.staffController = staffController; }
 	
 	public PatientScene getPatientController() { return this.patientController; }
 	public void setPatientController(PatientScene patientController) { this.patientController = patientController; }
+
+	public LogbookScene getLogbookController() { return logbookController; }
+	public void setLogbookController(LogbookScene logbookController) { this.logbookController = logbookController; }
 }

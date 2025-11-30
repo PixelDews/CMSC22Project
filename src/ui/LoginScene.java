@@ -19,7 +19,6 @@ import hospital.*;
 
 public class LoginScene {
 	
-	
 	// FXML fields
 	@FXML private TextField usernameField;
 	@FXML private PasswordField passwordField;
@@ -60,6 +59,7 @@ public class LoginScene {
 		    primaryStage.setScene(welcomeScene);
 		    primaryStage.centerOnScreen();
 		    
+
 			} else {
 				System.out.println("LOGIN FAILED");
 	            showAlert(Alert.AlertType.WARNING, "Invalid Credentials", "Invalid username or password. Try again.");
@@ -74,7 +74,7 @@ public class LoginScene {
 	    // if user presses Enter in username field, trigger login
 	    usernameField.setOnAction(e -> loginBtn.fire());
 
-	    // orif user presses Enter in password field, trigger login
+	    // or if user presses Enter in password field, trigger login
 	    passwordField.setOnAction(e -> loginBtn.fire());
 	} 
 	

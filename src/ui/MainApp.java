@@ -36,7 +36,7 @@ public class MainApp extends Application {
             primaryStage.setResizable(false);
             primaryStage.centerOnScreen();
             primaryStage.show();
-            primaryStage.getIcons().add(new Image("file:resources/images/2.png"));
+            primaryStage.getIcons().add(new Image("file:resources/images/icon.png"));
 
 		}
 		catch(Exception e) {

@@ -15,7 +15,6 @@ public class LogBook {
         logs.add(logEntry);
     }
     
-	
 	public ArrayList<Log> getLogs() {
 		return logs;
 	}

@@ -7,59 +7,24 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.StackPane?>
 
-<StackPane fx:id="rootPane" prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.MainScene">
 
-    <children>
-        <BorderPane maxHeight="-Infinity" maxWidth="-Infinity"
-                    minHeight="-Infinity" minWidth="-Infinity"
-                    prefHeight="700.0" prefWidth="1200.0">
-            <center>
-                <StackPane fx:id="contentPane"
-                           maxHeight="-Infinity" maxWidth="-Infinity"
-                           prefHeight="600.0" prefWidth="900.0"
-                           BorderPane.alignment="CENTER"/>
-            </center>
-
-            <left>
-                <AnchorPane prefHeight="200.0" prefWidth="250.0"
-                            BorderPane.alignment="CENTER">
-                    <children>
-                        <ImageView fx:id="mainLogo"
-                                   fitHeight="150.0" fitWidth="200.0"
-                                   layoutX="25.0" layoutY="56.0"
-                                   pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@images/1.png"/>
-                            </image>
-                        </ImageView>
-
-                        <Button fx:id="homeBtn"
-                                layoutX="101.0" layoutY="209.0"
-                                mnemonicParsing="false"
-                                onAction="#showHome"
-                                text="Home"/>
-
-                        <Button fx:id="managementBtn"
-                                layoutX="81.0" layoutY="255.0"
-                                mnemonicParsing="false"
-                                onAction="#showManagement"
-                                text="Management"/>
-
-                        <Button fx:id="aboutBtn"
-                                layoutX="101.0" layoutY="300.0"
-                                mnemonicParsing="false"
-                                onAction="#showAbout"
-                                text="About"/>
-
-                        <Button fx:id="creditsBtn"
-                                layoutX="98.0" layoutY="347.0"
-                                mnemonicParsing="false"
-                                onAction="#showCredits"
-                                text="Credits"/>
-                    </children>
-                </AnchorPane>
-            </left>
-        </BorderPane>
-
-    </children>
-</StackPane>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.MainScene">
+   <left>
+      <AnchorPane prefHeight="200.0" prefWidth="150.0" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fx:id="mainLogo" fitHeight="68.0" fitWidth="115.0" layoutX="18.0" layoutY="37.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/logo.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="homeBtn" layoutY="145.0" mnemonicParsing="false" onAction="#showHome" prefHeight="50.0" prefWidth="150.0" text="Home" />
+            <Button fx:id="managementBtn" layoutY="195.0" mnemonicParsing="false" onAction="#showManagement" prefHeight="50.0" prefWidth="150.0" text="Management" />
+            <Button fx:id="creditsBtn" layoutY="295.0" mnemonicParsing="false" onAction="#showCredits" prefHeight="50.0" prefWidth="150.0" text="Credits" />
+            <Button fx:id="aboutBtn" layoutY="245.0" mnemonicParsing="false" onAction="#showAbout" prefHeight="50.0" prefWidth="150.0" text="About" />
+         </children>
+      </AnchorPane>
+   </left>
+   <right>
+      <StackPane fx:id="contentPane" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" BorderPane.alignment="BOTTOM_CENTER" />
+   </right>
+</BorderPane>

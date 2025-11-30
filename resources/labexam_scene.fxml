@@ -3,48 +3,50 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.effect.Blend?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox alignment="CENTER_RIGHT" prefHeight="32.0" prefWidth="900.0" style="-fx-background-color: #e0e0e0; -fx-border-width: 1px; -fx-border-style: solid;">
+      <HBox alignment="CENTER_LEFT" prefHeight="37.0" prefWidth="900.0" spacing="10.0">
          <children>
-            <Label alignment="CENTER" prefHeight="18.0" prefWidth="210.0" text="Hospital Lab Exam Management" textAlignment="CENTER">
-               <font>
-                  <Font name="Segoe UI Bold" size="13.0" />
-               </font>
-            </Label>
-            <StackPane prefHeight="32.0" prefWidth="340.0" />
+            <Label prefHeight="26.0" text="Filter:" />
+            <TextField fx:id="searchField" prefHeight="26.0" prefWidth="196.0" />
+            <Button fx:id="searchButton" mnemonicParsing="false" text="Search" />
+            <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
          </children>
-         <effect>
-            <Blend />
-         </effect>
+         <VBox.margin>
+            <Insets left="5.0" top="5.0" />
+         </VBox.margin>
+         <padding>
+            <Insets left="5.0" />
+         </padding>
       </HBox>
-      <HBox prefHeight="25.0" prefWidth="900.0">
-         <children>
-            <StackPane prefHeight="38.0" prefWidth="17.0" />
-            <Label prefHeight="23.0" prefWidth="134.0" text="Lab Exams">
-               <font>
-                  <Font name="Segoe UI Bold" size="15.0" />
-               </font>
-            </Label>
-         </children>
-      </HBox>
+      <TableView fx:id="examsTable" prefHeight="268.0" prefWidth="890.0">
+        <columns>
+          <TableColumn fx:id="idColumn" prefWidth="121.60000610351562" text="Exam ID" />
+          <TableColumn fx:id="patientNameColumn" minWidth="6.4000244140625" prefWidth="180.20001220703125" text="Patient Name" />
+            <TableColumn fx:id="examTypeColumn" minWidth="1.60003662109375" prefWidth="108.0" text="Exam Type" />
+            <TableColumn fx:id="physicianColumn" prefWidth="150.5999755859375" text="Physician" />
+            <TableColumn fx:id="staffColumn" prefWidth="130.5999755859375" text="Assigned Staff" />
+            <TableColumn fx:id="statusColumn" prefWidth="101.5999755859375" text="Status" />
+            <TableColumn fx:id="dateColumn" prefWidth="119.99993896484375" text="Date Requested" />
+        </columns>
+         <VBox.margin>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </VBox.margin>
+      </TableView>
       <SplitPane dividerPositions="0.5" prefHeight="258.0" prefWidth="879.0" VBox.vgrow="ALWAYS">
          <items>
             <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="216.0" prefWidth="382.0" vgap="5.0">
@@ -66,7 +68,7 @@
                   <Label prefHeight="18.0" prefWidth="81.0" text="Exam Type:" GridPane.rowIndex="2" />
                   <Label prefHeight="18.0" prefWidth="84.0" text="Physician:" GridPane.rowIndex="3" />
                   <Label prefHeight="18.0" prefWidth="84.0" text="Assigned Staff:" GridPane.rowIndex="4" />
-                  <TextField fx:id="examIdField" prefHeight="31.0" prefWidth="245.0" disable="true" GridPane.columnIndex="1" />
+                  <TextField fx:id="examIdField" disable="true" prefHeight="31.0" prefWidth="245.0" GridPane.columnIndex="1" />
                   <TextField fx:id="patientField" prefHeight="30.0" prefWidth="254.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS" />
                   <ComboBox fx:id="examTypeComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                   <ComboBox fx:id="physicianComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
@@ -81,7 +83,7 @@
                   <Insets right="10.0" />
                </padding>
                <children>
-                  <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="233.0" prefWidth="458.0">
+                  <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="238.0" prefWidth="458.0">
                     <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" maxWidth="200.0" minWidth="10.0" prefWidth="94.19999389648439" />
                       <ColumnConstraints hgrow="SOMETIMES" maxWidth="363.9999938964844" minWidth="0.0" prefWidth="363.20000610351565" />
@@ -90,7 +92,8 @@
                       <RowConstraints maxHeight="98.79999389648438" minHeight="10.0" prefHeight="63.60000305175781" vgrow="SOMETIMES" />
                       <RowConstraints maxHeight="98.79999389648438" minHeight="10.0" prefHeight="63.60000305175781" vgrow="SOMETIMES" />
                       <RowConstraints maxHeight="98.79999389648438" minHeight="10.0" prefHeight="63.60000305175781" vgrow="SOMETIMES" />
-                      <RowConstraints maxHeight="191.99998626708987" minHeight="10.0" prefHeight="169.1999969482422" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="191.99998626708987" minHeight="10.0" prefHeight="92.40003662109376" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="191.99998626708987" minHeight="10.0" prefHeight="53.799963378906256" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
                         <Label prefHeight="18.0" prefWidth="78.0" text="Status:" />
@@ -99,8 +102,17 @@
                         <Label alignment="TOP_LEFT" prefHeight="141.0" prefWidth="66.0" text="Remarks:" GridPane.rowIndex="3" />
                         <ComboBox fx:id="statusComboBox" prefWidth="150.0" GridPane.columnIndex="1" />
                         <TextField fx:id="resultsField" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <TextField fx:id="dateField" prefWidth="150.0" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <TextArea fx:id="remarksTextArea" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="159.0" prefWidth="364.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <TextArea fx:id="remarksTextArea" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="84.0" prefWidth="364.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <DatePicker fx:id="dateField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="30.0" prefWidth="900.0" spacing="30.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                           <children>
+                              <Button fx:id="addButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="68.0" text="Add" />
+                              <Button fx:id="updateButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="104.0" text="Update" />
+                              <Button fx:id="deleteButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="69.0" text="Delete" />
+                              <Button fx:id="completeButton" mnemonicParsing="false" text="Complete Exam" />
+                              <StackPane alignment="TOP_RIGHT" prefHeight="34.0" prefWidth="90.0" />
+                           </children>
+                        </HBox>
                      </children>
                      <HBox.margin>
                         <Insets left="10.0" right="10.0" />
@@ -113,39 +125,5 @@
             <Insets left="10.0" right="10.0" />
          </VBox.margin>
       </SplitPane>
-      <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="30.0" prefWidth="900.0" spacing="30.0">
-         <children>
-            <Button fx:id="addButton" mnemonicParsing="false" text="Add" />
-            <Button fx:id="updateButton" mnemonicParsing="false" text="Update" />
-            <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" />
-            <Button fx:id="completeButton" mnemonicParsing="false" text="Complete Exam" />
-            <StackPane alignment="TOP_RIGHT" prefHeight="34.0" prefWidth="90.0" />
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="23.0" prefWidth="900.0">
-         <children>
-            <Line endX="627.2929077148438" endY="6.854534149169922E-6" opacity="0.3" startX="-195.634033203125" startY="1.640319896978326E-5" />
-         </children>
-      </HBox>
-      <TableView fx:id="examsTable" prefHeight="230.0" prefWidth="900.0">
-        <columns>
-          <TableColumn fx:id="idColumn" prefWidth="121.60000610351562" text="Exam ID" />
-          <TableColumn fx:id="patientNameColumn" minWidth="6.4000244140625" prefWidth="180.20001220703125" text="Patient Name" />
-            <TableColumn fx:id="examTypeColumn" minWidth="1.60003662109375" prefWidth="108.0" text="Exam Type" />
-            <TableColumn fx:id="physicianColumn" prefWidth="150.5999755859375" text="Physician" />
-            <TableColumn fx:id="staffColumn" prefWidth="130.5999755859375" text="Assigned Staff" />
-            <TableColumn fx:id="statusColumn" prefWidth="101.5999755859375" text="Status" />
-            <TableColumn fx:id="dateColumn" prefWidth="119.99993896484375" text="Date Requested" />
-        </columns>
-      </TableView>
-      <HBox alignment="CENTER" prefHeight="37.0" prefWidth="900.0" spacing="10.0">
-         <children>
-            <StackPane prefHeight="26.0" prefWidth="407.0" />
-            <Label alignment="CENTER_RIGHT" prefHeight="26.0" prefWidth="63.0" text="Find:" />
-            <TextField fx:id="searchField" prefHeight="26.0" prefWidth="196.0" />
-            <Button fx:id="searchButton" mnemonicParsing="false" text="Search" />
-            <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
-         </children>
-      </HBox>
    </children>
 </VBox>

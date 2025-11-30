@@ -7,59 +7,38 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:controller="ui.WelcomeScene"
-            xmlns="http://javafx.com/javafx/21.0.9"
-            xmlns:fx="http://javafx.com/fxml/1"
-            prefHeight="600.0" prefWidth="900.0"
-            style="-fx-background-color: rgba(255,255,255,0.95);">
-    <children>
-        <ImageView fitHeight="157.0" fitWidth="158.0"
-                   layoutX="371.0" layoutY="160.0"
-                   pickOnBounds="true" preserveRatio="true">
-            <image>
-                <Image url="@../../CMSC22Project/resources/images/2.png" />
-            </image>
-        </ImageView>
-
-        <Label layoutX="251.0" layoutY="315.0"
-               text="WELCOME ADMIN!" textFill="#d51920">
-            <font>
-                <Font name="System Bold" size="44.0" />
-            </font>
-        </Label>
-
-        <Button fx:id="continueBtn"
-                layoutX="358.0" layoutY="390.0"
-                prefHeight="50.0" prefWidth="182.0"
-                text="Continue" onAction="#handleContinue">
-            <font>
-                <Font name="System Bold" size="23.0" />
-            </font>
-        </Button>
-        <Button fx:id="aboutBtn"
-                layoutX="541.0" layoutY="55.0"
-                prefHeight="37.0" prefWidth="166.0"
-                text="About the App" onAction="#handleAbout">
-            <font>
-                <Font name="System Bold" size="16.0" />
-            </font>
-        </Button>
-
-        <Button fx:id="creditsBtn"
-                layoutX="740.0" layoutY="55.0"
-                prefHeight="35.0" prefWidth="118.0"
-                text="Credits" onAction="#handleCredits">
-            <font>
-                <Font name="System Bold" size="16.0" />
-            </font>
-        </Button>
-
-        <ImageView fitHeight="79.0" fitWidth="174.0"
-                   layoutX="42.0" layoutY="34.0"
-                   pickOnBounds="true" preserveRatio="true">
-            <image>
-                <Image url="@../../CMSC22Project/resources/images/1.png" />
-            </image>
-        </ImageView>
-    </children>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.WelcomeScene">
+   <children>
+      <ImageView fitHeight="122.0" fitWidth="113.0" layoutX="395.0" layoutY="156.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/admin.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="welcomeLabel" layoutX="340.0" layoutY="293.0" text="WELCOME, ADMIN!" textFill="#d51920">
+         <font>
+            <Font name="System Bold Italic" size="24.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="51.0" fitWidth="113.0" layoutX="34.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/logo.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="aboutBtn" layoutX="622.0" layoutY="33.0" mnemonicParsing="false" onAction="#handleAbout" prefWidth="136.8" text="About the App" textFill="#d51920">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <Button fx:id="creditsBtn" layoutX="774.0" layoutY="33.0" mnemonicParsing="false" onAction="#handleCredits" prefHeight="30.0" prefWidth="88.0" text="Credits" textFill="#d51920">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <Button fx:id="continueBtn" layoutX="382.0" layoutY="414.0" mnemonicParsing="false" onAction="#handleContinue" prefWidth="136.8" text="Continue to App" textFill="#d51920">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <Label layoutX="275.0" layoutY="335.0" prefWidth="350.0" text="Welcome to Mylah Doctors: Hospital Laboratory Digital Logbook. Manage hospital logs easier, faster, and more accurate than ever before. Explore your dashboard to begin!" textAlignment="CENTER" textFill="#d51920" wrapText="true" />
+   </children>
 </AnchorPane>

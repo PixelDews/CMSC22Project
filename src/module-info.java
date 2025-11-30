@@ -7,4 +7,5 @@ module CMSC22Project {
     exports ui;
     exports utils;
     opens ui to javafx.fxml;
+    
 }

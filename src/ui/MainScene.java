@@ -47,10 +47,25 @@ public class MainScene {
         try {
         	
             AppTab appTab = new AppTab();
-
+            
+            // for staff
             StaffScene staffController = appTab.getStaffController();
             if (staffController != null) {
                 staffController.setHospital(hospital);
+            }
+            
+            // for patient
+            PatientScene patientController = appTab.getPatientController();
+            if (patientController != null) {
+                patientController.setHospital(hospital);
+            }
+            
+            // for logbook
+            LogbookScene logbookController = appTab.getLogbookController();
+            if (logbookController != null) {
+                hospital.setLogBookController(logbookController);
+                logbookController.setHospital(hospital);  
+                logbookController.setLogBook(hospital.getLogBook());
             }
 
             BorderPane pane = new BorderPane();

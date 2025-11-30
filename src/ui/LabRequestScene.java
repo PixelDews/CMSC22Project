@@ -153,6 +153,10 @@ public class LabRequestScene {
         staffComboBox.setValue(request.getAssignedStaff());
         statusComboBox.setValue(request.getStatus());
         notesTextArea.setText(request.getNotes());
+        
+        // Disable patient selection during update (as per requirements)
+        patientComboBox.setDisable(true);
+        requestIdField.setDisable(true);
     }
 
     // Clears all form fields
@@ -163,6 +167,10 @@ public class LabRequestScene {
         staffComboBox.setValue(null);
         statusComboBox.setValue(null);
         notesTextArea.clear();
+        
+        // Re-enable patient selection after clearing
+        patientComboBox.setDisable(false);
+        requestIdField.setDisable(false);
     }
 
     // Disables update and delete buttons
@@ -198,8 +206,14 @@ public class LabRequestScene {
         String status = statusComboBox.getValue();
         String notes = notesTextArea.getText();
 
-        selectedRequest.updateRequest(examType, staff, status, notes);
+        // Update the selected request with new values
+        selectedRequest.setExamType(examType);
+        selectedRequest.setAssignedStaff(staff);
+        selectedRequest.setStatus(status);
+        selectedRequest.setNotes(notes);
+        
         refreshAllData();
+        clearForm();
         showAlert("Success", "Lab request updated successfully.");
     }
 
@@ -276,6 +290,7 @@ public class LabRequestScene {
     private void refreshTable() {
         if (hospital != null) {
             requestTable.setItems(FXCollections.observableArrayList(hospital.getAllLabRequests()));
+            requestTable.refresh(); // Force table to update
         }
     }
     

@@ -1,166 +1,199 @@
 package ui;
 
-import hospital.Hospital;
-import hospital.LabExam;
-import hospital.Patient;
-import hospital.Staff;
+import hospital.*;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class LabRequestScene {
 
-    @FXML private TextField tfRequestID;
-    @FXML private TextField tfPatientName;
-    @FXML private ComboBox<String> cbExamType;
-    @FXML private ComboBox<Staff> cbAssignedStaff;
-    @FXML private ComboBox<String> cbStatus;
-    @FXML private TextArea taNotes;
+    private Hospital hospital; // Passed from MainApp
 
-    @FXML private TableView<LabExam> tvLabRequests;
+    // --- FXML Controls ---
+    @FXML private TextField requestIDField;
+    @FXML private ComboBox<Patient> patientComboBox;
+    @FXML private ComboBox<String> examTypeComboBox;
+    @FXML private ComboBox<Staff> assignedStaffComboBox;
+    @FXML private ComboBox<String> statusComboBox;
+    @FXML private TextArea notesTextArea;
+
+    @FXML private TableView<LabExam> tableLabRequests;
     @FXML private TableColumn<LabExam, String> colRequestID;
-    @FXML private TableColumn<LabExam, String> colPatientName;
+    @FXML private TableColumn<LabExam, String> colPatient;
     @FXML private TableColumn<LabExam, String> colExamType;
-    @FXML private TableColumn<LabExam, String> colAssignedStaff;
+    @FXML private TableColumn<LabExam, String> colStaff;
     @FXML private TableColumn<LabExam, String> colStatus;
     @FXML private TableColumn<LabExam, String> colDateRequested;
 
-    @FXML private TextField tfSearch;
-    @FXML private Button btnAdd;
-    @FXML private Button btnUpdate;
-    @FXML private Button btnDelete;
-    @FXML private Button btnSearch;
-    @FXML private Button btnReset;
-
-    private Hospital hospital;
-    private ObservableList<LabExam> labData;
-
+    // --- Called by MainApp after FXMLLoader ---
     public void setHospital(Hospital hospital) {
         this.hospital = hospital;
-        initializeData();
+        loadComboBoxes();
+        loadTable();
     }
 
-    private void initializeData() {
-        // Populate ComboBoxes
-        cbExamType.setItems(FXCollections.observableArrayList("CBC", "Urinalysis", "FBS", "Lipid Profile",  "PCR", "X-Ray"));
-        cbStatus.setItems(FXCollections.observableArrayList(LabExam.ORDERED, LabExam.IN_PROGRESS, LabExam.COMPLETED, LabExam.CANCELLED));
+    @FXML
+    public void initialize() {
+        requestIDField.setEditable(false);
 
-        cbAssignedStaff.setItems(FXCollections.observableArrayList(hospital.getStaffList()));
+        // Auto-fill Request ID when patient is selected
+        patientComboBox.setOnAction(event -> {
+            Patient selectedPatient = patientComboBox.getValue();
+            if (selectedPatient != null) {
+                requestIDField.setText("REQ-" + selectedPatient.getID());
+            } else {
+                requestIDField.clear();
+            }
+        });
 
-        // Initialize Table
+        examTypeComboBox.setItems(FXCollections.observableArrayList(LabExam.getAvailableTypes()));
+        statusComboBox.setItems(FXCollections.observableArrayList(LabExam.getAvailableStatuses()));
+
+        // Setup table columns
         colRequestID.setCellValueFactory(new PropertyValueFactory<>("requestID"));
-        colPatientName.setCellValueFactory(data -> {
-            if (data.getValue().getPatient() != null)
-                return new javafx.beans.property.SimpleStringProperty(data.getValue().getPatient().getName());
-            else return new javafx.beans.property.SimpleStringProperty("");
-        });
         colExamType.setCellValueFactory(new PropertyValueFactory<>("type"));
-        colAssignedStaff.setCellValueFactory(data -> {
-            if (data.getValue().getStaff() != null)
-                return new javafx.beans.property.SimpleStringProperty(data.getValue().getStaff().getName());
-            else return new javafx.beans.property.SimpleStringProperty("");
-        });
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colDateRequested.setCellValueFactory(new PropertyValueFactory<>("dateRequested"));
 
-        labData = FXCollections.observableArrayList(hospital.getAllLabExams());
-        tvLabRequests.setItems(labData);
+        // For patient and staff, wrap name as observable
+        colPatient.setCellValueFactory(cell ->
+            new javafx.beans.property.SimpleStringProperty(cell.getValue().getPatient().getName())
+        );
+        colStaff.setCellValueFactory(cell ->
+            new javafx.beans.property.SimpleStringProperty(
+                cell.getValue().getStaff() != null ? cell.getValue().getStaff().getName() : ""
+            )
+        );
 
-        // Select table row to populate fields
-        tvLabRequests.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-            if (newSelection != null) {
-                tfRequestID.setText(newSelection.getRequestID());
-                tfPatientName.setText(newSelection.getPatient().getName());
-                cbExamType.setValue(newSelection.getType());
-                cbAssignedStaff.setValue(newSelection.getStaff());
-                cbStatus.setValue(newSelection.getStatus());
-                taNotes.setText(newSelection.getNotes());
+        // Select table row to populate form
+        tableLabRequests.setOnMouseClicked((MouseEvent event) -> {
+            LabExam selected = tableLabRequests.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                populateForm(selected);
             }
         });
     }
 
-    @FXML
-    private void addLabRequest() {
-        if (tfPatientName.getText().isEmpty() || cbExamType.getValue() == null) return;
-
-        // Find or create Patient from hospital list
-        Patient patient = hospital.getPatientList().stream()
-                .filter(p -> p.getName().equals(tfPatientName.getText()))
-                .findFirst().orElse(null);
-
-
-        LabExam labExam = new LabExam(cbExamType.getValue(), null, patient);
-        labExam.setRequestID(tfRequestID.getText());
-        labExam.setStaff(cbAssignedStaff.getValue());
-        labExam.setStatus(cbStatus.getValue() != null ? cbStatus.getValue() : LabExam.ORDERED);
-        labExam.setNotes(taNotes.getText());
-        labExam.setDateRequested(java.time.LocalDateTime.now().toString());
-        labExam.setHospital(hospital);
-
-        hospital.getAllLabExams().add(labExam);
-        labData.add(labExam);
-
-        clearFields();
-    }
-
-    @FXML
-    private void updateLabRequest() {
-        LabExam selected = tvLabRequests.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
-
-        selected.setRequestID(tfRequestID.getText());
-        selected.setType(cbExamType.getValue());
-        selected.setStaff(cbAssignedStaff.getValue());
-        selected.setStatus(cbStatus.getValue());
-        selected.setNotes(taNotes.getText());
-
-
-        tvLabRequests.refresh();
-        clearFields();
-    }
-
-    @FXML
-    private void deleteLabRequest() {
-        LabExam selected = tvLabRequests.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
-
-        hospital.getAllLabExams().remove(selected);
-        labData.remove(selected);
-        clearFields();
-    }
-
-    @FXML
-    private void searchLabRequests() {
-        String search = tfSearch.getText().toLowerCase();
-        if (search.isEmpty()) return;
-
-        ObservableList<LabExam> filtered = FXCollections.observableArrayList();
-        for (LabExam lab : hospital.getAllLabExams()) {
-            if (lab.getRequestID().toLowerCase().contains(search) ||
-                lab.getPatient().getName().toLowerCase().contains(search) ||
-                lab.getType().toLowerCase().contains(search) ||
-                (lab.getStaff() != null && lab.getStaff().getName().toLowerCase().contains(search)) ||
-                lab.getStatus().toLowerCase().contains(search)) {
-                filtered.add(lab);
-            }
+    private void loadComboBoxes() {
+        if (hospital != null) {
+            patientComboBox.setItems(FXCollections.observableArrayList(hospital.getPatientList()));
+            assignedStaffComboBox.setItems(FXCollections.observableArrayList(hospital.getStaffList()));
         }
-        tvLabRequests.setItems(filtered);
+    }
+
+    private void loadTable() {
+        if (hospital != null) {
+            tableLabRequests.setItems(FXCollections.observableArrayList(hospital.getLabExams()));
+        }
+    }
+
+    private void populateForm(LabExam exam) {
+        requestIDField.setText(exam.getRequestID());
+        patientComboBox.setValue(exam.getPatient());
+        examTypeComboBox.setValue(exam.getType());
+        assignedStaffComboBox.setValue(exam.getStaff());
+        statusComboBox.setValue(exam.getStatus());
+        notesTextArea.setText(exam.getNotes());
+    }
+
+    // --- Button Actions ---
+    @FXML
+    private void handleAdd() {
+        Patient patient = patientComboBox.getValue();
+        String requestID = requestIDField.getText();
+        String type = examTypeComboBox.getValue();
+        Staff staff = assignedStaffComboBox.getValue();
+        String status = statusComboBox.getValue();
+        String notes = notesTextArea.getText();
+
+        if (patient == null || type == null || status == null) {
+            showAlert("Please select patient, exam type, and status.");
+            return;
+        }
+
+        LabExam newExam = new LabExam(requestID, patient, type, staff, status, notes);
+        
+        // --- Set current date and time for dateRequested ---
+        newExam.setDateRequested(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
+        
+        hospital.addLabExam(newExam);
+        loadTable();
+        clearForm();
     }
 
     @FXML
-    private void resetSearch() {
-        tfSearch.clear();
-        tvLabRequests.setItems(labData);
+    private void handleUpdate() {
+        LabExam selected = tableLabRequests.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showAlert("Please select a lab request to update.");
+            return;
+        }
+
+        selected.setRequestID(requestIDField.getText());
+        selected.setPatient(patientComboBox.getValue());
+        selected.setType(examTypeComboBox.getValue());
+        selected.setStaff(assignedStaffComboBox.getValue());
+        selected.setStatus(statusComboBox.getValue());
+        selected.setNotes(notesTextArea.getText());
+
+        loadTable();
+        clearForm();
     }
 
-    private void clearFields() {
-        tfRequestID.clear();
-        tfPatientName.clear();
-        cbExamType.getSelectionModel().clearSelection();
-        cbAssignedStaff.getSelectionModel().clearSelection();
-        cbStatus.getSelectionModel().clearSelection();
-        taNotes.clear();
+    @FXML
+    private void handleDelete() {
+        LabExam selected = tableLabRequests.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showAlert("Please select a lab request to delete.");
+            return;
+        }
+
+        hospital.getLabExams().remove(selected);
+        loadTable();
+        clearForm();
+    }
+
+    @FXML
+    private void handleReset() {
+        clearForm();
+    }
+
+    @FXML
+    private void handleSearch() {
+        String searchTerm = notesTextArea.getText().trim().toLowerCase();
+        if (searchTerm.isEmpty()) {
+            loadTable();
+            return;
+        }
+
+        tableLabRequests.setItems(FXCollections.observableArrayList(
+            hospital.getLabExams().stream()
+                .filter(exam -> exam.getPatient().getName().toLowerCase().contains(searchTerm)
+                        || exam.getType().toLowerCase().contains(searchTerm)
+                        || exam.getStatus().toLowerCase().contains(searchTerm))
+                .toList()
+        ));
+    }
+
+    // --- Helper Methods ---
+    private void clearForm() {
+        requestIDField.clear();
+        patientComboBox.setValue(null);
+        examTypeComboBox.setValue(null);
+        assignedStaffComboBox.setValue(null);
+        statusComboBox.setValue(null);
+        notesTextArea.clear();
+    }
+
+    private void showAlert(String msg) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Warning");
+        alert.setHeaderText(null);
+        alert.setContentText(msg);
+        alert.showAndWait();
     }
 }

@@ -34,6 +34,7 @@ public class LabExam {
     public static final String PCR = "PCR";
     public static final String XRAY = "X-Ray";
 
+    // Default constructor for creating with just type, physician, and patient
     public LabExam(String type, Staff physician, Patient patient){
         this.id = "EXAM-" + (++numOfExams);
         this.requestID = this.id;               // Default request ID
@@ -43,6 +44,18 @@ public class LabExam {
         this.status = LabExam.REQUESTED;
         this.notes = "";
         this.dateRequested = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
+
+    // --- NEW: Constructor for LabRequestScene to create fully populated entries ---
+    public LabExam(String requestID, Patient patient, String type, Staff staff, String status, String notes){
+        this.id = "EXAM-" + (++numOfExams);     // Auto-generated internal ID
+        this.requestID = requestID;             // Set from LabRequestScene
+        this.patient = patient;                 // Selected patient
+        this.type = type;                       // Selected exam type
+        this.staff = staff;                     // Assigned staff
+        this.status = status;                   // Selected status
+        this.notes = notes;                     // User input notes
+        this.dateRequested = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")); // Current date/time
     }
 
     // --- Update exam ---
@@ -93,10 +106,10 @@ public class LabExam {
     public String getID() { return id; }
 
     public String getRequestID() { return requestID; }
-    public void setRequestID(String requestID) { this.requestID = requestID; }
+    public void setRequestID(String requestID) { this.requestID = requestID; } //Adds request ID
 
     public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public void setType(String type) { this.type = type; } //Sets exam type
 
     public String getDateRequested() { return dateRequested; }
     public void setDateRequested(String dateRequested) { this.dateRequested = dateRequested; }
@@ -105,13 +118,13 @@ public class LabExam {
     public void setPhysician(Staff physician) { this.physician = physician; }
 
     public Patient getPatient() { return patient; }
-    public void setPatient(Patient patient) { this.patient = patient; }
+    public void setPatient(Patient patient) { this.patient = patient; } //Sets patient
 
     public Staff getStaff() { return staff; }
-    public void setStaff(Staff staff) { this.staff = staff; }
+    public void setStaff(Staff staff) { this.staff = staff; } //Sets assigned staff
 
     public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public void setStatus(String status) { this.status = status; } //Sets status
 
     public String getResults() { return results != null ? results : ""; }
     public void setResults(String results) { this.results = results; }
@@ -120,7 +133,7 @@ public class LabExam {
     public void setRemarks(String remarks) { this.remarks = remarks; }
 
     public String getNotes() { return notes != null ? notes : ""; }
-    public void setNotes(String notes) { this.notes = notes; }
+    public void setNotes(String notes) { this.notes = notes; } //Sets notes
 
     public Hospital getHospital() { return hospital; }
     public void setHospital(Hospital hospital) { this.hospital = hospital; }

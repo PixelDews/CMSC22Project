@@ -125,5 +125,7 @@ public class Hospital {
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}
+	
+	
 
 }

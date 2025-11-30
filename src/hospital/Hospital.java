@@ -8,6 +8,7 @@ public class Hospital {
     private ArrayList<Patient> patientList;
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
+    private ArrayList<LabRequest> labRequests; // Added: Stores all lab requests
 
     public Hospital(String name, LogBook logBook) {
         this.name = name;
@@ -15,6 +16,7 @@ public class Hospital {
         this.patientList = new ArrayList<>();
         this.logBook = logBook; // Initialize LogBook
         this.labExams = new ArrayList<>();  // Initialize the labExams list
+        this.labRequests = new ArrayList<>(); // Added: Initialize lab requests list
     }
 
     public void addStaff(Staff staff) {
@@ -58,7 +60,7 @@ public class Hospital {
 
     public LabExam requestLabExam(String type, Staff physician, Patient patient) {
     	LabExam labExam = new LabExam(type, physician, patient);
-    	labExam.setDateRequested(getCurrentTimestamp());
+    	labExam.setDate_Requested(getCurrentTimestamp());
         labExam.setHospital(this);
         labExams.add(labExam);
         return labExam;
@@ -117,6 +119,23 @@ public class Hospital {
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
 
+    // Added: Adds a new lab request to the system
+    public void addLabRequest(LabRequest request) {
+        labRequests.add(request);
+        logAction(Log.SYSTEM, "LabRequest", "Added lab request: " + request.getRequestId(), getCurrentTimestamp());
+    }
+
+    // Added: Returns all lab requests
+    public ArrayList<LabRequest> getAllLabRequests() {
+        return this.labRequests;
+    }
+
+    // Added: Removes a lab request
+    public void removeLabRequest(LabRequest request) {
+        labRequests.remove(request);
+        logAction(Log.SYSTEM, "LabRequest", "Removed lab request: " + request.getRequestId(), getCurrentTimestamp());
+    }
+
     public void logAction(String action, String tag, String message, String timestamp) {
         logBook.addToLogbook(action, tag, message, timestamp);
     }
@@ -125,7 +144,5 @@ public class Hospital {
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}
-	
-	
 
 }

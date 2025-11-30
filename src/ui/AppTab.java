@@ -31,8 +31,8 @@ public class AppTab extends TabPane {
 		    
 		    this.staffController = staffLoader.getController();
 		    this.patientController = patientLoader.getController();
-		    this.patientController.setAppTab(this); // Added: Set AppTab reference in PatientScene
-		    this.labRequestController = labRequestLoader.getController(); // Added: Get lab request controller
+		    this.patientController.setAppTab(this); // Set AppTab reference in PatientScene (Added by Dylan)
+		    this.labRequestController = labRequestLoader.getController(); // Gets lab request controller (Added by Dylan)
 		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");
@@ -67,7 +67,7 @@ public class AppTab extends TabPane {
 	public PatientScene getPatientController() { return this.patientController; }
 	public void setPatientController(PatientScene patientController) { this.patientController = patientController; }
 	
-	// Added: Getter for lab request controller
+	// Getter for lab request controller (Added by Dylan)
 	public LabRequestScene getLabRequestController() { return this.labRequestController; }
 	public void setLabRequestController(LabRequestScene labRequestController) { this.labRequestController = labRequestController; }
 }

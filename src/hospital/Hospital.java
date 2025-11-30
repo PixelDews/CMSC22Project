@@ -8,7 +8,7 @@ public class Hospital {
     private ArrayList<Patient> patientList;
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
-    private ArrayList<LabRequest> labRequests; // Added: Stores all lab requests
+    private ArrayList<LabRequest> labRequests; // Stores all lab requests (Added by Dylan)
 
     public Hospital(String name, LogBook logBook) {
         this.name = name;
@@ -16,7 +16,7 @@ public class Hospital {
         this.patientList = new ArrayList<>();
         this.logBook = logBook; // Initialize LogBook
         this.labExams = new ArrayList<>();  // Initialize the labExams list
-        this.labRequests = new ArrayList<>(); // Added: Initialize lab requests list
+        this.labRequests = new ArrayList<>(); // Initialize lab requests list (Added by Dylan)
     }
 
     public void addStaff(Staff staff) {
@@ -106,31 +106,31 @@ public class Hospital {
         return this.labExams;
     }
 
-    // Adds a new LabExam (so the LabRequestScene add works)
+    // Adds a new LabExam (so the LabRequestScene add works) (Added by Dylan)
     public void addLabExam(LabExam exam) {
         exam.setHospital(this);
         labExams.add(exam);
     }
 
-    // Removes a LabExam (so the LabRequestScene delete works)
+    // Removes a LabExam (so the LabRequestScene delete works) (Added bu Dylan)
     public void removeLabExam(LabExam exam) {
         labExams.remove(exam);
     }
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
 
-    // Added: Adds a new lab request to the system
+    // Adds a new lab request to the system (Added by Dylan)
     public void addLabRequest(LabRequest request) {
         labRequests.add(request);
         logAction(Log.SYSTEM, "LabRequest", "Added lab request: " + request.getRequestId(), getCurrentTimestamp());
     }
 
-    // Added: Returns all lab requests
+    // Returns all lab requests (Added by Dylan)
     public ArrayList<LabRequest> getAllLabRequests() {
         return this.labRequests;
     }
 
-    // Added: Removes a lab request
+    // Removes a lab request (Added by Dylan)
     public void removeLabRequest(LabRequest request) {
         labRequests.remove(request);
         logAction(Log.SYSTEM, "LabRequest", "Removed lab request: " + request.getRequestId(), getCurrentTimestamp());

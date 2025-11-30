@@ -24,7 +24,7 @@ public class MainApp extends Application {
             
             StaffScene staffController = appTab.getStaffController();
             PatientScene patientController = appTab.getPatientController();
-            LabRequestScene labRequestController = appTab.getLabRequestController(); // Added: Get lab request controller
+            LabRequestScene labRequestController = appTab.getLabRequestController(); //Get lab request controller (Added by Dylan)
 
             Scene scene = new Scene(root);
             scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
@@ -34,7 +34,7 @@ public class MainApp extends Application {
             
             staffController.setHospital(hospital);
             patientController.setHospital(hospital);
-            labRequestController.setHospital(hospital); // Added: Set hospital for lab request scene
+            labRequestController.setHospital(hospital); // Sets hospital for lab request scene (Added by Dylan) 
 
             primaryStage.setTitle("Hospital Laboratory Logger");
             primaryStage.setScene(scene);

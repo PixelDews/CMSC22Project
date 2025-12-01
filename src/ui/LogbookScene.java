@@ -102,12 +102,16 @@ public class LogbookScene {
         List<String> authorList = new ArrayList<>(authors);
         List<String> tagList = new ArrayList<>(tags);
 
+        authorList.add(0, "");
+
+        
         // Optionally sort alphabetically
         Collections.sort(authorList);
         Collections.sort(tagList);
                 
         authorCombo.setItems(FXCollections.observableArrayList(authorList));
         tagField.setItems(FXCollections.observableArrayList(tagList));
+        tagList.add(0, "");
         tagCombo.setItems(FXCollections.observableArrayList(tagList));
 
     }
@@ -120,7 +124,7 @@ public class LogbookScene {
     
     private void refreshTableView() {
         if (hospital == null) return;
-
+        logTable.setItems(hospital.getLogBook().getLogs());
         logTable.refresh();       //  refresh to reflect changes
         refreshComboBox();
     }
@@ -148,10 +152,10 @@ public class LogbookScene {
         	AlertSystem.showAlert(AlertType.ERROR, "Missing message", "Please enter a log message.");
         	return;
         }
-        
-        
-                
+              
         hospital.getLogBook().addToLogbook(author, tag, message);
+        AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", "Log appended successfully.");
+
         refreshTableView();  
     }
     

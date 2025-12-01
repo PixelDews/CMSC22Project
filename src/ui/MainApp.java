@@ -17,6 +17,7 @@ public class MainApp extends Application {
 		
 		try
 		{	
+			AppTab appTab = new AppTab();
 			LogBook logBook = new LogBook();
 			Hospital hospital = new Hospital("Mylah's Hospital", logBook);
 			
@@ -33,11 +34,8 @@ public class MainApp extends Application {
             PatientScene patientController = appTab.getPatientController();
             LabRequestScene labRequestController = appTab.getLabRequestController(); //Get lab request controller (Added by Dylan)
 
-            Scene scene = new Scene(root);
+            Scene scene = new Scene(loginRoot);
             scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
-
-            LogBook logBook = new LogBook();
-            Hospital hospital = new Hospital("Mylah's Hospital", logBook);
             
             staffController.setHospital(hospital);
             patientController.setHospital(hospital);

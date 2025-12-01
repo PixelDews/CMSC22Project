@@ -40,7 +40,8 @@ public class PatientScene {
     private String originalDob   = "";      // stores original DOB for change detection
     private String originalSex   = "";      // stores original sex for change detection
     private String originalNotes = "";      // stores original notes for change detection
-
+    private AppTab appTab;
+    
     // runs automatically after FXML is loaded; wires up table, inputs, and buttons
     @FXML
     private void initialize() {
@@ -294,7 +295,11 @@ public class PatientScene {
         refreshLabRequestScene(); // Refresh lab request scene after deleting patient (Added by Dylan)
     }
 
-    // filters the patient table based on the current search text
+    private void refreshLabRequestScene() {
+		
+	}
+
+	// filters the patient table based on the current search text
     private void searchPatient() {
         if (hospital == null) {
             return; // guard against calls before hospital is wired
@@ -393,4 +398,8 @@ public class PatientScene {
 
         updateButton.setDisable(!changed);
     }
+
+	public void setAppTab(AppTab appTab) {
+		this.appTab = appTab;
+	}
 }

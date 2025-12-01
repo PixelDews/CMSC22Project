@@ -16,8 +16,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.LabRequestScene">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.LabRequestScene">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="37.0" prefWidth="900.0" spacing="10.0">
          <children>
@@ -119,11 +118,6 @@
             <Button fx:id="updateButton" mnemonicParsing="false" text="Update" />
             <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" />
             <StackPane alignment="TOP_RIGHT" prefHeight="34.0" prefWidth="90.0" />
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="23.0" prefWidth="900.0">
-         <children>
-            <Line endX="627.2929077148438" endY="6.854534149169922E-6" opacity="0.3" startX="-195.634033203125" startY="1.640319896978326E-5" />
          </children>
       </HBox>
       <!-- Table for displaying lab requests -->

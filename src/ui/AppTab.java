@@ -11,6 +11,7 @@ public class AppTab extends TabPane {
 	
 	private StaffScene staffController; 
 	private PatientScene patientController;
+	private LogbookScene logbookController;
 	private LabRequestScene labRequestController; //Added Lab Request scene controller
 	
 	AppTab(){
@@ -69,4 +70,13 @@ public class AppTab extends TabPane {
 
 	public LogbookScene getLogbookController() { return logbookController; }
 	public void setLogbookController(LogbookScene logbookController) { this.logbookController = logbookController; }
+
+
+	public LabRequestScene getLabRequestController() {
+		return labRequestController;
+	}
+
+	public void setLabRequestController(LabRequestScene labRequestController) {
+		this.labRequestController = labRequestController;
+	}
 }

@@ -6,13 +6,18 @@ import java.util.Date;
 import ui.LogbookScene;
 
 public class Hospital {
-    private String name;
+    public static String USERNAME_LOGIN="a";
+    public static String PASSWORD_LOGIN="a";
+
+	private String name;
     private ArrayList<Staff> staffList;
     private ArrayList<Patient> patientList;
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
     private ArrayList<LabRequest> labRequests; // Stores all lab requests (Added by Dylan)
-
+    private LogbookScene logBookController;
+    
+    
     public Hospital(String name, LogBook logBook) {
         this.name = name;
         this.staffList = new ArrayList<>();
@@ -131,5 +136,13 @@ public class Hospital {
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}
+
+	public LogBook getLogBook() {
+		return this.logBook;
+	}
+
+	public void setLogBookController(LogbookScene logbookScene) {
+		this.logBookController = logbookScene;
+	}
 
 }

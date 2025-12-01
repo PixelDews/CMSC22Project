@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="ui.LabExamScene" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="37.0" prefWidth="900.0" spacing="10.0">
          <children>
@@ -69,7 +69,7 @@
                   <Label prefHeight="18.0" prefWidth="84.0" text="Physician:" GridPane.rowIndex="3" />
                   <Label prefHeight="18.0" prefWidth="84.0" text="Assigned Staff:" GridPane.rowIndex="4" />
                   <TextField fx:id="examIdField" disable="true" prefHeight="31.0" prefWidth="245.0" GridPane.columnIndex="1" />
-                  <TextField fx:id="patientField" prefHeight="30.0" prefWidth="254.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS" />
+				  <ComboBox fx:id="patientComboBox" prefHeight="30.0" prefWidth="254.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <ComboBox fx:id="examTypeComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                   <ComboBox fx:id="physicianComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                   <ComboBox fx:id="staffComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />

@@ -7,6 +7,8 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
+import utils.AlertSystem;
+
 import java.util.Optional;
 
 import hospital.*;
@@ -194,7 +196,7 @@ public class StaffScene {
 
         // name must not be empty
         if (name.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing name", "Please enter a staff name.");
+            AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing name", "Please enter a staff name.");
             return;
         }
 
@@ -204,13 +206,13 @@ public class StaffScene {
 
         // validate role selection
         if (role == null || role.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing role", "Please select a role.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing role", "Please select a role.");
             return;
         }
 
         // validate status selection
         if (status == null || status.isEmpty()) {
-        	showAlert(Alert.AlertType.WARNING, "Missing status", "Please select a status.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing status", "Please select a status.");
             return;
         }
 
@@ -253,7 +255,7 @@ public class StaffScene {
                 // refresh table and reselect updated staff
                 refreshStaffTable();
                 staffTable.getSelectionModel().select(existingStaff);
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
+                AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
             }
             
             return;  // else don't update existing staff
@@ -274,7 +276,7 @@ public class StaffScene {
         // clear fields after adding new staff
         clearFields();
 
-        showAlert(Alert.AlertType.INFORMATION, "Success", "New staff member added successfully.");
+        AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", "New staff member added successfully.");
     }
 
     
@@ -293,7 +295,7 @@ public class StaffScene {
     private void deleteStaff() {
         Staff selected = staffTable.getSelectionModel().getSelectedItem();  // retrieve selected
         if (selected == null) {  // just in case user is able to press delete btn even without selecting anything
-            showAlert(Alert.AlertType.WARNING, "No selection", "Please select a staff member to delete.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "No selection", "Please select a staff member to delete.");
             return;
         }
 
@@ -309,7 +311,7 @@ public class StaffScene {
 
         // DO NOT allow deletion of active staff
         if (Staff.ACTIVE.equals(selected.getStatus())) {
-            showAlert(Alert.AlertType.ERROR, "Cannot delete", "This staff member is Active. Set them to Inactive first.");
+        	AlertSystem.showAlert(Alert.AlertType.ERROR, "Cannot delete", "This staff member is Active. Set them to Inactive first.");
             return;
         }
 
@@ -328,7 +330,7 @@ public class StaffScene {
         // get the selected staff from the table
         Staff selected = staffTable.getSelectionModel().getSelectedItem();
         if (selected == null) {  // in case user is able to press update btn even without selecting anything
-            showAlert(Alert.AlertType.WARNING, "No selection", "Please select a staff member to update.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "No selection", "Please select a staff member to update.");
             return;
         }
         
@@ -339,7 +341,7 @@ public class StaffScene {
 
         // check all input fields
         if (newName.isEmpty() || newRole == null || newRole.isEmpty() || newStatus == null || newStatus.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing information", "Please ensure all fields are filled.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing information", "Please ensure all fields are filled.");
             return;
         }
 
@@ -382,7 +384,7 @@ public class StaffScene {
                 // refresh the table and reselect that staff
                 searchStaff();  // retain search field
                 staffTable.getSelectionModel().select(existingStaff);
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
+                AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
             }
 
         } else {
@@ -397,7 +399,7 @@ public class StaffScene {
             // refresh the table and reselect updated staff
             searchStaff();  // retain search field
             staffTable.getSelectionModel().select(selected);
-            showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
+            AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", "Staff details updated successfully.");
         }
     }
 
@@ -537,13 +539,4 @@ public class StaffScene {
         return lc;
     }
    
-    // show alert with given type, title, message
-    // esc key will close 
-    private void showAlert(Alert.AlertType type, String title, String message) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
 }

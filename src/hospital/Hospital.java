@@ -1,11 +1,17 @@
 package hospital;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Date;
 
 import ui.LogbookScene;
 
-public class Hospital {
+public class Hospital implements Serializable {
     public static String USERNAME_LOGIN="a";
     public static String PASSWORD_LOGIN="a";
 
@@ -15,8 +21,10 @@ public class Hospital {
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
     private ArrayList<LabRequest> labRequests; // Stores all lab requests (Added by Dylan)
-    private LogbookScene logBookController;
     
+    private int nextStaffID = 0;
+    private int nextPatientID = 0;
+    private int nextLabExamID = 0;
     
     public Hospital(String name, LogBook logBook) {
         this.name = name;
@@ -29,20 +37,22 @@ public class Hospital {
 
     public void addStaff(Staff staff) {
         staffList.add(staff);
+        staff.setID("STF-" + (++nextStaffID));
         staff.setHospital(this);
-        this.logBookController.addLog(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName());
+        this.logBook.addToLogbook(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName());
     }
 
     public void deleteStaff(Staff staff) {
         if(staff.getStatus().equals(Staff.ACTIVE)) return;  // cannot remove active staff
         staffList.remove(staff);
-        this.logBookController.addLog(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName());
+        this.logBook.addToLogbook(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName());
     }
 
     public void addPatient(Patient patient) {
         patientList.add(patient);
         patient.setHospital(this);
-        this.logBookController.addLog(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName());
+        patient.setID("PAT-" + (++nextPatientID));
+        this.logBook.addToLogbook(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName());
     }
 
     public void deletePatient(Patient patient) {
@@ -62,12 +72,12 @@ public class Hospital {
         }
 
         patientList.remove(patient);
-        this.logBookController.addLog(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName());
+        this.logBook.addToLogbook(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName());
     }
     
 
     public LabExam requestLabExam(String type, Staff physician, Patient patient) {
-    	LabExam labExam = new LabExam(type, physician, patient);
+    	LabExam labExam = new LabExam(nextLabExamID, type, physician, patient);
     	labExam.setDate_Requested(getCurrentTimestamp());
         labExam.setHospital(this);
         labExams.add(labExam);
@@ -114,7 +124,7 @@ public class Hospital {
     // Adds a new lab request to the system (Added by Dylan)
     public void addLabRequest(LabRequest request) {
         labRequests.add(request);
-        logAction(Log.SYSTEM, "LabRequest", "Added lab request: " + request.getRequestId(), getCurrentTimestamp());
+        this.logBook.addToLogbook(Log.SYSTEM, "LabRequest", "Added lab request: " + request.getRequestId());
     }
 
     // Returns all lab requests (Added by Dylan)
@@ -125,13 +135,10 @@ public class Hospital {
     // Removes a lab request (Added by Dylan)
     public void removeLabRequest(LabRequest request) {
         labRequests.remove(request);
-        logAction(Log.SYSTEM, "LabRequest", "Removed lab request: " + request.getRequestId(), getCurrentTimestamp());
+        this.logBook.addToLogbook(Log.SYSTEM, "LabRequest", "Removed lab request: " + request.getRequestId());
     }
 
-    public void logAction(String action, String tag, String message, String timestamp) {
-        logBook.addToLogbook(action, tag, message, timestamp);
-    }
-    
+
     public static String getCurrentTimestamp() {Date date = new Date(); return date.toString();}
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
@@ -141,8 +148,5 @@ public class Hospital {
 		return this.logBook;
 	}
 
-	public void setLogBookController(LogbookScene logbookScene) {
-		this.logBookController = logbookScene;
-	}
 
 }

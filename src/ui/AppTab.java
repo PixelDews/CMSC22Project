@@ -34,6 +34,7 @@ public class AppTab extends TabPane {
 		    this.patientController = patientLoader.getController();
 		    this.patientController.setAppTab(this); // Set AppTab reference in PatientScene (Added by Dylan)
 		    this.labRequestController = labRequestLoader.getController(); // Gets lab request controller (Added by Dylan)
+		    this.logbookController = logbookLoader.getController();
 		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");

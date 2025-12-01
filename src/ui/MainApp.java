@@ -7,10 +7,17 @@ import javafx.stage.Stage;
 import javafx.application.*;
 import javafx.fxml.FXMLLoader;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+import utils.ReadWrite;
 import hospital.Hospital;
 import hospital.LogBook;
 
 public class MainApp extends Application {
+	
+	Path savePath = Paths.get("save_data/hospital.dat");
+	Hospital hospital;
 	
 	@Override
 	public void start(Stage primaryStage) {
@@ -18,9 +25,17 @@ public class MainApp extends Application {
 		try
 		{	
 			AppTab appTab = new AppTab();
-			LogBook logBook = new LogBook();
-			Hospital hospital = new Hospital("Mylah's Hospital", logBook);
-			
+            LogBook logBook;
+
+	        if (java.nio.file.Files.exists(savePath)) {
+	            System.out.println("Loading hospital data...");
+	            this.hospital = ReadWrite.loadHospital(savePath);
+	        } else {
+	            System.out.println("No save file found — creating new hospital.");
+	            this.hospital = new Hospital("Mylah's Hospital", new LogBook());
+	        }
+            logBook = this.hospital.getLogBook();
+
 			// load login scene
             FXMLLoader loginLoader = new FXMLLoader(getClass().getResource("/login_scene.fxml"));
             Parent loginRoot = loginLoader.load();
@@ -33,14 +48,17 @@ public class MainApp extends Application {
             StaffScene staffController = appTab.getStaffController();
             PatientScene patientController = appTab.getPatientController();
             LabRequestScene labRequestController = appTab.getLabRequestController(); //Get lab request controller (Added by Dylan)
-
+            LogbookScene logBookController = appTab.getLogbookController();
+            
             Scene scene = new Scene(loginRoot);
             scene.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
             
             staffController.setHospital(hospital);
             patientController.setHospital(hospital);
             labRequestController.setHospital(hospital); // Sets hospital for lab request scene (Added by Dylan) 
-
+            logBookController.setHospital(hospital);
+			logBookController.setLogBook(logBook);
+			
             primaryStage.setTitle("Hospital Laboratory Logger");
             primaryStage.setScene(scene);
             primaryStage.sizeToScene(); 
@@ -54,7 +72,19 @@ public class MainApp extends Application {
 			e.printStackTrace();
 		}
 	}
+	
+	@Override
+	public void stop() {
+	    System.out.println("Saving data before exit...");
 
+	    try {
+	    	ReadWrite.saveHospital(this.hospital, savePath);
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	}
+	
+	
     public static void main(String[] args) {
         launch(args);
     }

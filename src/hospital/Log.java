@@ -1,21 +1,22 @@
 package hospital;
 
-public class Log {
+import java.io.Serializable;
+
+public class Log implements Serializable {
 	String ID;	
 	String author;
 	String tag;
 	String message;
 	String timestamp;		//May setters and getters each
   
-	private static int numOfLogs = 0;
 	
 	public final static String SYSTEM = "System"; //If in case na system yung nag log and hindi user
 	
 	public final static String PATIENT = "Patient";
 	public final static String STAFF = "Staff";
 	
-	Log(String author, String tag, String message, String timestamp){
-		this.ID = "LOG-" + (++numOfLogs);
+	Log(int id, String author, String tag, String message, String timestamp){
+		this.ID = "LOG-" + (id);
 		this.author=author;
 	    this.tag=tag;
 	    this.message=message;

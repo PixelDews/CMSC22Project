@@ -5,6 +5,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import utils.AlertSystem;
+
 import java.time.LocalDate;
 
 import hospital.*;
@@ -160,19 +162,19 @@ public class PatientScene {
         String name = nameField.getText().trim();
 
         if (name.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing Name", "Please enter a name.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing Name", "Please enter a name.");
             return;
         }
 
         if (dobField.getValue() == null) {
-            showAlert(Alert.AlertType.WARNING, "Missing DOB", "Please select a date of birth.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing DOB", "Please select a date of birth.");
             return;
         }
 
         // UPDATED: make Sex a required field
         String sex = sexCombo.getValue();
         if (sex == null || sex.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing Sex", "Please select a sex (M/F).");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing Sex", "Please select a sex (M/F).");
             return;
         }
         String dob   = dobField.getValue().toString();
@@ -199,7 +201,7 @@ public class PatientScene {
                 refreshTable();
                 patientTable.getSelectionModel().select(existing);
                 refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
-                showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
+                AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
             }
             return;
         }
@@ -212,7 +214,7 @@ public class PatientScene {
         refreshTable();
         patientTable.getSelectionModel().select(newP);
         fillFields(newP);
-        showAlert(Alert.AlertType.INFORMATION, "Success", "New patient added.");
+        AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", "New patient added.");
     }
 
     // applies edits for the currently selected patient (with duplicate-name handling)
@@ -222,19 +224,19 @@ public class PatientScene {
 
         String name = nameField.getText().trim();
         if (name.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing Name", "Please enter a name.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing Name", "Please enter a name.");
             return;
         }
 
         if (dobField.getValue() == null) {
-            showAlert(Alert.AlertType.WARNING, "Missing DOB", "DOB is required.");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing date of birth", "Date of birth is required.");
             return;
         }
 
         // UPDATED: make Sex a required field
         String sex = sexCombo.getValue();
         if (sex == null || sex.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing Sex", "Please select a sex (M/F).");
+        	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing Sex", "Please select a sex (M/F).");
             return;
         }
         String dob   = dobField.getValue().toString();
@@ -254,7 +256,7 @@ public class PatientScene {
                     refreshTable();
                     patientTable.getSelectionModel().select(p);
                     refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
-                    showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
+                    AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
                 }
                 return;
             }
@@ -266,7 +268,7 @@ public class PatientScene {
         patientTable.getSelectionModel().select(selected);
         fillFields(selected);
         refreshLabRequestScene(); // Refresh lab request scene after updating patient (Added by Dylan)
-        showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
+        AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
     }
 
     // safely deletes a patient after checking for pending lab exams
@@ -275,7 +277,7 @@ public class PatientScene {
         if (selected == null) return;
 
         if (!selected.canBeDeleted()) {
-            showAlert(Alert.AlertType.ERROR,
+        	AlertSystem.showAlert(Alert.AlertType.ERROR,
                     "Cannot Delete",
                     "This patient has pending lab exams."
             );
@@ -347,15 +349,6 @@ public class PatientScene {
         sexCombo.setValue(null);
         sexCombo.setPromptText("M/F");
         notesArea.clear();
-    }
-
-    // helper to show quick alert popups with a message
-    private void showAlert(Alert.AlertType type, String title, String msg) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(msg);
-        alert.showAndWait();
     }
     
     // sets up listeners on inputs so we can detect changes and enable the update button

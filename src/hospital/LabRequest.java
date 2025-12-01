@@ -1,9 +1,10 @@
 package hospital;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class LabRequest {
+public class LabRequest implements Serializable {
     private String requestId;
     private Patient patient;
     private String examType;

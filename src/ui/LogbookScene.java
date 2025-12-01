@@ -27,6 +27,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import utils.AlertSystem;
 
 public class LogbookScene {
 
@@ -41,7 +42,7 @@ public class LogbookScene {
     @FXML private TableColumn<Log, String> messageCol;
 
     @FXML private TextField authorField;
-	@FXML private TextField tagField;
+	@FXML private ComboBox<String> tagField;
 	@FXML private TextArea messageArea;
 	
 	@FXML private Button appendButton;
@@ -78,13 +79,20 @@ public class LogbookScene {
         // pressing Enter in keyword field applies filters
         keywordField.setOnAction(e -> applyFilters());
         
+        tagField.setEditable(true);
+        
     }
 	
-    private void refreshComboBox() {
-        Set<String> authors = new HashSet<>();
+    public void refreshComboBox() {
+        
+    	if (hospital == null || hospital.getLogBook() == null) {
+            return; 
+        }
+    	
+    	Set<String> authors = new HashSet<>();
         Set<String> tags = new HashSet<>();
     	
-    	ArrayList<Log> logs = hospital.getLogBook().getLogs();
+    	ObservableList<Log> logs = hospital.getLogBook().getLogs();
 
         for (Log log : logs) {
             authors.add(log.getAuthor());
@@ -97,58 +105,58 @@ public class LogbookScene {
         // Optionally sort alphabetically
         Collections.sort(authorList);
         Collections.sort(tagList);
-
-        // Add blank option at the beginning
-        authorList.add(0, "Author"); 
-        tagList.add(0, "Tag");
-
+                
         authorCombo.setItems(FXCollections.observableArrayList(authorList));
+        tagField.setItems(FXCollections.observableArrayList(tagList));
         tagCombo.setItems(FXCollections.observableArrayList(tagList));
 
     }
     
     private void clearFields() {
     	authorField.clear();
-    	tagField.clear();
+    	tagField.setValue(null);
     	messageArea.clear();
     }
     
     private void refreshTableView() {
         if (hospital == null) return;
 
-        ObservableList<Log> data = FXCollections.observableArrayList(hospital.getLogBook().getLogs());
-        logTable.setItems(data);  // update table items
         logTable.refresh();       //  refresh to reflect changes
         refreshComboBox();
     }
     
     
-    private void showWarningAlert() {
-        Alert alert = new Alert(AlertType.WARNING);
-        alert.setTitle("Missing information");
-        alert.setHeaderText(null);
-        alert.setContentText("Please ensure all fields are filled.");
-        alert.showAndWait();
-    }
-    
     private void getInputAddtoLog() {
     	
         String author = authorField.getText();
-        String tag = tagField.getText();
-        String message = messageArea.getText();
         
-        if(author.isBlank() || tag.isBlank() || message.isBlank()) {
-        	showWarningAlert();
+        if(author.isBlank()) {
+        	AlertSystem.showAlert(AlertType.ERROR, "Missing author", "Please enter an author.");
         	return;
         }
         
-        addLog(author, tag, message);
+        String tag = tagField.getValue();
+        
+        if(tag.isBlank()) {
+        	AlertSystem.showAlert(AlertType.ERROR, "Missing tag", "Please enter a tag.");
+        	return;
+        }
+        
+        
+        String message = messageArea.getText();
+        if(message.isBlank()) {
+        	AlertSystem.showAlert(AlertType.ERROR, "Missing message", "Please enter a log message.");
+        	return;
+        }
+        
+        
+                
+        hospital.getLogBook().addToLogbook(author, tag, message);
+        refreshTableView();  
     }
     
-	public void addLog(String author, String tag, String message) {
-		this.logBook.addToLogbook(author, tag, message, Hospital.getCurrentTimestamp());
-		refreshTableView();
-	}
+    
+    
 	
 	// applies current filter controls to the table
 	private void applyFilters() {
@@ -324,13 +332,11 @@ public class LogbookScene {
 	
 	
 	// setters and getters
-	public LogBook getLogBook() {
-		return logBook;
-	}
+    public void setLogBook(LogBook logBook) {
+        this.logBook = logBook;
+        logTable.setItems(logBook.getLogs());  // bind once
+    }
 
-	public void setLogBook(LogBook logBook) {
-		this.logBook = logBook;
-	}
 	
     public Hospital getHospital() {
 		return hospital;
@@ -338,7 +344,7 @@ public class LogbookScene {
 
 	public void setHospital(Hospital hospital) {
 		this.hospital = hospital;
-		this.hospital.setLogBookController(this);
+		refreshComboBox();
 	}
 	
 }

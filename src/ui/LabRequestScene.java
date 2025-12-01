@@ -5,7 +5,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.util.StringConverter;
+import utils.AlertSystem;
 import hospital.*;
 
 public class LabRequestScene {
@@ -194,7 +196,7 @@ public class LabRequestScene {
         
         refreshAllData();
         clearForm();
-        showAlert("Success", "Lab request added successfully.");
+        AlertSystem.showAlert(AlertType.INFORMATION, "Success", "Lab request added successfully.");
     }
 
     // Updates existing lab request
@@ -214,7 +216,8 @@ public class LabRequestScene {
         
         refreshAllData();
         clearForm();
-        showAlert("Success", "Lab request updated successfully.");
+        AlertSystem.showAlert(AlertType.INFORMATION, "Success", "Lab request updated successfully.");
+        
     }
 
     // Deletes selected lab request
@@ -231,7 +234,7 @@ public class LabRequestScene {
             refreshAllData();
             clearForm();
             disableButtons();
-            showAlert("Success", "Lab request deleted successfully.");
+            AlertSystem.showAlert(AlertType.INFORMATION, "Success", "Lab request deleted successfully.");
         }
     }
 
@@ -268,19 +271,19 @@ public class LabRequestScene {
     // Validates form inputs
     private boolean validateForm() {
         if (patientComboBox.getValue() == null) {
-            showAlert("Error", "Please select a patient.");
+        	AlertSystem.showAlert(AlertType.ERROR, "Error", "Please select a patient.");
             return false;
         }
         if (examTypeComboBox.getValue() == null) {
-            showAlert("Error", "Please select an exam type.");
+        	AlertSystem.showAlert(AlertType.ERROR, "Error", "Please select an exam type.");
             return false;
         }
         if (staffComboBox.getValue() == null) {
-            showAlert("Error", "Please assign a staff member.");
+        	AlertSystem.showAlert(AlertType.ERROR, "Error", "Please assign a staff member.");
             return false;
         }
         if (statusComboBox.getValue() == null) {
-            showAlert("Error", "Please select a status.");
+        	AlertSystem.showAlert(AlertType.ERROR, "Error", "Please select a status.");
             return false;
         }
         return true;
@@ -306,15 +309,6 @@ public class LabRequestScene {
             // Refresh table
             refreshTable();
         }
-    }
-
-    // Shows alert dialog
-    private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 
     // Sets hospital and populates dropdowns

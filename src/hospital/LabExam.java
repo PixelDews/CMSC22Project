@@ -1,9 +1,10 @@
 package hospital;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;	
 
-public class LabExam {
+public class LabExam implements Serializable {
 	  private String id;	// Implement automated ID generation
 	  private String type;
 	  private String date_Requested;
@@ -15,7 +16,6 @@ public class LabExam {
 	  private String results;
 	  private String remarks;
 
-	  private static int numOfExams = 0;
 	  
 	  public static final String REQUESTED = "Requested";
 	  public static final String ORDERED = "Ordered";
@@ -30,8 +30,8 @@ public class LabExam {
 	  public static final String PCR = "PCR";
 	  public static final String XRAY = "X-Ray";
 	  
-	  public LabExam(String type, Staff physician, Patient patient){
-			this.id = "EXAM-" + (++numOfExams);
+	  public LabExam(int id, String type, Staff physician, Patient patient){
+			this.id = "EXAM-" + (id);
 			this.type=type;
 			this.physician = physician;
 			this.patient = patient;

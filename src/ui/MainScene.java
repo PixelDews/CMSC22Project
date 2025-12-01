@@ -63,7 +63,6 @@ public class MainScene {
             // for logbook
             LogbookScene logbookController = appTab.getLogbookController();
             if (logbookController != null) {
-                hospital.setLogBookController(logbookController);
                 logbookController.setHospital(hospital);  
                 logbookController.setLogBook(hospital.getLogBook());
             }

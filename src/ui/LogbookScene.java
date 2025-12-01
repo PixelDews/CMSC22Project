@@ -1,5 +1,6 @@
 package ui;
 
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -27,7 +28,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 import utils.AlertSystem;
+import utils.ReadWrite;
 
 public class LogbookScene {
 
@@ -58,6 +61,9 @@ public class LogbookScene {
 	@FXML private Button csvButton;
 	@FXML private Button txtButton;
 	
+	public final static String TXT = "txt";
+	public final static String CSV = "csv";
+
     @FXML
     private void initialize() {
     	
@@ -78,6 +84,9 @@ public class LogbookScene {
 
         // pressing Enter in keyword field applies filters
         keywordField.setOnAction(e -> applyFilters());
+        
+        csvButton.setOnAction(e -> exportLogs(CSV));
+        txtButton.setOnAction(e -> exportLogs(TXT));
         
         tagField.setEditable(true);
         
@@ -121,6 +130,35 @@ public class LogbookScene {
     	tagField.setValue(null);
     	messageArea.clear();
     }
+    
+    
+    private void exportLogs(String type) {
+        Stage currentStage = (Stage) txtButton.getScene().getWindow();        
+        Path savePath = ReadWrite.saveFiletoDirectory(currentStage, type); 
+        
+        if (savePath != null) {
+        	
+        	if (this.logBook==null || this.logBook.getLogs().isEmpty()) {
+                AlertSystem.showAlert(AlertType.WARNING, "No Data", "The table is empty. Nothing to export.");
+                return;
+            }
+        	
+        	if(type.equals(CSV)) {
+            	ReadWrite.csvExportLogs(this.logBook.getLogs(), savePath);
+            	
+            	AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", 
+                        "Logs successfully exported to:\n" + savePath.toString());
+            	
+        	}else if(type.equals(TXT)) {
+            	ReadWrite.txtExportLogs(this.logBook.getLogs(), savePath);
+            	
+            	AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", 
+                        "Logs successfully exported to:\n" + savePath.toString());
+            }
+        	
+        }
+    }
+
     
     private void refreshTableView() {
         if (hospital == null) return;

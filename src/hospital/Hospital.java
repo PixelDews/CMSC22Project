@@ -8,6 +8,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import ui.LogbookScene;
 
@@ -139,7 +141,13 @@ public class Hospital implements Serializable {
     }
 
 
-    public static String getCurrentTimestamp() {Date date = new Date(); return date.toString();}
+    public static String getCurrentTimestamp() {
+    	
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime now = LocalDateTime.now();  
+        return now.format(formatter);
+    
+    }
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}

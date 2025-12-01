@@ -19,7 +19,6 @@ import hospital.*;
 
 public class LoginScene {
 	
-	
 	// FXML fields
 	@FXML private TextField usernameField;
 	@FXML private PasswordField passwordField;
@@ -50,45 +49,17 @@ public class LoginScene {
 
 			System.out.println("LOGIN SUCCESS");
 
-			// build main app UI
-			AppTab appTab = new AppTab();
-			BorderPane root = new BorderPane();
-            root.setTop(appTab);
-            Scene appScene = new Scene(root);
-            
-			// get controller from AppTab and inject hospital
-			StaffScene staffController = appTab.getStaffController();
-			staffController.setHospital(hospital);
-			
-			PatientScene patientController = appTab.getPatientController();
-			patientController.setHospital(hospital);
-			
-			LogbookScene logbookController = appTab.getLogbookController();
-			logbookController.setHospital(hospital);
-			logbookController.setLogBook(hospital.getLogBook());
-			this.hospital.setLogBookController(logbookController);
-			
-			primaryStage.setTitle("Hospital Laboratory Logger");
-			primaryStage.setScene(appScene);
-			primaryStage.sizeToScene();
-			primaryStage.setResizable(false);
-			primaryStage.centerOnScreen();
-			primaryStage.getIcons().add(new Image("file:resources/images/2.png"));
-			primaryStage.show();
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/welcome_scene.fxml"));
+		    Parent root = loader.load();
+		    WelcomeScene welcomeController = loader.getController();
+		    welcomeController.setPrimaryStage(primaryStage);
+		    welcomeController.setHospital(hospital);
 
-			// load welcome scene
-			FXMLLoader welcomeLoader = new FXMLLoader(getClass().getResource("/welcome_scene.fxml"));
-            Parent welcomeRoot = welcomeLoader.load();
-            // show welcome scene on top of app tab
-            Stage welcomeStage = new Stage();
-            welcomeStage.setTitle("Welcome");
-            Scene welcomeScene = new Scene(welcomeRoot);
-            welcomeStage.setScene(welcomeScene);
-            welcomeStage.setResizable(false);
-            welcomeStage.centerOnScreen();
-            welcomeStage.getIcons().add(new Image("file:resources/images/2.png"));
-            welcomeStage.showAndWait();
-            
+		    Scene welcomeScene = new Scene(root);
+		    primaryStage.setScene(welcomeScene);
+		    primaryStage.centerOnScreen();
+		    
+
 			} else {
 				System.out.println("LOGIN FAILED");
 	            showAlert(Alert.AlertType.WARNING, "Invalid Credentials", "Invalid username or password. Try again.");
@@ -103,7 +74,7 @@ public class LoginScene {
 	    // if user presses Enter in username field, trigger login
 	    usernameField.setOnAction(e -> loginBtn.fire());
 
-	    // orif user presses Enter in password field, trigger login
+	    // or if user presses Enter in password field, trigger login
 	    passwordField.setOnAction(e -> loginBtn.fire());
 	} 
 	

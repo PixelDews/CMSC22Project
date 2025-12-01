@@ -11,18 +11,15 @@ public class Hospital {
     private ArrayList<Patient> patientList;
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
-    private LogbookScene logBookController;
-    
-	// for logins
-	public static final String USERNAME_LOGIN = "a";  // temp for easy access
-    public static final String PASSWORD_LOGIN = "a";
-    
+    private ArrayList<LabRequest> labRequests; // Stores all lab requests (Added by Dylan)
+
     public Hospital(String name, LogBook logBook) {
         this.name = name;
         this.staffList = new ArrayList<>();
         this.patientList = new ArrayList<>();
         this.logBook = logBook; // Initialize LogBook
         this.labExams = new ArrayList<>();  // Initialize the labExams list
+        this.labRequests = new ArrayList<>(); // Initialize lab requests list (Added by Dylan)
     }
 
     public void addStaff(Staff staff) {
@@ -107,27 +104,48 @@ public class Hospital {
     	}
     }
     
+ // Returns all lab exams in the hospital
+    public ArrayList<LabExam> getLabExams() {
+        return this.labExams;
+    }
+
+    // Adds a new LabExam (so the LabRequestScene add works) (Added by Dylan)
+    public void addLabExam(LabExam exam) {
+        exam.setHospital(this);
+        labExams.add(exam);
+    }
+
+    // Removes a LabExam (so the LabRequestScene delete works) (Added bu Dylan)
+    public void removeLabExam(LabExam exam) {
+        labExams.remove(exam);
+    }
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
+
+    // Adds a new lab request to the system (Added by Dylan)
+    public void addLabRequest(LabRequest request) {
+        labRequests.add(request);
+        logAction(Log.SYSTEM, "LabRequest", "Added lab request: " + request.getRequestId(), getCurrentTimestamp());
+    }
+
+    // Returns all lab requests (Added by Dylan)
+    public ArrayList<LabRequest> getAllLabRequests() {
+        return this.labRequests;
+    }
+
+    // Removes a lab request (Added by Dylan)
+    public void removeLabRequest(LabRequest request) {
+        labRequests.remove(request);
+        logAction(Log.SYSTEM, "LabRequest", "Removed lab request: " + request.getRequestId(), getCurrentTimestamp());
+    }
+
+    public void logAction(String action, String tag, String message, String timestamp) {
+        logBook.addToLogbook(action, tag, message, timestamp);
+    }
     
     public static String getCurrentTimestamp() {Date date = new Date(); return date.toString();}
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}
 
-    public LogBook getLogBook() {
-		return logBook;
-	}
-
-	public void setLogBook(LogBook logBook) {
-		this.logBook = logBook;
-	}
-
-	public LogbookScene getLogBookController() {
-		return logBookController;
-	}
-
-	public void setLogBookController(LogbookScene logBookController) {
-		this.logBookController = logBookController;
-	}
 }

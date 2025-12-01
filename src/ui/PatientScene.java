@@ -14,6 +14,7 @@ import hospital.*;
 public class PatientScene {
 
     private Hospital hospital;
+    private AppTab appTab; // Reference to AppTab for accessing other controllers (Added by Dylan)
 
     @FXML private TableView<Patient> patientTable;
     @FXML private TableColumn<Patient, String> idCol;
@@ -117,6 +118,10 @@ public class PatientScene {
         updateButton.setDisable(true); // Update button disabled until changes are detected
     }
 
+    // Set AppTab reference for accessing other controllers (Added by Dylan)
+    public void setAppTab(AppTab appTab) {
+        this.appTab = appTab;
+    }
 
     public void setHospital(Hospital hospital) {
         this.hospital = hospital;
@@ -160,6 +165,7 @@ public class PatientScene {
                 existing.updatePatient(name, dob, sex, notes);
                 refreshTable();
                 patientTable.getSelectionModel().select(existing);
+                refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
                 showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
             }
             return;
@@ -172,6 +178,7 @@ public class PatientScene {
         refreshTable();
         patientTable.getSelectionModel().select(newP);
         fillFields(newP); 
+        refreshLabRequestScene(); // Refresh lab request scene after adding patient (Added by Dylan)
         showAlert(Alert.AlertType.INFORMATION, "Success", "New patient added.");
     }
 
@@ -207,6 +214,7 @@ public class PatientScene {
                     p.updatePatient(name, dob, sex, notes);
                     refreshTable();
                     patientTable.getSelectionModel().select(p);
+                    refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
                     showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
                 }
                 return;
@@ -218,6 +226,7 @@ public class PatientScene {
         refreshTable();
         patientTable.getSelectionModel().select(selected);
         fillFields(selected);
+        refreshLabRequestScene(); // Refresh lab request scene after updating patient (Added by Dylan)
         showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
     }
 
@@ -243,6 +252,7 @@ public class PatientScene {
         selected.cleanupBeforeDeletion();
         hospital.deletePatient(selected);
         refreshTable();
+        refreshLabRequestScene(); // Refresh lab request scene after deleting patient (Added by Dylan)
     }
 
     private void searchPatient() {
@@ -330,6 +340,13 @@ public class PatientScene {
         if (!notesArea.getText().equals(originalNotes)) changed = true;
 
         updateButton.setDisable(!changed);
+    }
+
+    // Added Refreshes the lab request scene to update patient dropdown
+    private void refreshLabRequestScene() {
+        if (appTab != null && appTab.getLabRequestController() != null) {
+            appTab.getLabRequestController().refreshData();
+        }
     }
 
 }

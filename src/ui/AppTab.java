@@ -11,7 +11,7 @@ public class AppTab extends TabPane {
 	
 	private StaffScene staffController; 
 	private PatientScene patientController;
-	private LogbookScene logbookController;
+	private LabRequestScene labRequestController; //Added Lab Request scene controller
 	
 	AppTab(){
 		
@@ -31,8 +31,9 @@ public class AppTab extends TabPane {
 		    
 		    this.staffController = staffLoader.getController();
 		    this.patientController = patientLoader.getController();
-		    this.logbookController = logbookLoader.getController();
-		    		    
+		    this.patientController.setAppTab(this); // Set AppTab reference in PatientScene (Added by Dylan)
+		    this.labRequestController = labRequestLoader.getController(); // Gets lab request controller (Added by Dylan)
+		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");
 		    Tab tabLabExs = new Tab("Lab Exams");
@@ -65,16 +66,8 @@ public class AppTab extends TabPane {
 	
 	public PatientScene getPatientController() { return this.patientController; }
 	public void setPatientController(PatientScene patientController) { this.patientController = patientController; }
-
-
-
-	public LogbookScene getLogbookController() {
-		return logbookController;
-	}
-
-
-
-	public void setLogbookController(LogbookScene logbookController) {
-		this.logbookController = logbookController;
-	}
+	
+	// Getter for lab request controller (Added by Dylan)
+	public LabRequestScene getLabRequestController() { return this.labRequestController; }
+	public void setLabRequestController(LabRequestScene labRequestController) { this.labRequestController = labRequestController; }
 }

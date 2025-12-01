@@ -1,5 +1,7 @@
 package hospital;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;	
 
 public class LabExam {
 	  private String id;	// Implement automated ID generation
@@ -10,6 +12,8 @@ public class LabExam {
 	  private String status;
 	  private Hospital hospital;  // Add hospital field
 	  private Staff staff;
+	  private String results;
+	  private String remarks;
 
 	  private static int numOfExams = 0;
 	  
@@ -32,7 +36,49 @@ public class LabExam {
 			this.physician = physician;
 			this.patient = patient;
 			this.status = LabExam.REQUESTED;
+			this.date_Requested = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 	  }
+	  
+	  
+	  public void updateExam(String status, String results, String remarks, Staff assignedStaff) {
+		  this.status = status;
+		  this.results = results;
+		  this.remarks = remarks;
+		  if(assignedStaff != null) {
+			  this.staff = assignedStaff;
+		  }
+	  }
+	  
+	  public void markInProgress() {
+		  if(this.staff != null) {
+			  this.status = IN_PROGRESS;
+		  }
+	  }
+	  public void markCompleted(String results, String remarks) {
+		  this.status = COMPLETED;
+		  this.results = results;
+		  this.remarks = remarks;
+	  }
+	  public void cancelExam() {
+		  this.status = CANCELLED;
+		  this.staff = null;
+	  }
+	  // Add validation methods
+	    public boolean isValidType(String type) {
+	        return type != null && (
+	            type.equals(CBC) || type.equals(URINALYSIS) || 
+	            type.equals(FBS) || type.equals(LIPID_PROFILE) || 
+	            type.equals(PCR) || type.equals(XRAY)
+	        );
+	    }
+	    
+	    public boolean isValidStatus(String status) {
+	        return status != null && (
+	            status.equals(REQUESTED) || status.equals(ORDERED) || 
+	            status.equals(IN_PROGRESS) || status.equals(COMPLETED) || 
+	            status.equals(CANCELLED)
+	        );
+	    }
 	  
 	  public String getID(){ return this.id; }
 	  public String getType(){ return this.type; }
@@ -61,5 +107,54 @@ public class LabExam {
 	  public Hospital getHospital() {return hospital;}
 	  public void setHospital(Hospital hospital) {this.hospital = hospital;}
 
-
+	  // Add utility methods
+	    public boolean isCompleted() {
+	        return COMPLETED.equals(status);
+	    }
+	    
+	    public boolean isCancelled() {
+	        return CANCELLED.equals(status);
+	    }
+	    
+	    public boolean isInProgress() {
+	        return IN_PROGRESS.equals(status);
+	    }
+	    
+	    public boolean isRequested() {
+	        return REQUESTED.equals(status);
+	    }
+	    
+	    public boolean hasStaffAssigned() {
+	        return staff != null;
+	    }
+	    
+	    public boolean canBeCompleted() {
+	        return (IN_PROGRESS.equals(status) || ORDERED.equals(status)) && hasStaffAssigned();
+	    }
+	    
+	    // Add missing getters and setters
+	    public String getResults() { 
+	        return results != null ? results : ""; 
+	    }
+	    
+	    public void setResults(String results) { 
+	        this.results = results; 
+	    }
+	    
+	    public String getRemarks() { 
+	        return remarks != null ? remarks : ""; 
+	    }
+	    
+	    public void setRemarks(String remarks) { 
+	        this.remarks = remarks; 
+	    }
+	    
+	    // Static methods for UI
+	    public static String[] getAvailableTypes() {
+	        return new String[]{CBC, URINALYSIS, FBS, LIPID_PROFILE, PCR, XRAY};
+	    }
+	    
+	    public static String[] getAvailableStatuses() {
+	        return new String[]{REQUESTED, ORDERED, IN_PROGRESS, COMPLETED, CANCELLED};
+	    }
 }

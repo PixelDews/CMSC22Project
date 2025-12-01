@@ -16,7 +16,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.LabRequestScene">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="37.0" prefWidth="900.0" spacing="10.0">
          <children>
@@ -64,10 +65,14 @@
                   <Label prefHeight="18.0" prefWidth="81.0" text="Patient:" GridPane.rowIndex="1" />
                   <Label prefHeight="18.0" prefWidth="81.0" text="Exam Type:" GridPane.rowIndex="2" />
                   <Label prefHeight="18.0" prefWidth="84.0" text="Assigned Staff:" GridPane.rowIndex="3" />
-                  <TextField prefHeight="31.0" prefWidth="245.0" GridPane.columnIndex="1" />
-                  <TextField prefHeight="30.0" prefWidth="254.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS" />
-                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <!-- Request ID field - non-editable, auto-filled from patient selection -->
+                  <TextField fx:id="requestIdField" editable="false" prefHeight="31.0" prefWidth="245.0" GridPane.columnIndex="1" />
+                  <!-- Patient selection as ComboBox -->
+                  <ComboBox fx:id="patientComboBox" prefHeight="30.0" prefWidth="254.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS" />
+                  <!-- Exam type selection -->
+                  <ComboBox fx:id="examTypeComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <!-- Staff assignment selection -->
+                  <ComboBox fx:id="staffComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                </children>
                <padding>
                   <Insets left="10.0" right="10.0" />
@@ -91,15 +96,10 @@
                      <children>
                         <Label prefHeight="18.0" prefWidth="78.0" text="Status:" />
                         <Label alignment="TOP_LEFT" prefHeight="141.0" prefWidth="66.0" text="Notes:" GridPane.rowIndex="1" />
-                        <ComboBox prefWidth="150.0" GridPane.columnIndex="1" />
-                        <TextArea maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="364.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                           <children>
-                              <Button mnemonicParsing="false" text="Add" />
-                              <Button mnemonicParsing="false" text="Update" />
-                              <Button mnemonicParsing="false" text="Delete" />
-                           </children>
-                        </HBox>
+                        <!-- Status selection -->
+                        <ComboBox fx:id="statusComboBox" prefWidth="150.0" GridPane.columnIndex="1" />
+                        <!-- Notes text area -->
+                        <TextArea fx:id="notesTextArea" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="159.0" prefWidth="364.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                      </children>
                      <HBox.margin>
                         <Insets left="10.0" right="10.0" />
@@ -112,5 +112,40 @@
             <Insets left="10.0" right="10.0" />
          </VBox.margin>
       </SplitPane>
+      <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="30.0" prefWidth="900.0" spacing="30.0">
+         <children>
+            <!-- Action buttons -->
+            <Button fx:id="addButton" mnemonicParsing="false" text="Add" />
+            <Button fx:id="updateButton" mnemonicParsing="false" text="Update" />
+            <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" />
+            <StackPane alignment="TOP_RIGHT" prefHeight="34.0" prefWidth="90.0" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="23.0" prefWidth="900.0">
+         <children>
+            <Line endX="627.2929077148438" endY="6.854534149169922E-6" opacity="0.3" startX="-195.634033203125" startY="1.640319896978326E-5" />
+         </children>
+      </HBox>
+      <!-- Table for displaying lab requests -->
+      <TableView fx:id="requestTable" prefHeight="230.0" prefWidth="900.0">
+        <columns>
+          <TableColumn fx:id="requestIdCol" prefWidth="121.60000610351562" text="Request ID" />
+          <TableColumn fx:id="patientNameCol" minWidth="6.4000244140625" prefWidth="239.20001220703125" text="Patient Name" />
+          <TableColumn fx:id="examTypeCol" minWidth="1.60003662109375" prefWidth="108.0" text="Exam Type" />
+          <TableColumn fx:id="assignedStaffCol" prefWidth="209.5999755859375" text="Assigned Staff" />
+          <TableColumn fx:id="statusCol" prefWidth="101.5999755859375" text="Status" />
+          <TableColumn fx:id="dateRequestedCol" prefWidth="119.99993896484375" text="Date Requested" />
+        </columns>
+      </TableView>
+      <!-- Search and reset section -->
+      <HBox alignment="CENTER" prefHeight="37.0" prefWidth="900.0" spacing="10.0">
+         <children>
+            <StackPane prefHeight="26.0" prefWidth="407.0" />
+            <Label alignment="CENTER_RIGHT" prefHeight="26.0" prefWidth="63.0" text="Find:" />
+            <TextField fx:id="searchField" prefHeight="26.0" prefWidth="196.0" />
+            <Button fx:id="searchButton" mnemonicParsing="false" text="Search" />
+            <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
+         </children>
+      </HBox>
    </children>
 </VBox>

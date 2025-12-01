@@ -1,0 +1,330 @@
+package ui;
+
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.util.StringConverter;
+import hospital.*;
+
+public class LabRequestScene {
+
+    private Hospital hospital;
+
+    // FXML elements for input fields
+    @FXML private TextField requestIdField;
+    @FXML private ComboBox<Patient> patientComboBox;
+    @FXML private ComboBox<String> examTypeComboBox;
+    @FXML private ComboBox<Staff> staffComboBox;
+    @FXML private ComboBox<String> statusComboBox;
+    @FXML private TextArea notesTextArea;
+
+    // FXML elements for buttons
+    @FXML private Button addButton;
+    @FXML private Button updateButton;
+    @FXML private Button deleteButton;
+    @FXML private Button searchButton;
+    @FXML private Button resetButton;
+
+    // FXML elements for table
+    @FXML private TableView<LabRequest> requestTable;
+    @FXML private TableColumn<LabRequest, String> requestIdCol;
+    @FXML private TableColumn<LabRequest, String> patientNameCol;
+    @FXML private TableColumn<LabRequest, String> examTypeCol;
+    @FXML private TableColumn<LabRequest, String> assignedStaffCol;
+    @FXML private TableColumn<LabRequest, String> statusCol;
+    @FXML private TableColumn<LabRequest, String> dateRequestedCol;
+
+    // FXML element for search
+    @FXML private TextField searchField;
+
+    private LabRequest selectedRequest = null;
+
+    // Initializes the scene components
+    @FXML
+    private void initialize() {
+        setupTableColumns();
+        setupComboBoxes();
+        setupEventHandlers();
+        disableButtons();
+    }
+
+    // Sets up table column bindings
+    private void setupTableColumns() {
+        requestIdCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getRequestId()));
+        patientNameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPatient().getName()));
+        examTypeCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getExamType()));
+        assignedStaffCol.setCellValueFactory(data -> {
+            Staff staff = data.getValue().getAssignedStaff();
+            return new SimpleStringProperty(staff != null ? staff.getName() : "Not Assigned");
+        });
+        statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
+        dateRequestedCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDateRequested()));
+    }
+
+    // Sets up combo box options and display formats
+    private void setupComboBoxes() {
+        // Set exam types from LabExam constants
+        examTypeComboBox.getItems().addAll(LabExam.getAvailableTypes());
+        
+        // Set status options from LabRequest constants
+        statusComboBox.getItems().addAll(LabRequest.getAvailableStatuses());
+        
+        // Setup patient ComboBox to display patient names
+        patientComboBox.setConverter(new StringConverter<Patient>() {
+            @Override
+            public String toString(Patient patient) {
+                return patient == null ? "Select Patient" : patient.getName() + " (" + patient.getID() + ")";
+            }
+            
+            @Override
+            public Patient fromString(String string) {
+                return null; // Not needed for display
+            }
+        });
+        
+        // Setup staff ComboBox to display staff names and roles
+        staffComboBox.setConverter(new StringConverter<Staff>() {
+            @Override
+            public String toString(Staff staff) {
+                return staff == null ? "Select Staff" : staff.getName() + " - " + staff.getRole();
+            }
+            
+            @Override
+            public Staff fromString(String string) {
+                return null; // Not needed for display
+            }
+        });
+        
+        // Add prompt text to combo boxes
+        patientComboBox.setPromptText("Select Patient");
+        examTypeComboBox.setPromptText("Select Exam Type");
+        staffComboBox.setPromptText("Select Staff");
+        statusComboBox.setPromptText("Select Status");
+    }
+
+    // Sets up button and selection handlers
+    private void setupEventHandlers() {
+        addButton.setOnAction(e -> addLabRequest());
+        updateButton.setOnAction(e -> updateLabRequest());
+        deleteButton.setOnAction(e -> deleteLabRequest());
+        searchButton.setOnAction(e -> searchRequests());
+        resetButton.setOnAction(e -> resetSearch());
+        
+        // Patient selection auto-fills request ID
+        patientComboBox.setOnAction(e -> autoFillRequestId());
+        
+        // Table selection handler
+        requestTable.getSelectionModel().selectedItemProperty().addListener((obs, oldRequest, newRequest) -> {
+            selectedRequest = newRequest;
+            if (newRequest != null) {
+                fillFormFromRequest(newRequest);
+                updateButton.setDisable(false);
+                deleteButton.setDisable(false);
+            } else {
+                clearForm();
+                disableButtons();
+            }
+        });
+        
+        // Refresh data when scene becomes visible
+        requestTable.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                refreshAllData();
+            }
+        });
+    }
+
+    // Auto-fills request ID when patient is selected
+    private void autoFillRequestId() {
+        Patient selectedPatient = patientComboBox.getValue();
+        if (selectedPatient != null) {
+            requestIdField.setText(selectedPatient.getID());
+        } else {
+            requestIdField.clear();
+        }
+    }
+
+    // Fills form with selected request data
+    private void fillFormFromRequest(LabRequest request) {
+        patientComboBox.setValue(request.getPatient());
+        examTypeComboBox.setValue(request.getExamType());
+        staffComboBox.setValue(request.getAssignedStaff());
+        statusComboBox.setValue(request.getStatus());
+        notesTextArea.setText(request.getNotes());
+        
+        // Disable patient selection during update (as per requirements)
+        patientComboBox.setDisable(true);
+        requestIdField.setDisable(true);
+    }
+
+    // Clears all form fields
+    private void clearForm() {
+        requestIdField.clear();
+        patientComboBox.setValue(null);
+        examTypeComboBox.setValue(null);
+        staffComboBox.setValue(null);
+        statusComboBox.setValue(null);
+        notesTextArea.clear();
+        
+        // Re-enable patient selection after clearing
+        patientComboBox.setDisable(false);
+        requestIdField.setDisable(false);
+    }
+
+    // Disables update and delete buttons
+    private void disableButtons() {
+        updateButton.setDisable(true);
+        deleteButton.setDisable(true);
+    }
+
+    // Adds new lab request
+    private void addLabRequest() {
+        if (!validateForm()) return;
+
+        Patient patient = patientComboBox.getValue();
+        String examType = examTypeComboBox.getValue();
+        Staff staff = staffComboBox.getValue();
+        String status = statusComboBox.getValue();
+        String notes = notesTextArea.getText();
+
+        LabRequest newRequest = new LabRequest(patient, examType, staff, status, notes);
+        hospital.addLabRequest(newRequest);
+        
+        refreshAllData();
+        clearForm();
+        showAlert("Success", "Lab request added successfully.");
+    }
+
+    // Updates existing lab request
+    private void updateLabRequest() {
+        if (selectedRequest == null || !validateForm()) return;
+
+        String examType = examTypeComboBox.getValue();
+        Staff staff = staffComboBox.getValue();
+        String status = statusComboBox.getValue();
+        String notes = notesTextArea.getText();
+
+        // Update the selected request with new values
+        selectedRequest.setExamType(examType);
+        selectedRequest.setAssignedStaff(staff);
+        selectedRequest.setStatus(status);
+        selectedRequest.setNotes(notes);
+        
+        refreshAllData();
+        clearForm();
+        showAlert("Success", "Lab request updated successfully.");
+    }
+
+    // Deletes selected lab request
+    private void deleteLabRequest() {
+        if (selectedRequest == null) return;
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Confirm Delete");
+        confirm.setHeaderText(null);
+        confirm.setContentText("Delete lab request " + selectedRequest.getRequestId() + "?");
+
+        if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            hospital.removeLabRequest(selectedRequest);
+            refreshAllData();
+            clearForm();
+            disableButtons();
+            showAlert("Success", "Lab request deleted successfully.");
+        }
+    }
+
+    // Searches requests by keyword
+    private void searchRequests() {
+        String query = searchField.getText().trim().toLowerCase();
+        
+        if (query.isEmpty()) {
+            refreshTable();
+            return;
+        }
+
+        ObservableList<LabRequest> filtered = FXCollections.observableArrayList();
+        for (LabRequest request : hospital.getAllLabRequests()) {
+            if (request.getRequestId().toLowerCase().contains(query) ||
+                request.getPatient().getName().toLowerCase().contains(query) ||
+                request.getExamType().toLowerCase().contains(query) ||
+                (request.getAssignedStaff() != null && request.getAssignedStaff().getName().toLowerCase().contains(query)) ||
+                request.getStatus().toLowerCase().contains(query) ||
+                request.getDateRequested().toLowerCase().contains(query)) {
+                filtered.add(request);
+            }
+        }
+        
+        requestTable.setItems(filtered);
+    }
+
+    // Resets search and shows all requests
+    private void resetSearch() {
+        searchField.clear();
+        refreshTable();
+    }
+
+    // Validates form inputs
+    private boolean validateForm() {
+        if (patientComboBox.getValue() == null) {
+            showAlert("Error", "Please select a patient.");
+            return false;
+        }
+        if (examTypeComboBox.getValue() == null) {
+            showAlert("Error", "Please select an exam type.");
+            return false;
+        }
+        if (staffComboBox.getValue() == null) {
+            showAlert("Error", "Please assign a staff member.");
+            return false;
+        }
+        if (statusComboBox.getValue() == null) {
+            showAlert("Error", "Please select a status.");
+            return false;
+        }
+        return true;
+    }
+
+    // Refreshes table with current data
+    private void refreshTable() {
+        if (hospital != null) {
+            requestTable.setItems(FXCollections.observableArrayList(hospital.getAllLabRequests()));
+            requestTable.refresh(); // Force table to update
+        }
+    }
+    
+    // Refreshes all data including dropdowns
+    private void refreshAllData() {
+        if (hospital != null) {
+            // Refresh patient dropdown
+            patientComboBox.setItems(FXCollections.observableArrayList(hospital.getPatientList()));
+            
+            // Refresh staff dropdown
+            staffComboBox.setItems(FXCollections.observableArrayList(hospital.getStaffList()));
+            
+            // Refresh table
+            refreshTable();
+        }
+    }
+
+    // Shows alert dialog
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    // Sets hospital and populates dropdowns
+    public void setHospital(Hospital hospital) {
+        this.hospital = hospital;
+        refreshAllData();
+    }
+    
+    // Public method to refresh data from other scenes
+    public void refreshData() {
+        refreshAllData();
+    }
+}

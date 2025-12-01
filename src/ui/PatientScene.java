@@ -197,6 +197,7 @@ public class PatientScene {
                 existing.updatePatient(name, dob, sex, notes);
                 refreshTable();
                 patientTable.getSelectionModel().select(existing);
+                refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
                 showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
             }
             return;
@@ -251,6 +252,7 @@ public class PatientScene {
                     p.updatePatient(name, dob, sex, notes);
                     refreshTable();
                     patientTable.getSelectionModel().select(p);
+                    refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
                     showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
                 }
                 return;
@@ -262,6 +264,7 @@ public class PatientScene {
         refreshTable();
         patientTable.getSelectionModel().select(selected);
         fillFields(selected);
+        refreshLabRequestScene(); // Refresh lab request scene after updating patient (Added by Dylan)
         showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
     }
 
@@ -288,6 +291,7 @@ public class PatientScene {
         selected.cleanupBeforeDeletion();
         hospital.deletePatient(selected);
         refreshTable();
+        refreshLabRequestScene(); // Refresh lab request scene after deleting patient (Added by Dylan)
     }
 
     // filters the patient table based on the current search text

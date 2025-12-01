@@ -54,7 +54,7 @@ public class StaffScene {
         roleCol.setPrefWidth(120);
         statusCol.setPrefWidth(120);
 
-        // Setup role combo box with allowed roles and pre-select first = Medtech
+        // Setup role combo box with allowed roles
         roleCombo.getItems().addAll(
                 Staff.MEDTECH,
                 Staff.PATHOLOGIST,
@@ -62,14 +62,34 @@ public class StaffScene {
                 Staff.CLERK,
                 Staff.OTHER
         );
-        roleCombo.getSelectionModel().selectFirst();
+        roleCombo.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select role...");  // default prompt text
+                } else {
+                    setText(item);
+                }
+            }
+        });
 
-        // Setup status combo box with ACTIVE/INACTIVE and pre-select first = active
+        // Setup status combo box with ACTIVE/INACTIVE 
         statusCombo.getItems().addAll(
                 Staff.ACTIVE,
                 Staff.INACTIVE
         );
-        statusCombo.getSelectionModel().selectFirst();
+        statusCombo.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select status...");  // default prompt text
+                } else {
+                    setText(item);
+                }
+            }
+        });
         
         // fill filter combo with role/status constants; user can also free-type
         filterCombo.getItems().addAll(
@@ -137,6 +157,17 @@ public class StaffScene {
                 updateFieldsFromSelection(newValue);
             }
         });
+        
+        // allow clicking empty space to clear selection & fields
+        staffTable.setRowFactory(tv -> {
+            TableRow<Staff> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (row.isEmpty()) {
+                    staffTable.getSelectionModel().clearSelection();
+                }
+            });
+            return row;
+        });
     }
 
     
@@ -177,9 +208,10 @@ public class StaffScene {
             return;
         }
 
-        // default status to INACTIVE if not chosen PS I think this won't run but just because...
+        // validate status selection
         if (status == null || status.isEmpty()) {
-            status = Staff.INACTIVE;
+        	showAlert(Alert.AlertType.WARNING, "Missing status", "Please select a status.");
+            return;
         }
 
         // check if a staff member with the same name already exists
@@ -249,11 +281,13 @@ public class StaffScene {
     // resets input fields to their default states
     private void clearFields() {
         nameField.clear();
-        roleCombo.getSelectionModel().selectFirst();
-        statusCombo.getSelectionModel().select(Staff.ACTIVE);
+        roleCombo.getSelectionModel().clearSelection();
+        roleCombo.setValue(null);  // buttonCell shows "Select role..."
+        statusCombo.getSelectionModel().clearSelection();
+        statusCombo.setValue(null);  // buttonCell shows "Select status..."
     }
 
-    
+
     // ensures a staff is selected
     // Prevents deletion of ACTIVE staff
     private void deleteStaff() {
@@ -370,9 +404,11 @@ public class StaffScene {
     
     // reloads table to reflect changes
     private void refreshStaffTable() {
-        if (hospital == null) return;
+        if (hospital == null) {
+        	return;
+        }
 
-        //c onvert the hospital's staff list into an ObservableList for the table
+        //convert the hospital's staff list into an ObservableList for the table
         ObservableList<Staff> data = FXCollections.observableArrayList(hospital.getStaffList());
         staffTable.setItems(data);  // update table items
         staffTable.refresh();       //  refresh to reflect changes
@@ -474,26 +510,26 @@ public class StaffScene {
         // map by startsWith to known constants so prefixes are safe
         String lc = t;
 
-        if (Staff.ACTIVE.toLowerCase().startsWith(lc))     {
+        if (Staff.ACTIVE.toLowerCase().startsWith(lc)) {
         	return Staff.ACTIVE.toLowerCase();
         }
-        if (Staff.INACTIVE.toLowerCase().startsWith(lc))   {
+        if (Staff.INACTIVE.toLowerCase().startsWith(lc)) {
         	return Staff.INACTIVE.toLowerCase();
         }
 
-        if (Staff.MEDTECH.toLowerCase().startsWith(lc))       {
+        if (Staff.MEDTECH.toLowerCase().startsWith(lc)) {
         	return Staff.MEDTECH.toLowerCase();
         }
-        if (Staff.PATHOLOGIST.toLowerCase().startsWith(lc))   {
+        if (Staff.PATHOLOGIST.toLowerCase().startsWith(lc)) {
         	return Staff.PATHOLOGIST.toLowerCase();
         }
-        if (Staff.PHLEBOTOMIST.toLowerCase().startsWith(lc))  {
+        if (Staff.PHLEBOTOMIST.toLowerCase().startsWith(lc)) {
         	return Staff.PHLEBOTOMIST.toLowerCase();
         }
-        if (Staff.CLERK.toLowerCase().startsWith(lc))         {
+        if (Staff.CLERK.toLowerCase().startsWith(lc)) {
         	return Staff.CLERK.toLowerCase();
         }
-        if (Staff.OTHER.toLowerCase().startsWith(lc))         {
+        if (Staff.OTHER.toLowerCase().startsWith(lc)) {
         	return Staff.OTHER.toLowerCase();
         }
 

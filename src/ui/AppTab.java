@@ -60,14 +60,13 @@ public class AppTab extends TabPane {
 	}
 	
 
-
+	// setters and getters
 	public StaffScene getStaffController() { return this.staffController; }
 	public void setStaffController(StaffScene staffController) { this.staffController = staffController; }
 	
 	public PatientScene getPatientController() { return this.patientController; }
 	public void setPatientController(PatientScene patientController) { this.patientController = patientController; }
-	
-	// Getter for lab request controller (Added by Dylan)
-	public LabRequestScene getLabRequestController() { return this.labRequestController; }
-	public void setLabRequestController(LabRequestScene labRequestController) { this.labRequestController = labRequestController; }
+
+	public LogbookScene getLogbookController() { return logbookController; }
+	public void setLogbookController(LogbookScene logbookController) { this.logbookController = logbookController; }
 }

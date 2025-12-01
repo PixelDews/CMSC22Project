@@ -103,22 +103,6 @@ public class Hospital {
     		}
     	}
     }
-    
- // Returns all lab exams in the hospital
-    public ArrayList<LabExam> getLabExams() {
-        return this.labExams;
-    }
-
-    // Adds a new LabExam (so the LabRequestScene add works) (Added by Dylan)
-    public void addLabExam(LabExam exam) {
-        exam.setHospital(this);
-        labExams.add(exam);
-    }
-
-    // Removes a LabExam (so the LabRequestScene delete works) (Added bu Dylan)
-    public void removeLabExam(LabExam exam) {
-        labExams.remove(exam);
-    }
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
 

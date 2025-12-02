@@ -28,7 +28,7 @@ public class LabExamScene {
     @FXML private ComboBox<Staff> staffComboBox;
     @FXML private ComboBox<String> statusComboBox;
     @FXML private TextField resultsField;
-    @FXML private TextField dateField;
+    @FXML private DatePicker dateField;
     @FXML private TextArea remarksTextArea;
 
     @FXML private TextField searchField;

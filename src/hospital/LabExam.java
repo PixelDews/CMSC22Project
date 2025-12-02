@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;	
 
 public class LabExam implements Serializable {
-	  private String id;	// Implement automated ID generation
+	  private String id;  // Implement automated ID generation
 	  private String type;
 	  private String date_Requested;
 	  private Staff physician;
@@ -15,7 +15,6 @@ public class LabExam implements Serializable {
 	  private Staff staff;
 	  private String results;
 	  private String remarks;
-
 	  
 	  public static final String REQUESTED = "Requested";
 	  public static final String ORDERED = "Ordered";
@@ -108,53 +107,76 @@ public class LabExam implements Serializable {
 	  public void setHospital(Hospital hospital) {this.hospital = hospital;}
 
 	  // Add utility methods
-	    public boolean isCompleted() {
-	        return COMPLETED.equals(status);
-	    }
-	    
-	    public boolean isCancelled() {
-	        return CANCELLED.equals(status);
-	    }
-	    
-	    public boolean isInProgress() {
-	        return IN_PROGRESS.equals(status);
-	    }
-	    
-	    public boolean isRequested() {
-	        return REQUESTED.equals(status);
-	    }
-	    
-	    public boolean hasStaffAssigned() {
-	        return staff != null;
-	    }
-	    
-	    public boolean canBeCompleted() {
-	        return (IN_PROGRESS.equals(status) || ORDERED.equals(status)) && hasStaffAssigned();
-	    }
-	    
-	    // Add missing getters and setters
-	    public String getResults() { 
-	        return results != null ? results : ""; 
-	    }
-	    
-	    public void setResults(String results) { 
-	        this.results = results; 
-	    }
-	    
-	    public String getRemarks() { 
-	        return remarks != null ? remarks : ""; 
-	    }
-	    
-	    public void setRemarks(String remarks) { 
-	        this.remarks = remarks; 
-	    }
-	    
-	    // Static methods for UI
-	    public static String[] getAvailableTypes() {
-	        return new String[]{CBC, URINALYSIS, FBS, LIPID_PROFILE, PCR, XRAY};
-	    }
-	    
-	    public static String[] getAvailableStatuses() {
-	        return new String[]{REQUESTED, ORDERED, IN_PROGRESS, COMPLETED, CANCELLED};
-	    }
+    public boolean isCompleted() {
+        return COMPLETED.equals(status);
+    }
+    
+    public boolean isCancelled() {
+        return CANCELLED.equals(status);
+    }
+    
+    public boolean isInProgress() {
+        return IN_PROGRESS.equals(status);
+    }
+    
+    public boolean isRequested() {
+        return REQUESTED.equals(status);
+    }
+    
+    public boolean hasStaffAssigned() {
+        return staff != null;
+    }
+    
+    public boolean canBeCompleted() {
+        return (IN_PROGRESS.equals(status) || ORDERED.equals(status)) && hasStaffAssigned();
+    }
+    
+    // Add missing getters and setters
+    public String getResults() { 
+        return results != null ? results : ""; 
+    }
+    
+    public void setResults(String results) { 
+        this.results = results; 
+    }
+    
+    public String getRemarks() { 
+        return remarks != null ? remarks : ""; 
+    }
+    
+    public void setRemarks(String remarks) { 
+        this.remarks = remarks; 
+    }
+    
+    // Static methods for UI
+    public static String[] getAvailableTypes() {
+        return new String[]{CBC, URINALYSIS, FBS, LIPID_PROFILE, PCR, XRAY};
+    }
+    
+    public static String[] getAvailableStatuses() {
+        return new String[]{REQUESTED, ORDERED, IN_PROGRESS, COMPLETED, CANCELLED};
+    }
+
+
+    public boolean completeExam(String results, String remarks) {
+        // don't allow if already completed or cancelled
+        if (isCompleted() || isCancelled()) {
+            return false;
+        }
+        // dont allow if marked as cant be completed
+        if (!canBeCompleted()) {
+            return false;
+        }
+
+        // mark as completed
+        this.status  = COMPLETED;
+        this.results = results;
+        this.remarks = remarks;
+        return true;
+    }
+    
+    public void setType(String type) {
+    	this.type = type;
+    }
+
 }

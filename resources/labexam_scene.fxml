@@ -72,7 +72,7 @@
                   <Label prefHeight="18.0" prefWidth="84.0" text="Physician:" GridPane.rowIndex="3" />
                   <Label prefHeight="18.0" prefWidth="84.0" text="Assigned Staff:" GridPane.rowIndex="4" />
                   <TextField fx:id="examIdField" disable="true" prefWidth="245.0" GridPane.columnIndex="1" />
-                  <TextField fx:id="patientField" prefWidth="254.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS" />
+                  <ComboBox fx:id="patientComboBox" prefWidth="254.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS" />
                   <ComboBox fx:id="examTypeComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                   <ComboBox fx:id="physicianComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                   <ComboBox fx:id="staffComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />

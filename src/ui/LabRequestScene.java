@@ -74,7 +74,7 @@ public class LabRequestScene {
         // Set status options from LabRequest constants
         statusComboBox.getItems().addAll(LabRequest.getAvailableStatuses());
         
-        // UPDATED: Setup patient ComboBox to display patient names
+        // UPDATED: setup patient ComboBox to display patient names
         patientComboBox.setConverter(new StringConverter<Patient>() {
             @Override
             public String toString(Patient patient) {
@@ -87,11 +87,11 @@ public class LabRequestScene {
             }
         });
         
-        // UPDATED: Setup staff ComboBox to display staff names and roles
+        // UPDATED: setup staff ComboBox to display staff names and roles
         staffComboBox.setConverter(new StringConverter<Staff>() {
             @Override
             public String toString(Staff staff) {
-                return staff == null ? "" : staff.getName() + " - " + staff.getRole();
+                return staff == null ? "" : staff.getName() + " | " + staff.getRole();
             }
             
             @Override

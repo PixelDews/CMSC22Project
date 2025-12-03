@@ -79,7 +79,7 @@ public class Hospital implements Serializable {
     
 
     public LabExam requestLabExam(String type, Staff physician, Patient patient) {
-    	LabExam labExam = new LabExam(nextLabExamID, type, physician, patient);
+    	LabExam labExam = new LabExam(nextLabExamID++, type, physician, patient);  // UPDATED: increment
     	labExam.setDate_Requested(getCurrentTimestamp());
         labExam.setHospital(this);
         labExams.add(labExam);

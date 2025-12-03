@@ -50,6 +50,7 @@ public class LabRequestScene {
         setupComboBoxes();
         setupEventHandlers();
         disableButtons();
+        
     }
 
     // Sets up table column bindings
@@ -73,11 +74,11 @@ public class LabRequestScene {
         // Set status options from LabRequest constants
         statusComboBox.getItems().addAll(LabRequest.getAvailableStatuses());
         
-        // Setup patient ComboBox to display patient names
+        // UPDATED: setup patient ComboBox to display patient names
         patientComboBox.setConverter(new StringConverter<Patient>() {
             @Override
             public String toString(Patient patient) {
-                return patient == null ? "Select Patient" : patient.getName() + " (" + patient.getID() + ")";
+                return patient == null ? "" : patient.getName() + " (" + patient.getID() + ")";
             }
             
             @Override
@@ -86,11 +87,11 @@ public class LabRequestScene {
             }
         });
         
-        // Setup staff ComboBox to display staff names and roles
+        // UPDATED: setup staff ComboBox to display staff names and roles
         staffComboBox.setConverter(new StringConverter<Staff>() {
             @Override
             public String toString(Staff staff) {
-                return staff == null ? "Select Staff" : staff.getName() + " - " + staff.getRole();
+                return staff == null ? "" : staff.getName() + " | " + staff.getRole();
             }
             
             @Override
@@ -100,10 +101,10 @@ public class LabRequestScene {
         });
         
         // Add prompt text to combo boxes
-        patientComboBox.setPromptText("Select Patient");
-        examTypeComboBox.setPromptText("Select Exam Type");
-        staffComboBox.setPromptText("Select Staff");
-        statusComboBox.setPromptText("Select Status");
+        patientComboBox.setPromptText("Select Patient...");
+        examTypeComboBox.setPromptText("Select Exam Type...");
+        staffComboBox.setPromptText("Select Staff...");
+        statusComboBox.setPromptText("Select Status...");
     }
 
     // Sets up button and selection handlers
@@ -161,16 +162,20 @@ public class LabRequestScene {
         requestIdField.setDisable(true);
     }
 
-    // Clears all form fields
+    // UPDATED: Clears all form fields
     private void clearForm() {
         requestIdField.clear();
+        patientComboBox.getSelectionModel().clearSelection();
         patientComboBox.setValue(null);
+        examTypeComboBox.getSelectionModel().clearSelection();
         examTypeComboBox.setValue(null);
+        staffComboBox.getSelectionModel().clearSelection();
         staffComboBox.setValue(null);
+        statusComboBox.getSelectionModel().clearSelection();
         statusComboBox.setValue(null);
         notesTextArea.clear();
-        
-        // Re-enable patient selection after clearing
+
+        // Re-enable patient after clearing
         patientComboBox.setDisable(false);
         requestIdField.setDisable(false);
     }

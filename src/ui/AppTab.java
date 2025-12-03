@@ -12,7 +12,8 @@ public class AppTab extends TabPane {
 	private StaffScene staffController; 
 	private PatientScene patientController;
 	private LogbookScene logbookController;
-	private LabRequestScene labRequestController; //Added Lab Request scene controller
+	private LabRequestScene labRequestController;  //Added Lab Request scene controller
+	private LabExamScene labExamController;
 	
 	AppTab(){
 		
@@ -35,6 +36,7 @@ public class AppTab extends TabPane {
 		    this.patientController.setAppTab(this); // Set AppTab reference in PatientScene (Added by Dylan)
 		    this.labRequestController = labRequestLoader.getController(); // Gets lab request controller (Added by Dylan)
 		    this.logbookController = logbookLoader.getController();
+		    this.labExamController = labExamLoader.getController();  // ADDED: wire lab exam controller
 		    
 		    Tab tabStaff = new Tab("Staff");
 		    Tab tabPatient = new Tab("Patient");
@@ -55,6 +57,21 @@ public class AppTab extends TabPane {
 		    tabLogbook.setClosable(false);
 		    
 		    this.getTabs().addAll(tabStaff, tabPatient, tabLabExs, tabLabReqs, tabLogbook);
+		    
+		    // ADDED: refresh combos whenever labexams tab is selected
+		    tabLabExs.setOnSelectionChanged(event -> {
+		        if (tabLabExs.isSelected() && labExamController != null) {
+		            labExamController.refreshStaffCombos();
+		        }
+		    });
+		    
+		    // ADDED: refresh combos whenever labrequests tab is selected
+		    tabLabReqs.setOnSelectionChanged(event -> {
+		        if (tabLabReqs.isSelected() && labRequestController != null) {
+		            labRequestController.refreshData();   // updates its patient/staff combos + table
+		        }
+		    });
+
 
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -73,11 +90,13 @@ public class AppTab extends TabPane {
 	public void setLogbookController(LogbookScene logbookController) { this.logbookController = logbookController; }
 
 
-	public LabRequestScene getLabRequestController() {
-		return labRequestController;
-	}
+	public LabRequestScene getLabRequestController() { return labRequestController; }
 
-	public void setLabRequestController(LabRequestScene labRequestController) {
-		this.labRequestController = labRequestController;
-	}
+	public void setLabRequestController(LabRequestScene labRequestController) { this.labRequestController = labRequestController; }
+
+
+	public LabExamScene getLabExamController() { return labExamController; }
+
+	public void setLabExamController(LabExamScene labExamController) { this.labExamController = labExamController; }
+	
 }

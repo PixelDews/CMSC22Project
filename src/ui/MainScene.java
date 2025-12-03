@@ -20,7 +20,7 @@ public class MainScene {
 
     private Hospital hospital;
 
-    // cached roots so we don't reload every time
+    // reference roots so we don't reload every time
     private Parent homeRoot;
     private Parent managementRoot;
     private Parent aboutRoot;
@@ -65,6 +65,18 @@ public class MainScene {
             if (logbookController != null) {
                 logbookController.setHospital(hospital);  
                 logbookController.setLogBook(hospital.getLogBook());
+            }
+            
+            // for lab exams
+            LabExamScene labExamController = appTab.getLabExamController();
+            if (labExamController != null) {
+                labExamController.setHospital(hospital);
+            }
+            
+            // for lab requests
+            LabRequestScene labRequestController = appTab.getLabRequestController();
+            if (labRequestController != null) {
+            	labRequestController.setHospital(hospital);
             }
 
             BorderPane pane = new BorderPane();

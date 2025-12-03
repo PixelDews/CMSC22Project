@@ -5,6 +5,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.util.StringConverter;
+
+import java.time.LocalDate;
+
 import hospital.*;
 
 public class LabExamScene {
@@ -22,13 +26,13 @@ public class LabExamScene {
     @FXML private TableColumn<LabExam, String> dateColumn;
 
     @FXML private TextField examIdField;
-    @FXML private TextField patientField;
+    @FXML private ComboBox<Patient> patientComboBox;
     @FXML private ComboBox<String> examTypeComboBox;
     @FXML private ComboBox<Staff> physicianComboBox;
     @FXML private ComboBox<Staff> staffComboBox;
     @FXML private ComboBox<String> statusComboBox;
     @FXML private TextField resultsField;
-    @FXML private TextField dateField;
+    @FXML private DatePicker dateField;
     @FXML private TextArea remarksTextArea;
 
     @FXML private TextField searchField;
@@ -39,18 +43,29 @@ public class LabExamScene {
     @FXML private Button updateButton;
     @FXML private Button deleteButton;
     @FXML private Button completeButton;
-    
+
     private LabExam selectedExam = null;
+
+    // special dummy staff to be used as "None" option in combos
+    private final Staff NONE_STAFF = new Staff("None", Staff.OTHER);
 
     @FXML
     private void initialize() {
         System.out.println("LabExamScene: initialize() called");
-        
+
         setupTableColumns();
         setupComboBoxes();
         setupEventHandlers();
         setupSelectionListener();
-        
+        setupChangeListeners();
+
+        // display / formatting for staff + patient
+        configureStaffComboDisplay(physicianComboBox);
+        configureStaffComboDisplay(staffComboBox);
+        configurePatientComboDisplay();
+        configureExamTypeDisplay();
+        configureStatusDisplay();
+
         // Set initial states
         updateButton.setDisable(true);
         deleteButton.setDisable(true);
@@ -61,7 +76,9 @@ public class LabExamScene {
         idColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getID()));
         patientNameColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPatient().getName()));
         examTypeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getType()));
-        physicianColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPhysician().getName()));
+        physicianColumn.setCellValueFactory(data -> new SimpleStringProperty(
+                data.getValue().getPhysician() != null ? data.getValue().getPhysician().getName() : "None"
+        ));
         staffColumn.setCellValueFactory(data -> {
             Staff staff = data.getValue().getStaff();
             return new SimpleStringProperty(staff != null ? staff.getName() : "Not assigned");
@@ -71,10 +88,22 @@ public class LabExamScene {
     }
 
     private void setupComboBoxes() {
-        examTypeComboBox.getItems().addAll(LabExam.CBC, LabExam.URINALYSIS, LabExam.FBS, 
-                                   LabExam.LIPID_PROFILE, LabExam.PCR, LabExam.XRAY);
-        statusComboBox.getItems().addAll(LabExam.REQUESTED, LabExam.ORDERED, LabExam.IN_PROGRESS,
-                                     LabExam.COMPLETED, LabExam.CANCELLED);
+        // exam types
+        examTypeComboBox.getItems().setAll(LabExam.getAvailableTypes());
+
+        // status options (using LabExam constants)
+        statusComboBox.getItems().addAll(
+                LabExam.REQUESTED,
+                LabExam.ORDERED,
+                LabExam.IN_PROGRESS,
+                LabExam.COMPLETED,
+                LabExam.CANCELLED
+        );
+
+        // text prompts
+        resultsField.setPromptText("Write results...");
+        dateField.setPromptText("Select date...");
+        remarksTextArea.setPromptText("Write remarks...");
     }
 
     private void setupEventHandlers() {
@@ -83,9 +112,9 @@ public class LabExamScene {
         deleteButton.setOnAction(e -> deleteExam());
         completeButton.setOnAction(e -> completeExam());
         searchButton.setOnAction(e -> searchExam());
-        resetButton.setOnAction(e -> { 
-            searchField.clear(); 
-            refreshTable(); 
+        resetButton.setOnAction(e -> {
+            searchField.clear();
+            refreshTable();
         });
         searchField.setOnAction(e -> searchExam());
     }
@@ -107,17 +136,53 @@ public class LabExamScene {
         });
     }
 
+    // turn on Update button whenever user changes any field (or while a row is selected)
+    private void setupChangeListeners() {
+        examTypeComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
+        physicianComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
+        staffComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
+        statusComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
+        resultsField.textProperty().addListener((obs, o, n) -> onFormChanged());
+        remarksTextArea.textProperty().addListener((obs, o, n) -> onFormChanged());
+        dateField.valueProperty().addListener((obs, o, n) -> onFormChanged());
+        patientComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
+    }
+
+    private void onFormChanged() {
+        if (selectedExam != null) {
+            updateButton.setDisable(false);
+        }
+    }
+
+    // uses NONE_STAFF when exam’s physician/staff is null
     private void fillFields(LabExam exam) {
         examIdField.setText(exam.getID());
-        patientField.setText(exam.getPatient().getName());
+        patientComboBox.setValue(exam.getPatient());
         examTypeComboBox.setValue(exam.getType());
-        physicianComboBox.setValue(exam.getPhysician());
-        staffComboBox.setValue(exam.getStaff());
+
+        Staff examPhysician = exam.getPhysician();
+        Staff examStaff = exam.getStaff();
+
+        physicianComboBox.setValue(examPhysician != null ? examPhysician : NONE_STAFF);
+        staffComboBox.setValue(examStaff != null ? examStaff : NONE_STAFF);
+
         statusComboBox.setValue(exam.getStatus());
         resultsField.setText(exam.getResults());
-        dateField.setText(exam.getDate_Requested());
         remarksTextArea.setText(exam.getRemarks());
-        
+
+        // fill date as DatePicker
+        LocalDate date = null;
+        String rawDate = exam.getDate_Requested();
+        if (rawDate != null && rawDate.length() >= 10) {
+            String datePart = rawDate.substring(0, 10);
+            try {
+                date = LocalDate.parse(datePart);
+            } catch (Exception ignored) {
+                date = null;
+            }
+        }
+        dateField.setValue(date);
+
         updateButton.setDisable(true);
     }
 
@@ -126,57 +191,234 @@ public class LabExamScene {
         this.hospital = hospital;
         refreshTable();
         populateStaffCombos();
+        populatePatientCombo();
     }
 
+    // fills physician/staff ComboBoxes with only ACTIVE staff + a "None" option
     private void populateStaffCombos() {
         if (hospital == null) {
             System.out.println("Hospital is null in populateStaffCombos");
             return;
         }
-        
+
         ObservableList<Staff> physicians = FXCollections.observableArrayList();
-        ObservableList<Staff> staffMembers = FXCollections.observableArrayList();
-        
+        ObservableList<Staff> assistants = FXCollections.observableArrayList();
+
+        // "None" option at top of both combos
+        physicians.add(NONE_STAFF);
+        assistants.add(NONE_STAFF);
+
         for (Staff staff : hospital.getStaffList()) {
-            if (staff.getRole().equals(Staff.PATHOLOGIST)) {
+
+            // must only include ACTIVE staff
+            if (!Staff.ACTIVE.equals(staff.getStatus())) {
+                continue;
+            }
+
+            String role = staff.getRole();
+
+            // only PATHOLOGIST is physician
+            if (Staff.PATHOLOGIST.equals(role)) {
                 physicians.add(staff);
-            } else if (staff.getRole().equals(Staff.MEDTECH) || staff.getRole().equals(Staff.PHLEBOTOMIST)) {
-                staffMembers.add(staff);
+            }
+
+            // MEDTECH / PHLEBO / CLERK / OTHER are assisting staff
+            if (Staff.MEDTECH.equals(role) ||
+                    Staff.PHLEBOTOMIST.equals(role) ||
+                    Staff.CLERK.equals(role) ||
+                    Staff.OTHER.equals(role)) {
+                assistants.add(staff);
             }
         }
-        
+
         physicianComboBox.setItems(physicians);
-        staffComboBox.setItems(staffMembers);
-        
-        System.out.println("Populated " + physicians.size() + " physicians and " + staffMembers.size() + " staff members");
+        staffComboBox.setItems(assistants);
+
+        // default both to "None" in a blank form
+        physicianComboBox.setValue(NONE_STAFF);
+        staffComboBox.setValue(NONE_STAFF);
+
+        System.out.println("Populated " + physicians.size() + " physician choices and " + assistants.size() + " staff choices (including None)");
     }
 
+    // patient combo items
+    private void populatePatientCombo() {
+        if (hospital == null) {
+            System.out.println("Hospital is null in populatePatientCombo");
+            return;
+        }
+        patientComboBox.setItems(
+                FXCollections.observableArrayList(hospital.getPatientList())
+        );
+        patientComboBox.getSelectionModel().clearSelection();
+        patientComboBox.setValue(null); // keep it empty by default → buttonCell shows prompt
+    }
+
+    // update staff combos from outside
+    public void refreshStaffCombos() {
+        populateStaffCombos();
+        populatePatientCombo();
+    }
+
+    // converts "None" selection to null so model never sees the dummy
+    private Staff unwrapStaffSelection(Staff selected) {
+        if (selected == null || selected == NONE_STAFF) {
+            return null;
+        }
+        return selected;
+    }
+
+    // sets items as "name | role" (or "None" for dummy item)
+    private void configureStaffComboDisplay(ComboBox<Staff> combo) {
+        combo.setCellFactory(cb -> new ListCell<>() {
+            @Override
+            protected void updateItem(Staff item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else if (item == NONE_STAFF) {
+                    setText("None");
+                } else {
+                    setText(item.getName() + " | " + item.getRole());
+                }
+            }
+        });
+
+        combo.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Staff item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else if (item == NONE_STAFF) {
+                    setText("None");
+                } else {
+                    setText(item.getName() + " | " + item.getRole());
+                }
+            }
+        });
+    }
+
+    // patient combo + prompt text
+    private void configurePatientComboDisplay() {
+        // list items
+        patientComboBox.setCellFactory(cb -> new ListCell<Patient>() {
+            @Override
+            protected void updateItem(Patient item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.getName() + " (" + item.getID() + ")");
+                }
+            }
+        });
+
+        // selected item / prompt
+        patientComboBox.setButtonCell(new ListCell<Patient>() {
+            @Override
+            protected void updateItem(Patient item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select patient...");
+                } else {
+                    setText(item.getName() + " (" + item.getID() + ")");
+                }
+            }
+        });
+
+        // optional converter (mainly safe if editable is ever turned on)
+        patientComboBox.setConverter(new StringConverter<Patient>() {
+            @Override
+            public String toString(Patient patient) {
+                return patient == null ? "" : patient.getName() + " (" + patient.getID() + ")";
+            }
+
+            @Override
+            public Patient fromString(String string) {
+                return null; // not used
+            }
+        });
+    }
+
+    private void configureExamTypeDisplay() {
+        examTypeComboBox.setCellFactory(cb -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item);
+            }
+        });
+
+        examTypeComboBox.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select exam type...");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+    }
+
+    private void configureStatusDisplay() {
+        statusComboBox.setCellFactory(cb -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item);
+            }
+        });
+
+        statusComboBox.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select status...");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+    }
+
+    // ADD EXAM
     private void addExam() {
         System.out.println("Add Exam button clicked");
-        
+
         if (!validateInputs()) return;
 
-        String patientName = patientField.getText().trim();
+        Patient patient = patientComboBox.getValue();
         String type = examTypeComboBox.getValue();
-        Staff physician = physicianComboBox.getValue();
 
-        Patient patient = findPatientByName(patientName);
+        Staff physician = unwrapStaffSelection(physicianComboBox.getValue());
+        Staff staff = unwrapStaffSelection(staffComboBox.getValue());
+
         if (patient == null) {
-            showAlert(Alert.AlertType.ERROR, "Patient Not Found", 
-                     "Patient \"" + patientName + "\" not found. Please add the patient first.");
+            showAlert(Alert.AlertType.ERROR, "Patient Not Selected", "Please select a patient.");
             return;
         }
 
         try {
-            // Create new exam using hospital's method
             LabExam newExam = hospital.requestLabExam(type, physician, patient);
-            
-            // Set additional fields
-            Staff staff = staffComboBox.getValue();
+
+            LocalDate pickedDate = dateField.getValue();
+            if (pickedDate != null) {
+                String original = newExam.getDate_Requested();
+                String timePart = "";
+                if (original != null && original.length() > 10) {
+                    timePart = original.substring(10);
+                }
+                newExam.setDate_Requested(pickedDate.toString() + timePart);
+            }
+
             if (staff != null) {
                 newExam.setStaff(staff);
             }
-            
+
             String status = statusComboBox.getValue();
             if (status != null && !status.equals(LabExam.REQUESTED)) {
                 newExam.setStatus(status);
@@ -186,7 +428,7 @@ public class LabExamScene {
                     hospital.assignLabExam(newExam, staff);
                 }
             }
-            
+
             newExam.setResults(resultsField.getText());
             newExam.setRemarks(remarksTextArea.getText());
 
@@ -194,7 +436,7 @@ public class LabExamScene {
             examsTable.getSelectionModel().select(newExam);
             fillFields(newExam);
             showAlert(Alert.AlertType.INFORMATION, "Success", "New lab exam added: " + newExam.getID());
-            
+
         } catch (Exception e) {
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Error", "Failed to add exam: " + e.getMessage());
@@ -206,33 +448,42 @@ public class LabExamScene {
         if (!validateInputs()) return;
 
         String type = examTypeComboBox.getValue();
-        Staff physician = physicianComboBox.getValue();
 
-        // Update exam fields
+        Staff physician = unwrapStaffSelection(physicianComboBox.getValue());
+        Staff staff = unwrapStaffSelection(staffComboBox.getValue());
+
         selectedExam.setPhysician(physician);
-        
-        Staff newStaff = staffComboBox.getValue();
-        selectedExam.setStaff(newStaff);
-        
+        selectedExam.setStaff(staff);
+        selectedExam.setType(type);
+
         String newStatus = statusComboBox.getValue();
         if (newStatus != null) {
             String oldStatus = selectedExam.getStatus();
             selectedExam.setStatus(newStatus);
-            
-            // Handle status transitions
+
             if (!newStatus.equals(oldStatus)) {
                 if (newStatus.equals(LabExam.ORDERED)) {
                     hospital.orderLabExam(selectedExam);
-                } else if (newStatus.equals(LabExam.IN_PROGRESS) && newStaff != null) {
-                    hospital.assignLabExam(selectedExam, newStaff);
+                } else if (newStatus.equals(LabExam.IN_PROGRESS) && staff != null) {
+                    hospital.assignLabExam(selectedExam, staff);
                 } else if (newStatus.equals(LabExam.COMPLETED)) {
                     hospital.completeLabExam(selectedExam);
                 }
             }
         }
-        
+
         selectedExam.setResults(resultsField.getText());
         selectedExam.setRemarks(remarksTextArea.getText());
+
+        LocalDate pickedDate = dateField.getValue();
+        if (pickedDate != null) {
+            String original = selectedExam.getDate_Requested();
+            String timePart = "";
+            if (original != null && original.length() > 10) {
+                timePart = original.substring(10);
+            }
+            selectedExam.setDate_Requested(pickedDate.toString() + timePart);
+        }
 
         refreshTable();
         examsTable.getSelectionModel().select(selectedExam);
@@ -252,7 +503,6 @@ public class LabExamScene {
             return;
 
         try {
-            // Cancel and remove exam
             selectedExam.cancelExam();
             hospital.getAllLabExams().remove(selectedExam);
             refreshTable();
@@ -278,7 +528,6 @@ public class LabExamScene {
         }
 
         try {
-            // Complete the exam
             if (selectedExam.completeExam(resultsField.getText(), remarksTextArea.getText())) {
                 hospital.completeLabExam(selectedExam);
                 refreshTable();
@@ -306,12 +555,12 @@ public class LabExamScene {
 
         for (LabExam exam : examList) {
             if (exam.getID().toLowerCase().contains(query) ||
-                exam.getPatient().getName().toLowerCase().contains(query) ||
-                exam.getType().toLowerCase().contains(query) ||
-                exam.getPhysician().getName().toLowerCase().contains(query) ||
-                (exam.getStaff() != null && exam.getStaff().getName().toLowerCase().contains(query)) ||
-                exam.getStatus().toLowerCase().contains(query) ||
-                (exam.getResults() != null && exam.getResults().toLowerCase().contains(query))) {
+                    exam.getPatient().getName().toLowerCase().contains(query) ||
+                    exam.getType().toLowerCase().contains(query) ||
+                    (exam.getPhysician() != null && exam.getPhysician().getName().toLowerCase().contains(query)) ||
+                    (exam.getStaff() != null && exam.getStaff().getName().toLowerCase().contains(query)) ||
+                    exam.getStatus().toLowerCase().contains(query) ||
+                    (exam.getResults() != null && exam.getResults().toLowerCase().contains(query))) {
                 filtered.add(exam);
             }
         }
@@ -332,23 +581,33 @@ public class LabExamScene {
 
     private void clearFields() {
         examIdField.clear();
-        patientField.clear();
+
+        patientComboBox.getSelectionModel().clearSelection();
+        patientComboBox.setValue(null);
+
+        examTypeComboBox.getSelectionModel().clearSelection();
         examTypeComboBox.setValue(null);
-        physicianComboBox.setValue(null);
-        staffComboBox.setValue(null);
+
+        physicianComboBox.setValue(NONE_STAFF);
+        staffComboBox.setValue(NONE_STAFF);
+
+        statusComboBox.getSelectionModel().clearSelection();
         statusComboBox.setValue(null);
+
         resultsField.clear();
-        dateField.clear();
+        dateField.setValue(null);
         remarksTextArea.clear();
     }
 
+    // checks basic fields and ensures not BOTH physician and staff are "None"
     private boolean validateInputs() {
-        String patientName = patientField.getText().trim();
+        Patient patient = patientComboBox.getValue();
         String type = examTypeComboBox.getValue();
-        Staff physician = physicianComboBox.getValue();
+        Staff physicianSel = physicianComboBox.getValue();
+        Staff staffSel = staffComboBox.getValue();
 
-        if (patientName.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing Patient", "Please enter a patient name.");
+        if (patient == null) {
+            showAlert(Alert.AlertType.WARNING, "Missing Patient", "Please select a patient.");
             return false;
         }
 
@@ -357,26 +616,15 @@ public class LabExamScene {
             return false;
         }
 
-        if (physician == null) {
-            showAlert(Alert.AlertType.WARNING, "Missing Physician", "Please select a physician.");
+        boolean hasPhysician = (physicianSel != null && physicianSel != NONE_STAFF);
+        boolean hasStaff = (staffSel != null && staffSel != NONE_STAFF);
+
+        if (!hasPhysician && !hasStaff) {
+            showAlert(Alert.AlertType.WARNING, "Missing Assignments",
+                    "Please select at least a physician OR an assisting staff.\nBoth cannot be set to None.");
             return false;
         }
-
         return true;
-    }
-
-    private Patient findPatientByName(String name) {
-        if (hospital == null) {
-            System.out.println("Hospital is null in findPatientByName");
-            return null;
-        }
-        
-        for (Patient patient : hospital.getPatientList()) {
-            if (patient.getName().equalsIgnoreCase(name.trim())) {
-                return patient;
-            }
-        }
-        return null;
     }
 
     private void showAlert(Alert.AlertType type, String title, String msg) {

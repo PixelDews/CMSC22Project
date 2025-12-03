@@ -74,7 +74,7 @@ public class LabRequestScene {
         // Set status options from LabRequest constants
         statusComboBox.getItems().addAll(LabRequest.getAvailableStatuses());
         
-        // UPDATED: setup patient ComboBox to display patient names
+        // UPDATED: Setup patient ComboBox to display patient names
         patientComboBox.setConverter(new StringConverter<Patient>() {
             @Override
             public String toString(Patient patient) {

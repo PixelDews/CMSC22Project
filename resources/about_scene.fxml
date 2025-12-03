@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
@@ -60,10 +58,5 @@
       </Label>
       <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="506.0" text="- Displays all system events in a searchable, sortable table (Timestamp, Author, Tag, Message)." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
       <Label alignment="TOP_CENTER" layoutX="88.0" layoutY="524.0" text="- Supports keyword/date filtering. Export logs as TXT or CSV for reporting." textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
-      <ImageView fitHeight="51.0" fitWidth="113.0" layoutX="34.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@images/logo.png" />
-         </image>
-      </ImageView>
    </children>
 </AnchorPane>

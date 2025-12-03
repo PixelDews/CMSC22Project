@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
@@ -19,11 +17,6 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <ImageView fitHeight="51.0" fitWidth="113.0" layoutX="34.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@images/logo.png" />
-         </image>
-      </ImageView>
       <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="177.0" text="&lt;description&gt;" textAlignment="JUSTIFY" textFill="#d51920" wrapText="true" />
       <Label fx:id="welcomeLabel11" layoutX="62.0" layoutY="151.0" text="&lt;NAME&gt;" textFill="#d51920">
          <font>

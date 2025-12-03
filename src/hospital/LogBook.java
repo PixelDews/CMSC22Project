@@ -12,27 +12,24 @@ import javafx.collections.ObservableList;
 public class LogBook implements Serializable {
 	
     private transient ObservableList<Log> logs;
-    private ArrayList<Log> serializableLogs; // Field that holds the data to be saved
+    private ArrayList<Log> serializableLogs;
 
     private int nextLogID = 0;
     
     public LogBook() {
         this.logs = FXCollections.observableArrayList();
-        // Initialize serializableLogs to an empty list on creation
         this.serializableLogs = new ArrayList<>(); 
     }
     
-    // ... (rest of the methods like addToLogbook and getLogs remain similar)
 
     public void addToLogbook(String author, String tag, String message) {
         Log log = new Log(++nextLogID, author, tag, message, Hospital.getCurrentTimestamp());
-        getLogs().add(log);  // always use getLogs() to initialize if needed
+        getLogs().add(log); 
     }
     
     public ObservableList<Log> getLogs() {
         if (logs == null) {
             logs = FXCollections.observableArrayList();
-            // Load from serializableLogs if it exists (happens during loading)
             if (serializableLogs != null) {
                 logs.addAll(serializableLogs);
             }

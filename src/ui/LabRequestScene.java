@@ -51,6 +51,8 @@ public class LabRequestScene {
         setupEventHandlers();
         disableButtons();
         
+        
+        
     }
 
     // Sets up table column bindings

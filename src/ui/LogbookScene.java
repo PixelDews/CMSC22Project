@@ -24,6 +24,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
@@ -90,6 +91,15 @@ public class LogbookScene {
         
         tagField.setEditable(true);
         
+        datePicker.getEditor().setDisable(true);
+        datePicker.setEditable(false);
+
+        authorField.setPromptText("Enter author...");
+        tagField.setPromptText("Enter tag...");
+        messageArea.setPromptText("Enter message...");
+        datePicker.setPromptText("Enter date...");
+        keywordField.setPromptText("keyword(s)");
+        
     }
 	
     public void refreshComboBox() {
@@ -111,7 +121,6 @@ public class LogbookScene {
         List<String> authorList = new ArrayList<>(authors);
         List<String> tagList = new ArrayList<>(tags);
 
-        authorList.add(0, "");
 
         
         // Optionally sort alphabetically
@@ -120,8 +129,8 @@ public class LogbookScene {
                 
         authorCombo.setItems(FXCollections.observableArrayList(authorList));
         tagField.setItems(FXCollections.observableArrayList(tagList));
-        tagList.add(0, "");
         tagCombo.setItems(FXCollections.observableArrayList(tagList));
+
 
     }
     
@@ -216,18 +225,9 @@ public class LogbookScene {
 	    // checkbox: true = log must contain ALL keywords, false = ANY keyword
 	    boolean matchAllKeywords = matchCheckbox.isSelected();
 
-	    // for Author filter (ignore dummy "Author" entry)
-	    String selectedAuthor = authorCombo.getValue();
-	    if ("Author".equals(selectedAuthor) || (selectedAuthor != null && selectedAuthor.isBlank())) {
-	        selectedAuthor = null;
-	    }
-
-	    // for Tag filter (ignore dummy "Tag" entry)
-	    String selectedTag = tagCombo.getValue();
-	    if ("Tag".equals(selectedTag) || (selectedTag != null && selectedTag.isBlank())) {
-	        selectedTag = null;
-	    }
-
+	    String selectedAuthor = authorCombo.getSelectionModel().isEmpty() ? null : authorCombo.getValue();
+	    String selectedTag = tagCombo.getSelectionModel().isEmpty() ? null : tagCombo.getValue();
+	    
 	    // for Date filter
 	    LocalDate selectedDate = datePicker.getValue();
 	    
@@ -339,21 +339,48 @@ public class LogbookScene {
 	}
 
 
-    // resets all filters and show full logbook
     private void resetFilters() {
         keywordField.clear();
         datePicker.setValue(null);
         matchCheckbox.setSelected(false);
         
-        // select the dummy "Author" and "Tag" items
-        if (!authorCombo.getItems().isEmpty()) {
-            authorCombo.getSelectionModel().select(0);
-        }
-        if (!tagCombo.getItems().isEmpty()) {
-            tagCombo.getSelectionModel().select(0);
-        }
+        authorCombo.getSelectionModel().clearSelection();
+        tagCombo.getSelectionModel().clearSelection();
+
+        authorCombo.setValue(null);
+        tagCombo.setValue(null);
+
+
 
         refreshTableView();
+        
+        authorCombo.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty) ;
+                if (empty || item == null) {
+                    setText("Author");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+
+        tagCombo.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty) ;
+                if (empty || item == null) {
+                    setText("Tag");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+
+        
+
+
     }
     
     // converts string timestamp into LocalDate for date-based filtering

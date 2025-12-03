@@ -71,6 +71,13 @@ public class AppTab extends TabPane {
 		            labRequestController.refreshData();   // updates its patient/staff combos + table
 		        }
 		    });
+		    
+		    tabLogbook.setOnSelectionChanged(event -> {
+		        if (tabLogbook.isSelected() && logbookController != null) {
+		            logbookController.refreshComboBox();   // updates its patient/staff combos + table
+		        }
+		    });
+
 
 
 		} catch (IOException e) {
@@ -78,7 +85,6 @@ public class AppTab extends TabPane {
 		}
 	}
 	
-
 	// setters and getters
 	public StaffScene getStaffController() { return this.staffController; }
 	public void setStaffController(StaffScene staffController) { this.staffController = staffController; }

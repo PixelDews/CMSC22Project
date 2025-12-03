@@ -69,6 +69,10 @@ public class PatientScene {
             }
         });
 
+        dobField.getEditor().setDisable(true);
+        dobField.setEditable(false);
+
+        
         // set placeholder texts to guide the user
         searchField.setPromptText("Search by ID / name / DOB / sex / status");
         nameField.setPromptText("Enter name...");

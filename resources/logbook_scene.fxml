@@ -24,7 +24,7 @@
                   <TextField fx:id="keywordField" prefHeight="26.0" prefWidth="161.0" promptText="keyword(s)" />
                   <ComboBox fx:id="authorCombo" prefHeight="26.0" prefWidth="136.0" promptText="Author" />
                   <ComboBox fx:id="tagCombo" prefHeight="26.0" prefWidth="133.0" promptText="Tag" />
-                  <DatePicker fx:id="datePicker" prefHeight="26.0" prefWidth="180.0" />
+                  <DatePicker fx:id="datePicker" prefHeight="26.0" prefWidth="180.0" promptText="Enter date..." />
                </children>
                <VBox.margin>
                   <Insets bottom="5.0" left="5.0" top="5.0" />
@@ -80,19 +80,19 @@
             <VBox>
                <children>
                   <Label text="Author:" />
-                  <TextField fx:id="authorField" />
+                  <TextField fx:id="authorField" promptText="Enter author..." />
                </children>
             </VBox>
             <VBox>
                <children>
                   <Label text="Tag:" />
-                  <ComboBox fx:id="tagField" prefHeight="26.0" prefWidth="199.0" />
+                  <ComboBox fx:id="tagField" prefHeight="26.0" prefWidth="199.0" promptText="Enter tag..." />
                </children>
             </VBox>
             <VBox>
                <children>
                   <Label text="Message:" />
-                  <TextArea fx:id="messageArea" prefHeight="92.0" prefWidth="191.0" />
+                  <TextArea fx:id="messageArea" prefHeight="92.0" prefWidth="191.0" promptText="Enter message..." />
                </children>
             </VBox>
             <HBox prefHeight="40.0" prefWidth="177.0" spacing="5.0">

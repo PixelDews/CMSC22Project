@@ -70,6 +70,10 @@ public class LabExamScene {
         updateButton.setDisable(true);
         deleteButton.setDisable(true);
         completeButton.setDisable(true);
+        
+        dateField.getEditor().setDisable(true);
+        dateField.setEditable(false);
+        
     }
 
     private void setupTableColumns() {

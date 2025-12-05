@@ -5,41 +5,27 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="628.0" prefWidth="1050.0" stylesheets="@css/welcome.css" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.WelcomeScene">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="628.0" prefWidth="1050.0" stylesheets="@application.css" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.WelcomeScene">
    <children>
-      <ImageView fx:id="backgroundImg" fitHeight="628.0" fitWidth="525.0" layoutX="525.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fitHeight="122.0" fitWidth="113.0" layoutX="187.0" layoutY="148.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="backgroundImg" fitHeight="628.0" fitWidth="1050.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/background.png" />
+         </image></ImageView>
+      <ImageView fitHeight="122.0" fitWidth="113.0" layoutX="184.0" layoutY="153.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@images/admin.png" />
          </image>
       </ImageView>
-      <Label fx:id="welcomeLabel" layoutX="132.0" layoutY="285.0" text="WELCOME, ADMIN!" textFill="#d51920">
-         <font>
-            <Font name="System Bold Italic" size="24.0" />
-         </font>
-      </Label>
+      <Label fx:id="welcomeLabel" layoutX="129.0" layoutY="290.0" styleClass="h3" text="WELCOME, ADMIN!" />
       <ImageView fitHeight="51.0" fitWidth="113.0" layoutX="24.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@images/logo.png" />
          </image>
       </ImageView>
-      <Button fx:id="aboutBtn" alignment="CENTER" layoutX="209.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleAbout" prefHeight="30.0" prefWidth="136.8" text="About the App" textFill="#d51920">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <Button fx:id="creditsBtn" alignment="CENTER" layoutX="361.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleCredits" prefHeight="30.0" prefWidth="88.0" text="Credits" textFill="#d51920">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <Button fx:id="continueBtn" alignment="CENTER" layoutX="138.0" layoutY="403.0" mnemonicParsing="false" onAction="#handleContinue" prefHeight="40.0" prefWidth="205.0" text="Continue to App" textFill="#d51920">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <Label layoutX="67.0" layoutY="327.0" prefWidth="350.0" text="Welcome to Mylah Doctors: Hospital Laboratory Digital Logbook. Manage hospital logs easier, faster, and more accurate than ever before. Explore your dashboard to begin!" textAlignment="CENTER" textFill="#d51920" wrapText="true" />
+      <Button fx:id="aboutBtn" alignment="CENTER" layoutX="209.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleAbout" prefHeight="30.0" prefWidth="136.8" styleClass="h1" text="About the App" />
+      <Button fx:id="creditsBtn" alignment="CENTER" layoutX="361.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleCredits" prefHeight="30.0" prefWidth="88.0" styleClass="h1" text="Credits" />
+      <Button fx:id="continueBtn" alignment="CENTER" layoutX="137.0" layoutY="435.0" mnemonicParsing="false" onAction="#handleContinue" prefHeight="40.0" prefWidth="205.0" styleClass="h2" text="Continue to App" />
+   	  <Label layoutX="42.0" layoutY="338.0" prefHeight="72.0" prefWidth="406.0" styleClass="h4" text="Welcome to Mylah Doctors: Hospital Laboratory Digital Logbook. Manage hospital logs easier, faster, and more accurate than ever before. Explore your dashboard to begin!" textAlignment="CENTER" wrapText="true" />
    </children>
 </AnchorPane>

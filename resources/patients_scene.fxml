@@ -20,10 +20,10 @@
       <TableView fx:id="patientTable" prefHeight="540.0" prefWidth="669.0" BorderPane.alignment="CENTER">
         <columns>
           <TableColumn fx:id="idCol" prefWidth="40.0" text="ID" />
-          <TableColumn fx:id="nameCol" prefWidth="167.19997024536133" text="Name" />
+          <TableColumn fx:id="nameCol" prefWidth="150.0" text="Name" />
             <TableColumn fx:id="dobCol" prefWidth="75.0" text="Date of Birth" />
-            <TableColumn fx:id="sexCol" prefWidth="15.0" text="Sex" />
-            <TableColumn fx:id="notesCol" prefWidth="145.60003662109375" text="Notes" />
+            <TableColumn fx:id="sexCol" prefWidth="20.0" text="Sex" />
+            <!--TableColumn fx:id="notesCol" prefWidth="145.60003662109375" text="Notes" -->
             <TableColumn fx:id="statusCol" prefWidth="75.0" text="Status" />
         </columns>
          <BorderPane.margin>
@@ -60,9 +60,10 @@
       <AnchorPane prefHeight="50.0" prefWidth="900.0" BorderPane.alignment="CENTER">
          <children>
             <TextField fx:id="searchField" layoutX="50.0" layoutY="15.0" prefHeight="26.0" prefWidth="306.0" promptText="Search id/name/notes..." />
-            <Button fx:id="resetButton" layoutX="509.0" layoutY="15.0" mnemonicParsing="false" text="Reset" />
-            <Label layoutX="14.0" layoutY="20.0" text="Filter:" />
-            <ComboBox fx:id="filterCombo" editable="true" layoutX="368.0" layoutY="15.0" prefHeight="26.0" prefWidth="131.0" promptText="Filter by..." />
+            <Button fx:id="resetButton" layoutX="590.0" layoutY="15.0" mnemonicParsing="false" text="Reset" />
+            <Label layoutX="14.0" layoutY="20.0" text="Find:" />
+            <ComboBox fx:id="filterSexCombo" editable="true" layoutX="368.0" layoutY="15.0" prefHeight="26.0" prefWidth="94.0" promptText="Filter Sex" />
+            <ComboBox fx:id="filterStatusCombo" editable="true" layoutX="475.0" layoutY="15.0" prefHeight="26.0" prefWidth="102.0" promptText="Filter Status" />
          </children>
       </AnchorPane>
    </top>

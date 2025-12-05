@@ -72,12 +72,19 @@ public class AppTab extends TabPane {
 		        }
 		    });
 		    
+		    // ADDED: refresh combos whenever logbook tab is selected
 		    tabLogbook.setOnSelectionChanged(event -> {
 		        if (tabLogbook.isSelected() && logbookController != null) {
 		            logbookController.refreshComboBox();   // updates its patient/staff combos + table
 		        }
 		    });
-
+		    
+		    // ADDED: refresh combos whenever patients tab is selected
+		    tabPatient.setOnSelectionChanged(event -> {
+		        if (tabPatient.isSelected() && patientController != null) {
+		            patientController.refreshPendingColumn();   // updates its has pending column
+		        }
+		    });
 
 
 		} catch (IOException e) {

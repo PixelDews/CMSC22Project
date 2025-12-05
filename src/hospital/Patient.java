@@ -14,7 +14,6 @@ public class Patient implements Serializable {
     private ArrayList<LabExam> pendingExams;
     private Hospital hospital;
 
-
     public static final String HAS_PENDING = "Has Pending Lab Tests";
     public static final String NO_PENDING = "No Pending Lab Tests";
 

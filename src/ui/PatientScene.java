@@ -22,7 +22,7 @@ public class PatientScene {
     @FXML private TableColumn<Patient, String> nameCol;
     @FXML private TableColumn<Patient, String> dobCol;
     @FXML private TableColumn<Patient, String> sexCol;
-    @FXML private TableColumn<Patient, String> notesCol;
+//    @FXML private TableColumn<Patient, String> notesCol;
     @FXML private TableColumn<Patient, String> statusCol;
 
     @FXML private TextField nameField;
@@ -31,6 +31,8 @@ public class PatientScene {
     @FXML private TextArea notesArea;
 
     @FXML private TextField searchField;
+    @FXML private ComboBox<String> filterSexCombo;
+    @FXML private ComboBox<String> filterStatusCombo;
     @FXML private Button resetButton;
 
     @FXML private Button addButton;
@@ -52,7 +54,7 @@ public class PatientScene {
         nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getName()));
         dobCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDateOfBirth()));
         sexCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSex()));
-        notesCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getNotes()));
+//        notesCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getNotes()));
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
 
         // fill sex dropdown with constants
@@ -104,13 +106,28 @@ public class PatientScene {
 
         // pressing Enter in the name field will try to add a new patient
         nameField.setOnAction(e -> addPatient());
+         
+        // UPDATED
+        filterSexCombo.getItems().addAll(Patient.MALE, Patient.FEMALE);
+        filterSexCombo.setOnAction(e -> searchPatient());
+
+        // UPDATED
+        filterStatusCombo.getItems().addAll(Patient.HAS_PENDING, Patient.NO_PENDING);
+        filterStatusCombo.setOnAction(e -> searchPatient());
 
         // reset button clears search field and reloads full table
         resetButton.setOnAction(e -> {
             searchField.clear();
-            refreshTable();
+            filterSexCombo.getSelectionModel().clearSelection();
+            filterSexCombo.setValue(null);
+
+            filterStatusCombo.getSelectionModel().clearSelection();
+            filterStatusCombo.setValue(null);
+
             patientTable.getSelectionModel().clearSelection();
             clearFields();
+
+            searchPatient(); // IMPORTANT: re-run full filtering logic
         });
 
         // initially disable update & delete until a patient is selected
@@ -174,6 +191,13 @@ public class PatientScene {
         	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing DOB", "Please select a date of birth.");
             return;
         }
+        
+        LocalDate dobDate = dobField.getValue();
+        if (dobDate.isAfter(LocalDate.now())) {
+            AlertSystem.showAlert(Alert.AlertType.ERROR,
+                    "Invalid DOB", "Date of birth cannot be in the future.");
+            return;
+        }
 
         // UPDATED: make Sex a required field
         String sex = sexCombo.getValue();
@@ -234,6 +258,13 @@ public class PatientScene {
 
         if (dobField.getValue() == null) {
         	AlertSystem.showAlert(Alert.AlertType.WARNING, "Missing date of birth", "Date of birth is required.");
+            return;
+        }
+        
+        LocalDate dobDate = dobField.getValue();
+        if (dobDate.isAfter(LocalDate.now())) {
+            AlertSystem.showAlert(Alert.AlertType.ERROR,
+                    "Invalid DOB", "Date of birth cannot be in the future.");
             return;
         }
 
@@ -299,6 +330,7 @@ public class PatientScene {
         hospital.deletePatient(selected);
         refreshTable();
         refreshLabRequestScene(); // Refresh lab request scene after deleting patient (Added by Dylan)
+        patientTable.getSelectionModel().clearSelection();
     }
 
     private void refreshLabRequestScene() {
@@ -307,35 +339,46 @@ public class PatientScene {
 
 	// filters the patient table based on the current search text
     private void searchPatient() {
-        if (hospital == null) {
-            return; // guard against calls before hospital is wired
-        }
+        if (hospital == null) return;
 
         String q = (searchField.getText() == null)
                 ? ""
                 : searchField.getText().trim().toLowerCase();
 
-        // if search box is empty, just show full list
-        if (q.isEmpty()) {
-            refreshTable();
-            return;
-        }
+        String sexFilter = filterSexCombo.getValue();
+        String statusFilter = filterStatusCombo.getValue();
+
+        ObservableList<Patient> fullList =
+                FXCollections.observableArrayList(hospital.getPatientList());
 
         ObservableList<Patient> filtered = FXCollections.observableArrayList();
 
-        for (Patient p : hospital.getPatientList()) {
-            if (p.getID().toLowerCase().contains(q) ||
-                p.getName().toLowerCase().contains(q) ||
-                p.getDateOfBirth().toLowerCase().contains(q) ||
-                p.getSex().toLowerCase().contains(q) ||
-                p.getStatus().toLowerCase().contains(q) ||
-                (p.getNotes() != null && p.getNotes().toLowerCase().contains(q))
-            ) {
+        for (Patient p : fullList) {
+
+            boolean matchText =
+                    q.isEmpty() ||
+                    p.getID().toLowerCase().contains(q) ||
+                    p.getName().toLowerCase().contains(q) ||
+                    p.getDateOfBirth().toLowerCase().contains(q) ||
+                    p.getSex().toLowerCase().contains(q) ||
+                    p.getStatus().toLowerCase().contains(q) ||
+                    (p.getNotes() != null && p.getNotes().toLowerCase().contains(q));
+
+            boolean matchSex =
+                    sexFilter == null || sexFilter.isEmpty()
+                            || p.getSex().equalsIgnoreCase(sexFilter);
+
+            boolean matchStatus =
+                    statusFilter == null || statusFilter.isEmpty()
+                            || p.getStatus().equalsIgnoreCase(statusFilter);
+
+            if (matchText && matchSex && matchStatus) {
                 filtered.add(p);
             }
         }
 
         patientTable.setItems(filtered);
+        patientTable.refresh();
     }
 
     // reloads the full patient list from the Hospital into the table
@@ -399,4 +442,40 @@ public class PatientScene {
 	public void setAppTab(AppTab appTab) {
 		this.appTab = appTab;
 	}
+
+
+	public void refreshPendingColumn() {
+	    if (hospital == null) return;
+
+	    // for every patient, recompute whether they have any pending lab exams
+	    for (Patient p : hospital.getPatientList()) {
+
+	        boolean hasPending = false;
+
+	        // look through all lab exams in the hospital
+	        for (LabExam exam : hospital.getAllLabExams()) {
+	            if (exam.getPatient() == p) {  // if same patient object found
+	                String status = exam.getStatus();
+
+	                // "pending" means: not completed and not cancelled
+	                if (!LabExam.COMPLETED.equals(status) &&
+	                    !LabExam.CANCELLED.equals(status)) {
+	                    hasPending = true;
+	                    break;
+	                }
+	            }
+	        }
+
+	        // update the patient's status string used by the table/filter
+	        if (hasPending) {
+	            p.setStatus(Patient.HAS_PENDING);
+	        } else {
+	            p.setStatus(Patient.NO_PENDING);
+	        }
+	    }
+
+	    // re-apply  current search + filter logic so the table updates
+	    searchPatient();
+	}
+
 }

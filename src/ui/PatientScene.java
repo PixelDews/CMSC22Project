@@ -76,7 +76,7 @@ public class PatientScene {
 
         
         // set placeholder texts to guide the user
-        searchField.setPromptText("Search by ID / name / DOB / sex / status");
+        searchField.setPromptText("Search by ID/name...");
         nameField.setPromptText("Enter name...");
         dobField.setPromptText("Enter/select date of birth...");
         notesArea.setPromptText("Optional notes...");
@@ -228,7 +228,6 @@ public class PatientScene {
                 existing.updatePatient(name, dob, sex, notes);
                 refreshTable();
                 patientTable.getSelectionModel().select(existing);
-                refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
                 AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
             }
             return;
@@ -290,7 +289,6 @@ public class PatientScene {
                     p.updatePatient(name, dob, sex, notes);
                     refreshTable();
                     patientTable.getSelectionModel().select(p);
-                    refreshLabRequestScene(); // Refresh lab request scene (Added by Dylan)
                     AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
                 }
                 return;
@@ -302,7 +300,6 @@ public class PatientScene {
         refreshTable();
         patientTable.getSelectionModel().select(selected);
         fillFields(selected);
-        refreshLabRequestScene(); // Refresh lab request scene after updating patient (Added by Dylan)
         AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Updated", "Patient updated.");
     }
 
@@ -329,21 +326,14 @@ public class PatientScene {
         selected.cleanupBeforeDeletion();
         hospital.deletePatient(selected);
         refreshTable();
-        refreshLabRequestScene(); // Refresh lab request scene after deleting patient (Added by Dylan)
         patientTable.getSelectionModel().clearSelection();
     }
 
-    private void refreshLabRequestScene() {
-		
-	}
-
-	// filters the patient table based on the current search text
+	// UPDATED: filters the patient table based on the current search text
     private void searchPatient() {
         if (hospital == null) return;
 
-        String q = (searchField.getText() == null)
-                ? ""
-                : searchField.getText().trim().toLowerCase();
+        String q = (searchField.getText() == null) ? "" : searchField.getText().trim().toLowerCase();
 
         String sexFilter = filterSexCombo.getValue();
         String statusFilter = filterStatusCombo.getValue();
@@ -355,19 +345,18 @@ public class PatientScene {
 
         for (Patient p : fullList) {
 
+            // TEXT FILTER: ONLY ID + NAME
             boolean matchText =
                     q.isEmpty() ||
                     p.getID().toLowerCase().contains(q) ||
-                    p.getName().toLowerCase().contains(q) ||
-                    p.getDateOfBirth().toLowerCase().contains(q) ||
-                    p.getSex().toLowerCase().contains(q) ||
-                    p.getStatus().toLowerCase().contains(q) ||
-                    (p.getNotes() != null && p.getNotes().toLowerCase().contains(q));
+                    p.getName().toLowerCase().contains(q);
 
+            // SEX FILTER (from combo box)
             boolean matchSex =
                     sexFilter == null || sexFilter.isEmpty()
                             || p.getSex().equalsIgnoreCase(sexFilter);
 
+            // STATUS FILTER (from combo box2)
             boolean matchStatus =
                     statusFilter == null || statusFilter.isEmpty()
                             || p.getStatus().equalsIgnoreCase(statusFilter);
@@ -380,6 +369,7 @@ public class PatientScene {
         patientTable.setItems(filtered);
         patientTable.refresh();
     }
+
 
     // reloads the full patient list from the Hospital into the table
     private void refreshTable() {

@@ -128,6 +128,7 @@ public class MainScene {
         showOnly(homeRoot);
         resetDefaultButtons();
         homeBtn.setDefaultButton(true);
+        setActiveButton(homeBtn);
     }
 
     @FXML
@@ -141,6 +142,7 @@ public class MainScene {
         showOnly(managementRoot);
         resetDefaultButtons();
         managementBtn.setDefaultButton(true);
+        setActiveButton(managementBtn);
     }
 
     @FXML
@@ -154,6 +156,7 @@ public class MainScene {
             showOnly(aboutRoot);
             resetDefaultButtons();
             aboutBtn.setDefaultButton(true);
+            setActiveButton(aboutBtn);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -170,6 +173,7 @@ public class MainScene {
             showOnly(creditsRoot);
             resetDefaultButtons();
             creditsBtn.setDefaultButton(true);
+            setActiveButton(creditsBtn);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -189,4 +193,14 @@ public class MainScene {
     public Button getManagementBtn()  { return managementBtn; }
     public Button getAboutBtn()  { return aboutBtn; }
     public Button getCreditsBtn()  { return creditsBtn; }
+    
+    private void setActiveButton(Button activeBtn) {
+        Button[] buttons = { homeBtn, managementBtn, aboutBtn, creditsBtn };
+
+        for (Button btn : buttons) {
+            btn.getStyleClass().remove("active"); // remove active from all
+        }
+
+        activeBtn.getStyleClass().add("active"); // add active to the clicked button
+    }
 }

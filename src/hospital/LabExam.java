@@ -16,7 +16,6 @@ public class LabExam implements Serializable {
 	  private String results;
 	  private String remarks;
 	  
-	  public static final String REQUESTED = "Requested";
 	  public static final String ORDERED = "Ordered";
 	  public static final String IN_PROGRESS = "In-progress";
 	  public static final String COMPLETED = "Completed";
@@ -34,11 +33,10 @@ public class LabExam implements Serializable {
 			this.type=type;
 			this.physician = physician;
 			this.patient = patient;
-			this.status = LabExam.REQUESTED;
+			this.status = LabExam.ORDERED;
 			this.date_Requested = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 	        patient.addPendingExam(this);
 	  }
-	  
 	  
 	  public void updateExam(String status, String results, String remarks, Staff assignedStaff) {
 		  this.status = status;
@@ -74,7 +72,7 @@ public class LabExam implements Serializable {
 	    
 	    public boolean isValidStatus(String status) {
 	        return status != null && (
-	            status.equals(REQUESTED) || status.equals(ORDERED) || 
+	            status.equals(ORDERED) || 
 	            status.equals(IN_PROGRESS) || status.equals(COMPLETED) || 
 	            status.equals(CANCELLED)
 	        );
@@ -120,10 +118,7 @@ public class LabExam implements Serializable {
         return IN_PROGRESS.equals(status);
     }
     
-    public boolean isRequested() {
-        return REQUESTED.equals(status);
-    }
-    
+
     public boolean hasStaffAssigned() {
         return staff != null;
     }
@@ -155,7 +150,7 @@ public class LabExam implements Serializable {
     }
     
     public static String[] getAvailableStatuses() {
-        return new String[]{REQUESTED, ORDERED, IN_PROGRESS, COMPLETED, CANCELLED};
+        return new String[]{ORDERED, IN_PROGRESS, COMPLETED, CANCELLED};
     }
 
 

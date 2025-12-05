@@ -97,7 +97,6 @@ public class LabExamScene {
 
         // status options (using LabExam constants)
         statusComboBox.getItems().addAll(
-                LabExam.REQUESTED,
                 LabExam.ORDERED,
                 LabExam.IN_PROGRESS,
                 LabExam.COMPLETED,
@@ -424,7 +423,7 @@ public class LabExamScene {
             }
 
             String status = statusComboBox.getValue();
-            if (status != null && !status.equals(LabExam.REQUESTED)) {
+            if (status != null) {
                 newExam.setStatus(status);
                 if (status.equals(LabExam.ORDERED)) {
                     hospital.orderLabExam(newExam);

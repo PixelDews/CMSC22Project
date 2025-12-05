@@ -31,7 +31,9 @@ public class StaffScene {
     @FXML private TextField findField;
     @FXML private Button resetButton;
     @FXML private ImageView imageView;
-    @FXML private ComboBox<String> filterCombo;
+    // UPDATED
+    @FXML private ComboBox<String> filterRoleCombo;
+    @FXML private ComboBox<String> filterStatusCombo;
 
     public StaffScene() {
         // No-arg constructor for FXML
@@ -93,32 +95,24 @@ public class StaffScene {
             }
         });
         
-        // fill filter combo with role/status constants; user can also free-type
-        filterCombo.getItems().addAll(
-                "Role: "   + Staff.MEDTECH,
-                "Role: "   + Staff.PATHOLOGIST,
-                "Role: "   + Staff.PHLEBOTOMIST,
-                "Role: "   + Staff.CLERK,
-                "Role: "   + Staff.OTHER,
-                "Status: " + Staff.ACTIVE,
-                "Status: " + Staff.INACTIVE
+        // ROLE filter options
+        filterRoleCombo.getItems().addAll(
+                Staff.MEDTECH,
+                Staff.PATHOLOGIST,
+                Staff.PHLEBOTOMIST,
+                Staff.CLERK,
+                Staff.OTHER
         );
-        filterCombo.setEditable(true); // editable so user can type "active", "clerk", etc.
+        filterRoleCombo.setOnAction(e -> searchStaff());
+        filterRoleCombo.setEditable(true);
 
-        // when user chooses an item from the list
-        filterCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                // keep editor text in sync with selection
-                filterCombo.getEditor().setText(newVal);
-            }
-            searchStaff();  // reapply filters
-        });
+        // STATUS filter options
+        filterStatusCombo.getItems().addAll(
+                Staff.ACTIVE,
+                Staff.INACTIVE
+        );
+        filterStatusCombo.setOnAction(e -> searchStaff());
 
-        // when user types in the editable box
-        filterCombo.getEditor().textProperty().addListener((obs, oldText, newText) -> {
-            // re-filter table using startsWith logic
-            searchStaff();
-        });
 
         // connect button clicks to their corresponding methods
         addButton.setOnAction(e -> addStaff());
@@ -134,12 +128,19 @@ public class StaffScene {
         // reset button clears search field and reloads table
         resetButton.setOnAction(e -> {
             findField.clear();
-            if (filterCombo != null) {  // clear filter combo on reset
-                filterCombo.getEditor().clear();
-                filterCombo.setValue(null);
+
+            if (filterRoleCombo != null) {
+                filterRoleCombo.getSelectionModel().clearSelection();
+                filterRoleCombo.setValue(null);
             }
+            if (filterStatusCombo != null) {
+                filterStatusCombo.getSelectionModel().clearSelection();
+                filterStatusCombo.setValue(null);
+            }
+
             refreshStaffTable();
         });
+
 
         //initially disable update/delete until a row is selected
         updateButton.setDisable(true);
@@ -417,126 +418,48 @@ public class StaffScene {
     }
 
     
-    // reads text from findField AND filterCombo
-    // if both empty, loads full table
+    // reads text from findField + separate role and status filters
     private void searchStaff() {
         if (hospital == null) {
-        	return;
-        }
-
-        // base text query
-        String query = (findField.getText() == null) ? "" : findField.getText().trim().toLowerCase();
-
-        // take the text the user sees in the filter combo
-        String rawFilterText = null;
-        if (filterCombo != null) {
-            String editorText = filterCombo.getEditor().getText();
-            if (editorText != null && !editorText.trim().isEmpty()) {
-                rawFilterText = editorText;
-            } else if (filterCombo.getValue() != null) {
-                rawFilterText = filterCombo.getValue();
-            }
-        }
-
-        // normalize to our known constants (ACTIVE, INACTIVE, MEDTECH, etc.)
-        String filterToken = normalizeFilterText(rawFilterText);  // may return null
-
-        // if text field is empty, just show everything
-        if ((query == null || query.isEmpty()) && (filterToken == null || filterToken.isEmpty())) {
-            refreshStaffTable();
             return;
         }
 
+        String query = (findField.getText() == null) ? "" : findField.getText().trim().toLowerCase();
+
+        String roleFilter = (filterRoleCombo   == null) ? null : filterRoleCombo.getValue();
+        String statusFilter = (filterStatusCombo == null) ? null : filterStatusCombo.getValue();
+
         ObservableList<Staff> filtered = FXCollections.observableArrayList();
-        
+
         for (Staff s : hospital.getStaffList()) {
-        	// get info
-            String id = s.getID().toLowerCase();
-            String name = s.getName().toLowerCase();
-            String role = s.getRole().toLowerCase();
-            String status = s.getStatus().toLowerCase();
+            String id     = s.getID().toLowerCase();
+            String name   = s.getName().toLowerCase();
+            String role   = s.getRole();
+            String status = s.getStatus();
 
-            boolean matchesSearch = true;
-            if (!query.isEmpty()) {  // if search field is not empty
-                boolean matchesId = id.contains(query);
-                boolean matchesName = name.contains(query);
-                boolean matchesStatus = status.contains(status);
-                // TODO
-                matchesSearch = matchesId || matchesName;  // check id and name
-            }
+            // text search: id or name
+            boolean matchesSearch =
+                    query.isEmpty() ||
+                    id.contains(query) ||
+                    name.contains(query);
 
-            // get role/status filter from filterCombo (startsWith logic)
-            boolean matchesFilter = true;
-            if (filterToken != null && !filterToken.isEmpty()) {
-                matchesFilter = role.startsWith(filterToken) || status.startsWith(filterToken);
-            }
+            // role filter: exact match on role constant
+            boolean matchesRole =
+                    roleFilter == null || roleFilter.isEmpty() ||
+                    (role != null && role.equalsIgnoreCase(roleFilter));
 
-            if (matchesSearch && matchesFilter) {
-                filtered.add(s);  // get row matches
-            }
-        }
+            // status filter: exact match on ACTIVE/INACTIVE
+            boolean matchesStatus =
+                    statusFilter == null || statusFilter.isEmpty() ||
+                    (status != null && status.equalsIgnoreCase(statusFilter));
 
-        staffTable.setItems(filtered);  // show row items that match search/filters
-    }
-
-    // helper to interpret what user typed/selected in filterCombo
-    //supports things like "status", "status: act", "role: clerk", "cl", "medtech", "active", etc.
-    private String normalizeFilterText(String raw) {
-        if (raw == null) {
-        	return null;
-        }
-        
-        String t = raw.trim().toLowerCase();
-        
-        if (t.isEmpty()) {
-        	return null;
-        }
-
-        // strip leading "status" or "role" and if user types colon
-        if (t.startsWith("status")) {
-            t = t.substring("status".length()).trim();
-            if (t.startsWith(":")) {
-            	t = t.substring(1).trim();
-            }
-        } else if (t.startsWith("role")) {
-            t = t.substring("role".length()).trim();
-            if (t.startsWith(":")) {
-            	t = t.substring(1).trim();
+            if (matchesSearch && matchesRole && matchesStatus) {
+                filtered.add(s);
             }
         }
 
-        if (t.isEmpty()) {
-        	return null; // user only typed "status" or "role"
-        }
-
-        // map by startsWith to known constants so prefixes are safe
-        String lc = t;
-
-        if (Staff.ACTIVE.toLowerCase().startsWith(lc)) {
-        	return Staff.ACTIVE.toLowerCase();
-        }
-        if (Staff.INACTIVE.toLowerCase().startsWith(lc)) {
-        	return Staff.INACTIVE.toLowerCase();
-        }
-
-        if (Staff.MEDTECH.toLowerCase().startsWith(lc)) {
-        	return Staff.MEDTECH.toLowerCase();
-        }
-        if (Staff.PATHOLOGIST.toLowerCase().startsWith(lc)) {
-        	return Staff.PATHOLOGIST.toLowerCase();
-        }
-        if (Staff.PHLEBOTOMIST.toLowerCase().startsWith(lc)) {
-        	return Staff.PHLEBOTOMIST.toLowerCase();
-        }
-        if (Staff.CLERK.toLowerCase().startsWith(lc)) {
-        	return Staff.CLERK.toLowerCase();
-        }
-        if (Staff.OTHER.toLowerCase().startsWith(lc)) {
-        	return Staff.OTHER.toLowerCase();
-        }
-
-        // use whatever they typed, still using startsWith on role/status
-        return lc;
+        staffTable.setItems(filtered);
+        staffTable.refresh();
     }
    
 }

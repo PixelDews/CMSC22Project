@@ -5,6 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseButton;
 import javafx.util.StringConverter;
 
 import java.time.LocalDate;
@@ -42,7 +43,7 @@ public class LabExamScene {
     @FXML private Button addButton;
     @FXML private Button updateButton;
     @FXML private Button deleteButton;
-    @FXML private Button completeButton;
+    @FXML private Button clearButton;
 
     private LabExam selectedExam = null;
 
@@ -58,6 +59,7 @@ public class LabExamScene {
         setupEventHandlers();
         setupSelectionListener();
         setupChangeListeners();
+//        enableRowDeselection();  // ADDED
 
         // display / formatting for staff + patient
         configureStaffComboDisplay(physicianComboBox);
@@ -69,9 +71,7 @@ public class LabExamScene {
         // Set initial states
         updateButton.setDisable(true);
         deleteButton.setDisable(true);
-        completeButton.setDisable(true);
         
-        dateField.getEditor().setDisable(true);
         dateField.setEditable(false);
         
     }
@@ -114,13 +114,16 @@ public class LabExamScene {
         addButton.setOnAction(e -> addExam());
         updateButton.setOnAction(e -> updateExam());
         deleteButton.setOnAction(e -> deleteExam());
-        completeButton.setOnAction(e -> completeExam());
+        clearButton.setOnAction(e -> resetFormAndSelection());
         searchButton.setOnAction(e -> searchExam());
         resetButton.setOnAction(e -> {
             searchField.clear();
             refreshTable();
         });
         searchField.setOnAction(e -> searchExam());
+        
+        // ADDED: dynamic search while typing
+        searchField.textProperty().addListener((obs, oldText, newText) -> searchExam());
     }
 
     private void setupSelectionListener() {
@@ -130,16 +133,35 @@ public class LabExamScene {
                 clearFields();
                 updateButton.setDisable(true);
                 deleteButton.setDisable(true);
-                completeButton.setDisable(true);
             } else {
                 deleteButton.setDisable(false);
-                completeButton.setDisable(newExam.isCompleted() || newExam.isCancelled());
                 fillFields(newExam);
                 updateButton.setDisable(true);
             }
         });
     }
 
+    /*
+    // ADDED: allow clicking an already-selected row to unselect it
+    private void enableRowDeselection() {
+        examsTable.setRowFactory(tv -> {
+            TableRow<LabExam> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 1) {
+                    if (!row.isEmpty()) {
+                        LabExam rowData = row.getItem();
+                        // if clicking the same selected row -> clear selection
+                        if (rowData == examsTable.getSelectionModel().getSelectedItem()) {
+                            examsTable.getSelectionModel().clearSelection();
+                        }
+                    }
+                }
+            });
+            return row;
+        });
+    }
+    */
+    
     // turn on Update button whenever user changes any field (or while a row is selected)
     private void setupChangeListeners() {
         examTypeComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
@@ -196,6 +218,7 @@ public class LabExamScene {
         refreshTable();
         populateStaffCombos();
         populatePatientCombo();
+        resetFormAndSelection();   // ADDED
     }
 
     // fills physician/staff ComboBoxes with only ACTIVE staff + a "None" option
@@ -389,6 +412,15 @@ public class LabExamScene {
         });
     }
 
+    // ADDED: reset form + selection + buttons
+    private void resetFormAndSelection() {
+        examsTable.getSelectionModel().clearSelection();
+        selectedExam = null;
+        clearFields();
+        updateButton.setDisable(true);
+        deleteButton.setDisable(true);
+    }
+    
     // ADD EXAM
     private void addExam() {
         System.out.println("Add Exam button clicked");
@@ -437,8 +469,7 @@ public class LabExamScene {
             newExam.setRemarks(remarksTextArea.getText());
 
             refreshTable();
-            examsTable.getSelectionModel().select(newExam);
-            fillFields(newExam);
+            resetFormAndSelection();  // ADDED
             showAlert(Alert.AlertType.INFORMATION, "Success", "New lab exam added: " + newExam.getID());
 
         } catch (Exception e) {
@@ -490,8 +521,7 @@ public class LabExamScene {
         }
 
         refreshTable();
-        examsTable.getSelectionModel().select(selectedExam);
-        fillFields(selectedExam);
+        resetFormAndSelection();  // ADDED
         showAlert(Alert.AlertType.INFORMATION, "Updated", "Lab exam updated.");
     }
 
@@ -510,7 +540,7 @@ public class LabExamScene {
             selectedExam.cancelExam();
             hospital.getAllLabExams().remove(selectedExam);
             refreshTable();
-            clearFields();
+            resetFormAndSelection();  // ADDED
             showAlert(Alert.AlertType.INFORMATION, "Deleted", "Lab exam deleted.");
         } catch (Exception e) {
             e.printStackTrace();
@@ -518,6 +548,7 @@ public class LabExamScene {
         }
     }
 
+    /*
     private void completeExam() {
         if (selectedExam == null) return;
 
@@ -546,6 +577,7 @@ public class LabExamScene {
             showAlert(Alert.AlertType.ERROR, "Error", "Failed to complete exam: " + e.getMessage());
         }
     }
+    */
 
     private void searchExam() {
         String query = searchField.getText().trim().toLowerCase();

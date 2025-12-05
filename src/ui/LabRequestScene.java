@@ -51,7 +51,8 @@ public class LabRequestScene {
         setupEventHandlers();
         disableButtons();
         
-        
+        enableTableDeselection();      // ADDED: click empty table area to clear form
+        resetFormAndSelection();       // ADDED: start with a clean form + no selection
         
     }
 
@@ -139,8 +140,25 @@ public class LabRequestScene {
                 refreshAllData();
             }
         });
+        
+        // ADDED: dynamic search while typing
+        searchField.textProperty().addListener((obs, oldText, newText) -> searchRequests());
     }
 
+    // ADDED: clicking on empty space in the table clears selection & form
+	private void enableTableDeselection() {
+		requestTable.setRowFactory(tv -> {
+			TableRow<LabRequest> row = new TableRow<>();
+			row.setOnMouseClicked(event -> {
+				if (row.isEmpty()) {
+					requestTable.getSelectionModel().clearSelection();
+                    // selection listener will call clearForm() + disableButtons()
+				}
+			});
+			return row;
+		});
+	}
+    
     // Auto-fills request ID when patient is selected
     private void autoFillRequestId() {
         Patient selectedPatient = patientComboBox.getValue();
@@ -182,6 +200,14 @@ public class LabRequestScene {
         requestIdField.setDisable(false);
     }
 
+    // ADDED: reset form + selection + buttons (like LabExamScene)
+    private void resetFormAndSelection() {
+        requestTable.getSelectionModel().clearSelection();
+        selectedRequest = null;
+        clearForm();
+        disableButtons();
+    }
+    
     // Disables update and delete buttons
     private void disableButtons() {
         updateButton.setDisable(true);
@@ -247,6 +273,8 @@ public class LabRequestScene {
 
     // Searches requests by keyword
     private void searchRequests() {
+    	if (hospital == null) return;  // ADDED: safety guard
+    	
         String query = searchField.getText().trim().toLowerCase();
         
         if (query.isEmpty()) {

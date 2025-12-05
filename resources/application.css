@@ -1,1 +1,72 @@
-/* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+.root {
+	-fx-background-color: #34293D;
+	-fx-font-family: "Tahoma";
+}
+
+.label {
+	-fx-font-size: 12px;
+	-fx-text-fill: #34293D;
+}
+
+.h1 {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.h2 {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.h3 {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.h4 {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+}
+
+.button {
+    -fx-background-color: #EA484E;
+    -fx-border-radius: 15px;
+    -fx-background-radius: 15px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #d51920;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-border-radius: 0px;
+    -fx-background-radius: 0px;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.nav-button:hover, .nav-button.active {
+    -fx-background-color: #EA484E;
+    -fx-text-fill: white;
+}
+
+.text-field,
+.password-field {
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-prompt-text-fill: derive(#34293D, 90%);
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

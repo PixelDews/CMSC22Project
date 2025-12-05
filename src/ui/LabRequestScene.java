@@ -48,11 +48,12 @@ public class LabRequestScene {
     private void initialize() {
         setupTableColumns();
         setupComboBoxes();
+        configureComboDisplays();
         setupEventHandlers();
         disableButtons();
         
-        enableTableDeselection();      // ADDED: click empty table area to clear form
-        resetFormAndSelection();       // ADDED: start with a clean form + no selection
+        enableTableDeselection();  // ADDED: click empty table area to clear form
+        resetFormAndSelection();  // ADDED: start with a clean form + no selection
         
     }
 
@@ -99,7 +100,7 @@ public class LabRequestScene {
             
             @Override
             public Staff fromString(String string) {
-                return null; // Not needed for display
+                return null; // not needed for display
             }
         });
         
@@ -146,19 +147,18 @@ public class LabRequestScene {
     }
 
     // ADDED: clicking on empty space in the table clears selection & form
-	private void enableTableDeselection() {
-		requestTable.setRowFactory(tv -> {
-			TableRow<LabRequest> row = new TableRow<>();
-			row.setOnMouseClicked(event -> {
-				if (row.isEmpty()) {
-					requestTable.getSelectionModel().clearSelection();
-                    // selection listener will call clearForm() + disableButtons()
-				}
-			});
-			return row;
-		});
-	}
-    
+    private void enableTableDeselection() {
+        requestTable.setRowFactory(tv -> {
+            TableRow<LabRequest> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (row.isEmpty()) {
+                    resetFormAndSelection();
+                }
+            });
+            return row;
+        });
+    }
+
     // Auto-fills request ID when patient is selected
     private void autoFillRequestId() {
         Patient selectedPatient = patientComboBox.getValue();
@@ -213,6 +213,102 @@ public class LabRequestScene {
         updateButton.setDisable(true);
         deleteButton.setDisable(true);
     }
+    
+    // ADDED: configure how combos display values + prompts
+    private void configureComboDisplays() {
+        // PATIENT
+        patientComboBox.setCellFactory(cb -> new ListCell<Patient>() {
+            @Override
+            protected void updateItem(Patient item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.getName() + " (" + item.getID() + ")");
+                }
+            }
+        });
+
+        patientComboBox.setButtonCell(new ListCell<Patient>() {
+            @Override
+            protected void updateItem(Patient item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select Patient...");
+                } else {
+                    setText(item.getName() + " (" + item.getID() + ")");
+                }
+            }
+        });
+
+        // STAFF
+        staffComboBox.setCellFactory(cb -> new ListCell<Staff>() {
+            @Override
+            protected void updateItem(Staff item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.getName() + " | " + item.getRole());
+                }
+            }
+        });
+
+        staffComboBox.setButtonCell(new ListCell<Staff>() {
+            @Override
+            protected void updateItem(Staff item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select Staff...");
+                } else {
+                    setText(item.getName() + " | " + item.getRole());
+                }
+            }
+        });
+
+        // EXAM TYPE
+        examTypeComboBox.setCellFactory(cb -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item);
+            }
+        });
+
+        examTypeComboBox.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select Exam Type...");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+
+        // STATUS
+        statusComboBox.setCellFactory(cb -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item);
+            }
+        });
+
+        statusComboBox.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("Select Status...");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+    }
+
 
     // Adds new lab request
     private void addLabRequest() {

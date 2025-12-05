@@ -22,7 +22,7 @@ public class PatientScene {
     @FXML private TableColumn<Patient, String> nameCol;
     @FXML private TableColumn<Patient, String> dobCol;
     @FXML private TableColumn<Patient, String> sexCol;
-    @FXML private TableColumn<Patient, String> notesCol;
+//    @FXML private TableColumn<Patient, String> notesCol;
     @FXML private TableColumn<Patient, String> statusCol;
 
     @FXML private TextField nameField;
@@ -54,7 +54,7 @@ public class PatientScene {
         nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getName()));
         dobCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDateOfBirth()));
         sexCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSex()));
-        notesCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getNotes()));
+//        notesCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getNotes()));
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
 
         // fill sex dropdown with constants
@@ -106,11 +106,13 @@ public class PatientScene {
 
         // pressing Enter in the name field will try to add a new patient
         nameField.setOnAction(e -> addPatient());
-        
-        filterSexCombo.getItems().addAll("Male", "Female");
+         
+        // UPDATED
+        filterSexCombo.getItems().addAll(Patient.MALE, Patient.FEMALE);
         filterSexCombo.setOnAction(e -> searchPatient());
 
-        filterStatusCombo.getItems().addAll("No pending exams", "Pending Exams");
+        // UPDATED
+        filterStatusCombo.getItems().addAll(Patient.HAS_PENDING, Patient.NO_PENDING);
         filterStatusCombo.setOnAction(e -> searchPatient());
 
         // reset button clears search field and reloads full table
@@ -440,4 +442,40 @@ public class PatientScene {
 	public void setAppTab(AppTab appTab) {
 		this.appTab = appTab;
 	}
+
+
+	public void refreshPendingColumn() {
+	    if (hospital == null) return;
+
+	    // for every patient, recompute whether they have any pending lab exams
+	    for (Patient p : hospital.getPatientList()) {
+
+	        boolean hasPending = false;
+
+	        // look through all lab exams in the hospital
+	        for (LabExam exam : hospital.getAllLabExams()) {
+	            if (exam.getPatient() == p) {  // if same patient object found
+	                String status = exam.getStatus();
+
+	                // "pending" means: not completed and not cancelled
+	                if (!LabExam.COMPLETED.equals(status) &&
+	                    !LabExam.CANCELLED.equals(status)) {
+	                    hasPending = true;
+	                    break;
+	                }
+	            }
+	        }
+
+	        // update the patient's status string used by the table/filter
+	        if (hasPending) {
+	            p.setStatus(Patient.HAS_PENDING);
+	        } else {
+	            p.setStatus(Patient.NO_PENDING);
+	        }
+	    }
+
+	    // re-apply  current search + filter logic so the table updates
+	    searchPatient();
+	}
+
 }

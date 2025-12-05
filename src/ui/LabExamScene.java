@@ -59,11 +59,11 @@ public class LabExamScene {
         setupEventHandlers();
         setupSelectionListener();
         setupChangeListeners();
-//        enableRowDeselection();  // ADDED
+        enableWhitespaceReset();  // ADDED: click empty area in table to reset form
 
         // display / formatting for staff + patient
-        configureStaffComboDisplay(physicianComboBox);
-        configureStaffComboDisplay(staffComboBox);
+        configureStaffComboDisplay(physicianComboBox, "Select physician...");
+        configureStaffComboDisplay(staffComboBox, "Select staff...");
         configurePatientComboDisplay();
         configureExamTypeDisplay();
         configureStatusDisplay();
@@ -73,6 +73,8 @@ public class LabExamScene {
         deleteButton.setDisable(true);
         
         dateField.setEditable(false);
+        
+        resetFormAndSelection();
         
     }
 
@@ -140,27 +142,19 @@ public class LabExamScene {
             }
         });
     }
-
-    /*
-    // ADDED: allow clicking an already-selected row to unselect it
-    private void enableRowDeselection() {
+    
+    // ADDED: click whitespace (empty row) in table to reset form + selection
+    private void enableWhitespaceReset() {
         examsTable.setRowFactory(tv -> {
             TableRow<LabExam> row = new TableRow<>();
             row.setOnMouseClicked(event -> {
-                if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 1) {
-                    if (!row.isEmpty()) {
-                        LabExam rowData = row.getItem();
-                        // if clicking the same selected row -> clear selection
-                        if (rowData == examsTable.getSelectionModel().getSelectedItem()) {
-                            examsTable.getSelectionModel().clearSelection();
-                        }
-                    }
+                if (event.getButton() == MouseButton.PRIMARY && row.isEmpty()) {
+                    resetFormAndSelection();
                 }
             });
             return row;
         });
     }
-    */
     
     // turn on Update button whenever user changes any field (or while a row is selected)
     private void setupChangeListeners() {
@@ -295,7 +289,7 @@ public class LabExamScene {
         return selected;
     }
 
-    // sets items as "name | role" (or "None" for dummy item)
+    // UPDATED: sets items as "name | role" (or "None" for dummy item) + placeholder when empty
     private void configureStaffComboDisplay(ComboBox<Staff> combo) {
         combo.setCellFactory(cb -> new ListCell<>() {
             @Override
@@ -316,7 +310,8 @@ public class LabExamScene {
             protected void updateItem(Staff item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) {
-                    setText(null);
+                    // This is what you expected from configureComboDisplays()
+                    setText("Select staff...");
                 } else if (item == NONE_STAFF) {
                     setText("None");
                 } else {
@@ -325,6 +320,38 @@ public class LabExamScene {
             }
         });
     }
+    
+    private void configureStaffComboDisplay(ComboBox<Staff> combo, String placeholder) {
+        combo.setCellFactory(cb -> new ListCell<>() {
+            @Override
+            protected void updateItem(Staff item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else if (item == NONE_STAFF) {
+                    setText("None");
+                } else {
+                    setText(item.getName() + " | " + item.getRole());
+                }
+            }
+        });
+
+        combo.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Staff item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(placeholder);
+                } else if (item == NONE_STAFF) {
+                    setText("None");
+                } else {
+                    setText(item.getName() + " | " + item.getRole());
+                }
+            }
+        });
+    }
+
+
 
     // patient combo + prompt text
     private void configurePatientComboDisplay() {

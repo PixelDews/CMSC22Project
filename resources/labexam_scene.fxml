@@ -111,7 +111,7 @@
                               <Button fx:id="addButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="63.0" text="Add" />
                               <Button fx:id="updateButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="82.0" text="Update" />
                               <Button fx:id="deleteButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="71.0" text="Delete" />
-                              <Button fx:id="completeButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="125.0" text="Complete Exam" />
+                              <Button fx:id="clearButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="125.0" text="Clear" />
                            </children>
                         </HBox>
                      </children>

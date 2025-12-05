@@ -31,13 +31,12 @@ public class LabExam implements Serializable {
 	  
 	  public LabExam(int id, String type, Staff physician, Patient patient){
 			this.id = "EXAM-" + (id);
-			this.type=type;
+			this.type = type;
 			this.physician = physician;
 			this.patient = patient;
 			this.status = LabExam.REQUESTED;
 			this.date_Requested = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 	  }
-	  
 	  
 	  public void updateExam(String status, String results, String remarks, Staff assignedStaff) {
 		  this.status = status;

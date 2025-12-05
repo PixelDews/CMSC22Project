@@ -23,7 +23,7 @@
           <TableColumn fx:id="nameCol" prefWidth="150.0" text="Name" />
             <TableColumn fx:id="dobCol" prefWidth="75.0" text="Date of Birth" />
             <TableColumn fx:id="sexCol" prefWidth="20.0" text="Sex" />
-            <TableColumn fx:id="notesCol" prefWidth="145.60003662109375" text="Notes" />
+            <!--TableColumn fx:id="notesCol" prefWidth="145.60003662109375" text="Notes" -->
             <TableColumn fx:id="statusCol" prefWidth="75.0" text="Status" />
         </columns>
          <BorderPane.margin>

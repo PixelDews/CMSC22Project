@@ -113,7 +113,6 @@ public class StaffScene {
         );
         filterStatusCombo.setOnAction(e -> searchStaff());
 
-
         // connect button clicks to their corresponding methods
         addButton.setOnAction(e -> addStaff());
         deleteButton.setOnAction(e -> deleteStaff());

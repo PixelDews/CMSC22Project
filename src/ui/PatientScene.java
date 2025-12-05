@@ -339,7 +339,7 @@ public class PatientScene {
     }
 
     // reloads the full patient list from the Hospital into the table
-    private void refreshTable() {
+    public void refreshTable() {
         if (hospital == null) return;
         patientTable.setItems(FXCollections.observableArrayList(hospital.getPatientList()));
         patientTable.refresh();

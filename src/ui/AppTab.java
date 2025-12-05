@@ -78,6 +78,11 @@ public class AppTab extends TabPane {
 		        }
 		    });
 
+		    tabPatient.setOnSelectionChanged(event -> {
+		        if (tabPatient.isSelected() && patientController != null) {
+		        	patientController.refreshTable();// updates its patient/staff combos + table
+		        }
+		    });
 
 
 		} catch (IOException e) {

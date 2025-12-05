@@ -36,6 +36,7 @@ public class LabExam implements Serializable {
 			this.patient = patient;
 			this.status = LabExam.REQUESTED;
 			this.date_Requested = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+	        patient.addPendingExam(this);
 	  }
 	  
 	  

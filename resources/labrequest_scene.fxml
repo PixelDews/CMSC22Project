@@ -9,41 +9,28 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.effect.Blend?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.LabRequestScene">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.LabRequestScene">
    <children>
-      <HBox alignment="CENTER_RIGHT" prefHeight="32.0" prefWidth="900.0" style="-fx-background-color: #e0e0e0; -fx-border-width: 1px; -fx-border-style: solid;">
+      <HBox alignment="CENTER_LEFT" prefHeight="31.0" prefWidth="900.0" spacing="10.0">
          <children>
-            <Label alignment="CENTER" prefHeight="18.0" prefWidth="210.0" text="Hospital Lab Request" textAlignment="CENTER">
-               <font>
-                  <Font name="Segoe UI Bold" size="13.0" />
-               </font>
-            </Label>
-            <StackPane prefHeight="32.0" prefWidth="340.0" />
+            <Label prefHeight="26.0" text="Filter:" />
+            <TextField fx:id="searchField" prefHeight="26.0" prefWidth="196.0" />
+            <Button fx:id="searchButton" mnemonicParsing="false" text="Search" />
+            <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
          </children>
-         <effect>
-            <Blend />
-         </effect>
-      </HBox>
-      <HBox prefHeight="25.0" prefWidth="900.0">
-         <children>
-            <StackPane prefHeight="38.0" prefWidth="17.0" />
-            <Label prefHeight="23.0" prefWidth="134.0" text="Request">
-               <font>
-                  <Font name="Segoe UI Bold" size="15.0" />
-               </font>
-            </Label>
-         </children>
+         <VBox.margin>
+            <Insets left="5.0" top="5.0" />
+         </VBox.margin>
+         <padding>
+            <Insets left="5.0" />
+         </padding>
       </HBox>
       <TableView fx:id="requestTable" prefHeight="319.0" prefWidth="900.0">
         <columns>
@@ -105,7 +92,8 @@
                     </columnConstraints>
                     <rowConstraints>
                       <RowConstraints maxHeight="98.79999389648438" minHeight="10.0" prefHeight="63.60000305175781" vgrow="SOMETIMES" />
-                      <RowConstraints maxHeight="191.99998626708987" minHeight="10.0" prefHeight="169.1999969482422" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="191.99998626708987" minHeight="10.0" prefHeight="142.0000244140625" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="191.99998626708987" minHeight="10.0" prefHeight="81.1999755859375" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
                         <Label prefHeight="18.0" prefWidth="78.0" text="Status:" />
@@ -134,40 +122,5 @@
             <Insets left="10.0" right="10.0" />
          </VBox.margin>
       </SplitPane>
-      <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="30.0" prefWidth="900.0" spacing="30.0">
-         <children>
-            <!-- Action buttons -->
-            <Button fx:id="addButton" mnemonicParsing="false" text="Add" />
-            <Button fx:id="updateButton" mnemonicParsing="false" text="Update" />
-            <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" />
-            <StackPane alignment="TOP_RIGHT" prefHeight="34.0" prefWidth="90.0" />
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="23.0" prefWidth="900.0">
-         <children>
-            <Line endX="627.2929077148438" endY="6.854534149169922E-6" opacity="0.3" startX="-195.634033203125" startY="1.640319896978326E-5" />
-         </children>
-      </HBox>
-      <!-- Table for displaying lab requests -->
-      <TableView fx:id="requestTable" prefHeight="230.0" prefWidth="900.0">
-        <columns>
-          <TableColumn fx:id="requestIdCol" prefWidth="121.60000610351562" text="Request ID" />
-          <TableColumn fx:id="patientNameCol" minWidth="6.4000244140625" prefWidth="239.20001220703125" text="Patient Name" />
-          <TableColumn fx:id="examTypeCol" minWidth="1.60003662109375" prefWidth="108.0" text="Exam Type" />
-          <TableColumn fx:id="assignedStaffCol" prefWidth="209.5999755859375" text="Assigned Staff" />
-          <TableColumn fx:id="statusCol" prefWidth="101.5999755859375" text="Status" />
-          <TableColumn fx:id="dateRequestedCol" prefWidth="119.99993896484375" text="Date Requested" />
-        </columns>
-      </TableView>
-      <!-- Search and reset section -->
-      <HBox alignment="CENTER" prefHeight="37.0" prefWidth="900.0" spacing="10.0">
-         <children>
-            <StackPane prefHeight="26.0" prefWidth="407.0" />
-            <Label alignment="CENTER_RIGHT" prefHeight="26.0" prefWidth="63.0" text="Find:" />
-            <TextField fx:id="searchField" prefHeight="26.0" prefWidth="196.0" />
-            <Button fx:id="searchButton" mnemonicParsing="false" text="Search" />
-            <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
-         </children>
-      </HBox>
    </children>
 </VBox>

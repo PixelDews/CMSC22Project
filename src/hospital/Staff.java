@@ -1,6 +1,8 @@
 package hospital;
 
-public class Staff {
+import java.io.Serializable;
+
+public class Staff implements Serializable {
 	  private String id;	// Implement automated ID generation
 	  private String name;
 	  private String role;
@@ -8,7 +10,6 @@ public class Staff {
 	  private LabExam assignment;
 	  private Hospital hospital;
 	  
-	  private static int numOfStaff = 0;
 	  
 	  // STATUS
 	  public static final String ACTIVE = "Active";
@@ -22,7 +23,6 @@ public class Staff {
 	  public static final String OTHER = "Other";
 	  
 	  public Staff(String name, String role){
-	    this.id = "STF-" + (++numOfStaff);
 	    this.name = name;
 	    this.role = role;
 	    this.status = Staff.INACTIVE;
@@ -40,7 +40,6 @@ public class Staff {
 	  
 	  //Setters and Getters
 	  
-	  public String getID(){ return this.id;} 
 	  
 	  public String getName(){ return this.name; }
 
@@ -58,6 +57,14 @@ public class Staff {
 	  // UPDATES HERE
 	  public void setName(String name) { this.name = name; }
 	  public void setRole(String role) { this.role = role; }
+
+	  public String getID() {
+		  return id;
+	  }
+
+	  public void setID(String nextStaffID) {
+		  this.id = nextStaffID;
+	  }
 
 
 }

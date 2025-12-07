@@ -4,23 +4,26 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PatientScene">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@tabs.css" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PatientScene">
    <left>
-      <TableView fx:id="patientTable" prefHeight="550.0" prefWidth="674.0" BorderPane.alignment="CENTER">
+      <TableView fx:id="patientTable" prefHeight="540.0" prefWidth="669.0" BorderPane.alignment="CENTER">
         <columns>
-          <TableColumn fx:id="idCol" prefWidth="73.60000306367874" text="ID" />
-          <TableColumn fx:id="nameCol" prefWidth="113.5999755859375" text="Name" />
+          <TableColumn fx:id="idCol" prefWidth="40.0" text="ID" />
+          <TableColumn fx:id="nameCol" prefWidth="150.0" text="Name" />
             <TableColumn fx:id="dobCol" prefWidth="75.0" text="Date of Birth" />
-            <TableColumn fx:id="sexCol" prefWidth="28.79998779296875" text="Sex" />
-            <TableColumn fx:id="notesCol" prefWidth="145.60003662109375" text="Notes" />
+            <TableColumn fx:id="sexCol" prefWidth="20.0" text="Sex" />
+            <!--TableColumn fx:id="notesCol" prefWidth="145.60003662109375" text="Notes" -->
             <TableColumn fx:id="statusCol" prefWidth="75.0" text="Status" />
         </columns>
          <BorderPane.margin>
@@ -31,31 +34,37 @@
          </columnResizePolicy>
       </TableView>
    </left>
-   <bottom>
-      <AnchorPane prefHeight="49.0" prefWidth="900.0" BorderPane.alignment="CENTER">
-         <children>
-            <Text layoutX="26.0" layoutY="24.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Find:" />
-            <TextField fx:id="searchField" layoutX="60.0" layoutY="7.0" />
-            <Button fx:id="searchButton" layoutX="224.0" layoutY="7.0" mnemonicParsing="false" text="Search" />
-            <Button fx:id="resetButton" layoutX="284.0" layoutY="7.0" mnemonicParsing="false" text="Reset" />
-         </children>
-      </AnchorPane>
-   </bottom>
    <right>
-      <AnchorPane prefHeight="560.0" prefWidth="222.0">
+      <AnchorPane prefWidth="222.0" AnchorPane.bottomAnchor="0.0" AnchorPane.topAnchor="0.0" BorderPane.alignment="CENTER">
          <children>
-            <Text layoutX="11.0" layoutY="44.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name:" />
-            <TextField fx:id="nameField" layoutX="11.0" layoutY="48.0" prefHeight="26.0" prefWidth="194.0" />
-            <DatePicker fx:id="dobField" layoutX="11.0" layoutY="115.0" prefHeight="26.0" prefWidth="194.0" />
-            <Text layoutX="11.0" layoutY="111.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth:" />
-            <ComboBox fx:id="sexCombo" layoutX="11.0" layoutY="181.0" prefHeight="26.0" prefWidth="67.0" />
-            <Text layoutX="11.0" layoutY="177.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sex:" />
-            <Text layoutX="14.0" layoutY="254.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Notes:" />
-            <TextArea fx:id="notesArea" layoutX="11.0" layoutY="257.0" prefHeight="104.0" prefWidth="194.0" />
-            <Button fx:id="addButton" layoutX="12.0" layoutY="378.0" mnemonicParsing="false" text="Add" />
-            <Button fx:id="updateButton" layoutX="61.0" layoutY="378.0" mnemonicParsing="false" text="Update" />
-            <Button fx:id="deleteButton" layoutX="129.0" layoutY="378.0" mnemonicParsing="false" text="Delete" />
+            <Text layoutX="14.0" layoutY="171.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name:" />
+            <TextField fx:id="nameField" layoutX="14.0" layoutY="175.0" prefHeight="26.0" prefWidth="194.0" promptText="Enter name..." />
+            <DatePicker fx:id="dobField" layoutX="14.0" layoutY="236.0" prefHeight="26.0" prefWidth="194.0" promptText="Enter date of birth..." />
+            <Text layoutX="14.0" layoutY="232.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth:" />
+            <ComboBox fx:id="sexCombo" layoutX="14.0" layoutY="291.0" prefHeight="26.0" prefWidth="65.0" promptText="M/F" />
+            <Text layoutX="14.0" layoutY="287.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sex:" />
+            <Text layoutX="14.0" layoutY="349.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Notes:" />
+            <TextArea fx:id="notesArea" layoutX="14.0" layoutY="352.0" prefHeight="118.0" prefWidth="194.0" promptText="(optional) Notes..." />
+            <Button fx:id="addButton" layoutX="14.0" layoutY="494.0" mnemonicParsing="false" text="Add" />
+            <Button fx:id="updateButton" layoutX="61.0" layoutY="494.0" mnemonicParsing="false" snapToPixel="false" text="Update" />
+            <Button fx:id="deleteButton" layoutX="124.0" layoutY="494.0" mnemonicParsing="false" snapToPixel="false" text="Delete" />
+            <ImageView fx:id="imageView" fitHeight="111.0" fitWidth="102.0" layoutX="60.0" layoutY="24.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/profile.png" />
+               </image>
+            </ImageView>
          </children>
       </AnchorPane>
    </right>
+   <top>
+      <AnchorPane prefHeight="50.0" prefWidth="900.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="searchField" layoutX="50.0" layoutY="15.0" prefHeight="26.0" prefWidth="306.0" promptText="Search id/name/notes..." />
+            <Button fx:id="resetButton" layoutX="590.0" layoutY="15.0" mnemonicParsing="false" text="Reset" />
+            <Label layoutX="14.0" layoutY="20.0" text="Find:" />
+            <ComboBox fx:id="filterSexCombo" editable="true" layoutX="368.0" layoutY="15.0" prefHeight="26.0" prefWidth="94.0" promptText="Filter Sex" />
+            <ComboBox fx:id="filterStatusCombo" editable="true" layoutX="475.0" layoutY="15.0" prefHeight="26.0" prefWidth="102.0" promptText="Filter Status" />
+         </children>
+      </AnchorPane>
+   </top>
 </BorderPane>

@@ -1,38 +1,60 @@
 package hospital;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
-public class Hospital {
-    private String name;
+import ui.LogbookScene;
+
+public class Hospital implements Serializable {
+    public static String USERNAME_LOGIN="a";
+    public static String PASSWORD_LOGIN="a";
+
+	private String name;
     private ArrayList<Staff> staffList;
     private ArrayList<Patient> patientList;
     private ArrayList<LabExam> labExams;  // Add a list to hold all LabExams
     private LogBook logBook; // Add LogBook to manage logs
-
+    private ArrayList<LabRequest> labRequests; // Stores all lab requests (Added by Dylan)
+    
+    private int nextStaffID = 0;
+    private int nextPatientID = 0;
+    private int nextLabExamID = 0;
+    
     public Hospital(String name, LogBook logBook) {
         this.name = name;
         this.staffList = new ArrayList<>();
         this.patientList = new ArrayList<>();
         this.logBook = logBook; // Initialize LogBook
         this.labExams = new ArrayList<>();  // Initialize the labExams list
+        this.labRequests = new ArrayList<>(); // Initialize lab requests list (Added by Dylan)
     }
 
     public void addStaff(Staff staff) {
         staffList.add(staff);
+        staff.setID("STF-" + (++nextStaffID));
         staff.setHospital(this);
-        logAction(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName(), getCurrentTimestamp());
+        this.logBook.addToLogbook(Log.SYSTEM, Log.STAFF, "Added staff: " + staff.getName());
     }
 
     public void deleteStaff(Staff staff) {
         if(staff.getStatus().equals(Staff.ACTIVE)) return;  // cannot remove active staff
         staffList.remove(staff);
-        logAction(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName(), getCurrentTimestamp());
+        this.logBook.addToLogbook(Log.SYSTEM, Log.STAFF, "Deleted staff: " + staff.getName());
     }
 
     public void addPatient(Patient patient) {
         patientList.add(patient);
         patient.setHospital(this);
-        logAction(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName(), getCurrentTimestamp());
+        patient.setID("PAT-" + (++nextPatientID));
+        this.logBook.addToLogbook(Log.SYSTEM, Log.PATIENT, "Added patient: " + patient.getName());
     }
 
     public void deletePatient(Patient patient) {
@@ -52,12 +74,12 @@ public class Hospital {
         }
 
         patientList.remove(patient);
-        logAction(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName(), getCurrentTimestamp());
+        this.logBook.addToLogbook(Log.SYSTEM, Log.PATIENT, "Deleted patient: " + patient.getName());
     }
     
 
     public LabExam requestLabExam(String type, Staff physician, Patient patient) {
-    	LabExam labExam = new LabExam(type, physician, patient);
+    	LabExam labExam = new LabExam(++nextLabExamID, type, physician, patient);  // UPDATED: increment
     	labExam.setDate_Requested(getCurrentTimestamp());
         labExam.setHospital(this);
         labExams.add(labExam);
@@ -98,17 +120,41 @@ public class Hospital {
     		}
     	}
     }
-    
 
     public ArrayList<LabExam> getAllLabExams() {return this.labExams;}
 
-    public void logAction(String action, String tag, String message, String timestamp) {
-        logBook.addToLogbook(action, tag, message, timestamp);
+    // Adds a new lab request to the system (Added by Dylan)
+    public void addLabRequest(LabRequest request) {
+        labRequests.add(request);
+        this.logBook.addToLogbook(Log.SYSTEM, "LabRequest", "Added lab request: " + request.getRequestId());
     }
+
+    // Returns all lab requests (Added by Dylan)
+    public ArrayList<LabRequest> getAllLabRequests() {
+        return this.labRequests;
+    }
+
+    // Removes a lab request (Added by Dylan)
+    public void removeLabRequest(LabRequest request) {
+        labRequests.remove(request);
+        this.logBook.addToLogbook(Log.SYSTEM, "LabRequest", "Removed lab request: " + request.getRequestId());
+    }
+
+
+    public static String getCurrentTimestamp() {
+    	
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime now = LocalDateTime.now();  
+        return now.format(formatter);
     
-    public String getCurrentTimestamp() {return java.time.LocalDateTime.now().toString();}
+    }
 	public ArrayList<Staff> getStaffList() {return this.staffList;}
 	public ArrayList<Patient> getPatientList() {return this.patientList;}
 	public String getName() {return name;}
+
+	public LogBook getLogBook() {
+		return this.logBook;
+	}
+
 
 }

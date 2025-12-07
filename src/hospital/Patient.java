@@ -1,9 +1,10 @@
 // File: hospital/Patient.java
 package hospital;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Patient {
+public class Patient implements Serializable {
     private String id;
     private String name;
     private String dateOfBirth;
@@ -13,8 +14,6 @@ public class Patient {
     private ArrayList<LabExam> pendingExams;
     private Hospital hospital;
 
-    private static int numOfPatients = 0;
-
     public static final String HAS_PENDING = "Has Pending Lab Tests";
     public static final String NO_PENDING = "No Pending Lab Tests";
 
@@ -22,7 +21,6 @@ public class Patient {
     public static final String FEMALE = "F";
 
     public Patient(String name, String dateOfBirth, String sex){
-        this.id = "PAT-" + (++numOfPatients);
         this.name = name;
         this.dateOfBirth = dateOfBirth;
         this.sex = sex;
@@ -93,5 +91,10 @@ public class Patient {
                 active.add(exam);
         }
         return active;
+    }
+    
+    
+    public void setID(String id) {
+    	this.id = id;
     }
 }

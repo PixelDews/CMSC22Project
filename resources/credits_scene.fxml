@@ -2,20 +2,182 @@
 
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ScrollPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="123.0" text="&lt;description&gt;" textAlignment="JUSTIFY" wrapText="true" />
-      <Label fx:id="welcomeLabel" layoutX="409.0" layoutY="33.0" text="CREDITS" />
-      <Label fx:id="welcomeLabel1" layoutX="62.0" layoutY="97.0" text="&lt;NAME&gt;" />
-      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="177.0" text="&lt;description&gt;" textAlignment="JUSTIFY" wrapText="true" />
-      <Label fx:id="welcomeLabel11" layoutX="62.0" layoutY="151.0" text="&lt;NAME&gt;" />
-      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="232.0" text="&lt;description&gt;" textAlignment="JUSTIFY" wrapText="true" />
-      <Label fx:id="welcomeLabel12" layoutX="62.0" layoutY="206.0" text="&lt;NAME&gt;" />
-      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="289.0" text="&lt;description&gt;" textAlignment="JUSTIFY" wrapText="true" />
-      <Label fx:id="welcomeLabel121" layoutX="62.0" layoutY="263.0" text="&lt;NAME&gt;" />
-      <Label alignment="TOP_CENTER" layoutX="76.0" layoutY="343.0" text="&lt;description&gt;" textAlignment="JUSTIFY" wrapText="true" />
-      <Label fx:id="welcomeLabel122" layoutX="62.0" layoutY="317.0" text="&lt;NAME&gt;" />
-   </children>
-</AnchorPane>
+<ScrollPane fitToWidth="true" prefHeight="700.0" prefWidth="900.0" 
+            style="-fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+   
+   <content>
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" 
+                 prefHeight="800.0" prefWidth="900.0" 
+                 style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+         
+         <!-- Title Section - Centered at top -->
+         <VBox alignment="CENTER" layoutX="0" layoutY="20.0" spacing="10" prefWidth="900">
+            <Label text="CREDITS" style="-fx-text-fill: white;">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="48.0" />
+               </font>
+            </Label>
+            <Rectangle width="300" height="3" fill="#4ecdc4" />
+         </VBox>
+         
+         <!-- Credits Container -->
+         <VBox layoutX="50.0" layoutY="120.0" spacing="20" prefWidth="800">
+            
+            <!-- Person 1 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <!-- Profile Image Container -->
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <!-- Circular profile picture placeholder -->
+                  <Circle radius="35" fill="#ff6b6b">
+                     <opacity>0.8</opacity>
+                  </Circle>
+                  <Label text="Image 1" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+               </VBox>
+               
+               <!-- Name and Description -->
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="NAME 1" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="20.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#ff6b6b" />
+                  </HBox>
+                  <Label text="Description" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #b2becd; -fx-font-style: italic; -fx-font-size: 13;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 2 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <!-- Profile Image Container -->
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <!-- Circular profile picture placeholder -->
+                  <Circle radius="35" fill="#4ecdc4">
+                     <opacity>0.8</opacity>
+                  </Circle>
+                  <Label text="Image 2" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+               </VBox>
+               
+               <!-- Name and Description -->
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="NAME 2" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="20.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#4ecdc4" />
+                  </HBox>
+                  <Label text="Description" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #b2becd; -fx-font-style: italic; -fx-font-size: 13;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 3 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <!-- Profile Image Container -->
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <!-- Circular profile picture placeholder -->
+                  <Circle radius="35" fill="#ffe66d">
+                     <opacity>0.8</opacity>
+                  </Circle>
+                  <Label text="Image 3" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+               </VBox>
+               
+               <!-- Name and Description -->
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="NAME 3" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="20.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#ffe66d" />
+                  </HBox>
+                  <Label text="Description" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #b2becd; -fx-font-style: italic; -fx-font-size: 13;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 4 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <!-- Profile Image Container -->
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <!-- Circular profile picture placeholder -->
+                  <Circle radius="35" fill="#1a936f">
+                     <opacity>0.8</opacity>
+                  </Circle>
+                  <Label text="Image 4" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+               </VBox>
+               
+               <!-- Name and Description -->
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="NAME 4" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="20.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#1a936f" />
+                  </HBox>
+                  <Label text="Description" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #b2becd; -fx-font-style: italic; -fx-font-size: 13;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 5 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <!-- Profile Image Container -->
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <!-- Circular profile picture placeholder -->
+                  <Circle radius="35" fill="#9d4edd">
+                     <opacity>0.8</opacity>
+                  </Circle>
+                  <Label text="Image 5" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+               </VBox>
+               
+               <!-- Name and Description -->
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="NAME 5" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="20.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#9d4edd" />
+                  </HBox>
+                  <Label text="Description" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #b2becd; -fx-font-style: italic; -fx-font-size: 13;" />
+               </VBox>
+            </HBox>
+            
+         </VBox>
+         
+         <!-- Footer -->
+         <Label text="Thank you!" layoutX="350.0" layoutY="750.0" 
+                style="-fx-text-fill: #88d3ce; -fx-font-size: 16;">
+            <font>
+               <Font name="Arial" size="18.0" />
+            </font>
+         </Label>
+         
+      </AnchorPane>
+   </content>
+</ScrollPane>

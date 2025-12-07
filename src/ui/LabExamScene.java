@@ -106,7 +106,6 @@ public class LabExamScene {
 
         // status options (using LabExam constants)
         statusComboBox.getItems().addAll(
-                LabExam.REQUESTED,
                 LabExam.ORDERED,
                 LabExam.IN_PROGRESS,
                 LabExam.COMPLETED,
@@ -270,8 +269,7 @@ public class LabExamScene {
             physicianComboBox.setValue(examPhysician != null ? examPhysician : NONE_STAFF);
             staffComboBox.setValue(examStaff != null ? examStaff : NONE_STAFF);
             
-            // For new exams, default status should be REQUESTED
-            statusComboBox.setValue(LabExam.REQUESTED);
+            statusComboBox.setValue(LabExam.ORDERED);
             
             // Clear results and remarks for new exam
             resultsField.clear();
@@ -291,7 +289,7 @@ public class LabExamScene {
             examTypeComboBox.setValue(null);
             physicianComboBox.setValue(NONE_STAFF);
             staffComboBox.setValue(NONE_STAFF);
-            statusComboBox.setValue(LabExam.REQUESTED);
+            statusComboBox.setValue(LabExam.ORDERED);
             resultsField.clear();
             remarksTextArea.clear();
             dateField.setValue(LocalDate.now());
@@ -616,7 +614,7 @@ public class LabExamScene {
             }
 
             String status = statusComboBox.getValue();
-            if (status != null && !status.equals(LabExam.REQUESTED)) {
+            if (status != null && !status.equals(LabExam.ORDERED)) {
                 newExam.setStatus(status);
                 if (status.equals(LabExam.ORDERED)) {
                     hospital.orderLabExam(newExam);
@@ -631,6 +629,8 @@ public class LabExamScene {
             refreshTable();
             resetFormAndSelection();
             showAlert(Alert.AlertType.INFORMATION, "Success", "New lab exam added: " + newExam.getID());
+	        hospital.getLogBook().addToLogbook(Log.SYSTEM, "Lab Exam", "Added lab exam: " + newExam.getID());
+
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -729,6 +729,8 @@ public class LabExamScene {
         updateButton.setDisable(true);
         
         System.out.println("Exam updated successfully: " + selectedExam.getID());
+        hospital.getLogBook().addToLogbook(Log.SYSTEM, "Lab Exam", "Updated lab exam: " + selectedExam.getID());
+
     }
 
     private void deleteExam() {
@@ -744,6 +746,7 @@ public class LabExamScene {
 
         try {
             selectedExam.cancelExam();
+            hospital.getLogBook().addToLogbook(Log.SYSTEM, "Lab Exam", "Deleted lab exam: " + selectedExam.getID());
             hospital.getAllLabExams().remove(selectedExam);
             refreshTable();
             resetFormAndSelection();
@@ -752,6 +755,7 @@ public class LabExamScene {
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Error", "Failed to delete exam: " + e.getMessage());
         }
+
     }
 
     private void searchExam() {

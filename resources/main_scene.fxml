@@ -17,7 +17,7 @@
                   <Image url="@images/logo.png" />
                </image>
             </ImageView>
-            <Button fx:id="homeBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="113.0" mnemonicParsing="false" onAction="#showHome" prefHeight="45.0" prefWidth="150.0" styleClass="nav-button" text="Home">
+            <Button fx:id="homeBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="113.0" mnemonicParsing="false" onAction="#showHome" prefHeight="45.0" prefWidth="150.0" styleClass="nav-button" text="Dashboard">
                <graphic>
                   <ImageView fx:id="homeIcon" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>

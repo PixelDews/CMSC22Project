@@ -15,8 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.DashboardScene">
    <top>
       <HBox alignment="CENTER" prefHeight="214.0" prefWidth="890.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
@@ -31,7 +30,7 @@
                            </image>
                         </ImageView>
                         <Text layoutX="45.0" layoutY="168.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Staff" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
-                        <Text layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
+                        <Text fx:id="staff_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
                            <font>
                               <Font size="48.0" />
                            </font>
@@ -51,7 +50,7 @@
                            </image>
                         </ImageView>
                         <Text layoutX="45.0" layoutY="168.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Patients" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
-                        <Text layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
+                        <Text fx:id="patient_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
                            <font>
                               <Font size="48.0" />
                            </font>
@@ -71,7 +70,7 @@
                            </image>
                         </ImageView>
                         <Text layoutX="42.0" layoutY="159.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Lab Exams and Requests" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
-                        <Text layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
+                        <Text fx:id="lab_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
                            <font>
                               <Font size="48.0" />
                            </font>
@@ -94,17 +93,17 @@
          <children>
             <VBox layoutX="215.0" layoutY="10.0" prefHeight="404.0" prefWidth="389.0" spacing="5.0">
                <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Lab Exam Types" textAlignment="CENTER" wrappingWidth="438.1366710662842" />
-                  <PieChart prefHeight="374.0" prefWidth="438.0" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Lab Exam Distribution" textAlignment="CENTER" wrappingWidth="438.1366710662842" />
+                  <PieChart fx:id="lab_pie" prefHeight="374.0" prefWidth="438.0" />
                </children>
             </VBox>
             <VBox prefHeight="184.0" prefWidth="565.0" spacing="5.0">
                <children>
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Latest Logs" textAlignment="CENTER" wrappingWidth="436.5367088317871" VBox.vgrow="ALWAYS" />
-                  <TableView prefHeight="388.0" prefWidth="437.0">
+                  <TableView fx:id="log_table" prefHeight="388.0" prefWidth="437.0">
                     <columns>
-                      <TableColumn prefWidth="119.99998319149017" text="Timestamp" />
-                      <TableColumn prefWidth="316.7999969482422" text="Message" />
+                      <TableColumn fx:id="timestampCol" prefWidth="119.99998319149017" text="Timestamp" />
+                      <TableColumn fx:id="messageCol" prefWidth="316.7999969482422" text="Message" />
                     </columns>
                   </TableView>
                </children>

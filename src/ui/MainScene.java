@@ -25,9 +25,12 @@ public class MainScene {
     private Parent managementRoot;
     private Parent aboutRoot;
     private Parent creditsRoot;
+    
+    private DashboardScene dashboardController;
 
     public void setHospital(Hospital hospital) {
         this.hospital = hospital;
+        this.dashboardController.setHospital(hospital);
         preloadManagement();
 
         // attach to contentpane but keep it hidden by default
@@ -92,8 +95,10 @@ public class MainScene {
     private void initialize() {
         try {
             if (homeRoot == null) {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/homepage_scene.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/dashboard_scene.fxml"));
                 homeRoot = loader.load();
+                this.dashboardController = loader.getController();
+                this.dashboardController.refreshDashboard();
             }
 
             // attach home once
@@ -129,6 +134,7 @@ public class MainScene {
         resetDefaultButtons();
         homeBtn.setDefaultButton(true);
         setActiveButton(homeBtn);
+        this.dashboardController.refreshDashboard();
     }
 
     @FXML

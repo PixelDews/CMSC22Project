@@ -91,6 +91,7 @@ public class Hospital implements Serializable {
     		if(labExam == exam) {
     			exam.setStatus(LabExam.ORDERED);
     			exam.getPatient().addPendingExam(labExam);
+    	        this.logBook.addToLogbook(Log.SYSTEM, "Lab Exam", "Ordered lab exam: " + exam.getID());
     			return;
     		}
     	}
@@ -104,6 +105,7 @@ public class Hospital implements Serializable {
     			staff.setAssignment(labExam);
     			staff.setStatus(Staff.ACTIVE);
     	    	exam.setStaff(staff);
+    	        this.logBook.addToLogbook(Log.SYSTEM, "Lab Exam", "Assigned lab exam: " + exam.getID() + " to: " + exam.getStaff());
     		}
     	}
     }
@@ -117,6 +119,8 @@ public class Hospital implements Serializable {
     			exam.getStaff().setStatus(Staff.INACTIVE);
     			exam.setStaff(null);
     			exam.setPhysician(null);
+    	        this.logBook.addToLogbook(Log.SYSTEM, "Lab Exam", "Completed lab exam: " + exam.getID());
+
     		}
     	}
     }
@@ -126,7 +130,7 @@ public class Hospital implements Serializable {
     // Adds a new lab request to the system (Added by Dylan)
     public void addLabRequest(LabRequest request) {
         labRequests.add(request);
-        this.logBook.addToLogbook(Log.SYSTEM, "LabRequest", "Added lab request: " + request.getRequestId());
+        this.logBook.addToLogbook(Log.SYSTEM, "Lab Request", "Added lab request: " + request.getRequestId());
     }
 
     // Returns all lab requests (Added by Dylan)

@@ -9,6 +9,9 @@ import javafx.scene.input.MouseButton;
 import javafx.util.StringConverter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 import hospital.*;
 
@@ -46,6 +49,7 @@ public class LabExamScene {
     @FXML private Button clearButton;
 
     private LabExam selectedExam = null;
+    private boolean isPopulatingFromPatient = false;
 
     // special dummy staff to be used as "None" option in combos
     private final Staff NONE_STAFF = new Staff("None", Staff.OTHER);
@@ -59,7 +63,7 @@ public class LabExamScene {
         setupEventHandlers();
         setupSelectionListener();
         setupChangeListeners();
-        enableWhitespaceReset();  // ADDED: click empty area in table to reset form
+        enableWhitespaceReset();
 
         // display / formatting for staff + patient
         configureStaffComboDisplay(physicianComboBox, "Select physician...");
@@ -68,6 +72,9 @@ public class LabExamScene {
         configureExamTypeDisplay();
         configureStatusDisplay();
 
+        // Initialize combo boxes with placeholder text
+        initializeComboBoxPlaceholders();
+
         // Set initial states
         updateButton.setDisable(true);
         deleteButton.setDisable(true);
@@ -75,7 +82,6 @@ public class LabExamScene {
         dateField.setEditable(false);
         
         resetFormAndSelection();
-        
     }
 
     private void setupTableColumns() {
@@ -96,6 +102,7 @@ public class LabExamScene {
     private void setupComboBoxes() {
         // exam types
         examTypeComboBox.getItems().setAll(LabExam.getAvailableTypes());
+        examTypeComboBox.setPromptText("Select exam type...");
 
         // status options (using LabExam constants)
         statusComboBox.getItems().addAll(
@@ -105,6 +112,7 @@ public class LabExamScene {
                 LabExam.COMPLETED,
                 LabExam.CANCELLED
         );
+        statusComboBox.setPromptText("Select status...");
 
         // text prompts
         resultsField.setPromptText("Write results...");
@@ -124,7 +132,7 @@ public class LabExamScene {
         });
         searchField.setOnAction(e -> searchExam());
         
-        // ADDED: dynamic search while typing
+        // dynamic search while typing
         searchField.textProperty().addListener((obs, oldText, newText) -> searchExam());
     }
 
@@ -138,12 +146,13 @@ public class LabExamScene {
             } else {
                 deleteButton.setDisable(false);
                 fillFields(newExam);
-                updateButton.setDisable(true);
+                // Enable update button when an exam is selected
+                updateButton.setDisable(false);
             }
         });
     }
     
-    // ADDED: click whitespace (empty row) in table to reset form + selection
+    // click whitespace (empty row) in table to reset form + selection
     private void enableWhitespaceReset() {
         examsTable.setRowFactory(tv -> {
             TableRow<LabExam> row = new TableRow<>();
@@ -158,24 +167,146 @@ public class LabExamScene {
     
     // turn on Update button whenever user changes any field (or while a row is selected)
     private void setupChangeListeners() {
-        examTypeComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
-        physicianComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
-        staffComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
-        statusComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
-        resultsField.textProperty().addListener((obs, o, n) -> onFormChanged());
-        remarksTextArea.textProperty().addListener((obs, o, n) -> onFormChanged());
-        dateField.valueProperty().addListener((obs, o, n) -> onFormChanged());
-        patientComboBox.valueProperty().addListener((obs, o, n) -> onFormChanged());
+        examTypeComboBox.valueProperty().addListener((obs, o, n) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+            }
+        });
+        physicianComboBox.valueProperty().addListener((obs, o, n) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+            }
+        });
+        staffComboBox.valueProperty().addListener((obs, o, n) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+            }
+        });
+        statusComboBox.valueProperty().addListener((obs, o, n) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+            }
+        });
+        resultsField.textProperty().addListener((obs, o, n) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+            }
+        });
+        remarksTextArea.textProperty().addListener((obs, o, n) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+            }
+        });
+        dateField.valueProperty().addListener((obs, o, n) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+            }
+        });
+        
+        // When patient is selected, populate with their most recent exam
+        patientComboBox.valueProperty().addListener((obs, oldPatient, newPatient) -> {
+            if (!isPopulatingFromPatient) {
+                onFormChanged();
+                
+                // If we're not editing an existing exam and a patient is selected
+                if (selectedExam == null && newPatient != null && hospital != null) {
+                    populateFormFromPatient(newPatient);
+                }
+            }
+        });
     }
 
     private void onFormChanged() {
+        // Enable update button only if we have a selected exam
         if (selectedExam != null) {
             updateButton.setDisable(false);
         }
     }
 
-    // uses NONE_STAFF when exam’s physician/staff is null
+    // Initialize combo box placeholders to show on first run
+    private void initializeComboBoxPlaceholders() {
+        // Clear selections but don't set values to null
+        patientComboBox.getSelectionModel().clearSelection();
+        examTypeComboBox.getSelectionModel().clearSelection();
+        statusComboBox.getSelectionModel().clearSelection();
+        
+        // Force button cells to update with placeholder text
+        patientComboBox.setValue(null);
+        examTypeComboBox.setValue(null);
+        statusComboBox.setValue(null);
+        
+        // Set physician and staff to "None" as default
+        physicianComboBox.setValue(NONE_STAFF);
+        staffComboBox.setValue(NONE_STAFF);
+    }
+
+    // Populate form with patient's most recent exam data
+    private void populateFormFromPatient(Patient patient) {
+        // Don't populate if we're editing an existing exam
+        if (selectedExam != null) return;
+        
+        // Find all exams for this patient
+        List<LabExam> patientExams = hospital.getAllLabExams().stream()
+                .filter(exam -> exam.getPatient().equals(patient))
+                .sorted((e1, e2) -> {
+                    // Sort by date requested, most recent first
+                    return e2.getDate_Requested().compareTo(e1.getDate_Requested());
+                })
+                .toList();
+        
+        if (!patientExams.isEmpty()) {
+            // Get the most recent exam
+            LabExam recentExam = patientExams.get(0);
+            
+            // Set a flag to prevent triggering form change listeners
+            isPopulatingFromPatient = true;
+            
+            // Populate form with data from the most recent exam
+            examTypeComboBox.setValue(recentExam.getType());
+            
+            Staff examPhysician = recentExam.getPhysician();
+            Staff examStaff = recentExam.getStaff();
+            
+            physicianComboBox.setValue(examPhysician != null ? examPhysician : NONE_STAFF);
+            staffComboBox.setValue(examStaff != null ? examStaff : NONE_STAFF);
+            
+            // For new exams, default status should be REQUESTED
+            statusComboBox.setValue(LabExam.REQUESTED);
+            
+            // Clear results and remarks for new exam
+            resultsField.clear();
+            remarksTextArea.clear();
+            
+            // Set date to today for new exam
+            dateField.setValue(LocalDate.now());
+            
+            // Reset the flag
+            isPopulatingFromPatient = false;
+            
+            System.out.println("Populated form with data from patient's most recent exam: " + recentExam.getID());
+        } else {
+            // Patient has no previous exams, set defaults
+            isPopulatingFromPatient = true;
+            
+            examTypeComboBox.setValue(null);
+            physicianComboBox.setValue(NONE_STAFF);
+            staffComboBox.setValue(NONE_STAFF);
+            statusComboBox.setValue(LabExam.REQUESTED);
+            resultsField.clear();
+            remarksTextArea.clear();
+            dateField.setValue(LocalDate.now());
+            
+            isPopulatingFromPatient = false;
+            
+            System.out.println("Patient has no previous exams, form reset to defaults");
+        }
+    }
+
+    // uses NONE_STAFF when exam's physician/staff is null
     private void fillFields(LabExam exam) {
+        // Set flag to prevent triggering patient selection listener
+        isPopulatingFromPatient = true;
+        
         examIdField.setText(exam.getID());
         patientComboBox.setValue(exam.getPatient());
         examTypeComboBox.setValue(exam.getType());
@@ -203,7 +334,11 @@ public class LabExamScene {
         }
         dateField.setValue(date);
 
-        updateButton.setDisable(true);
+        // Enable update button when filling fields for an existing exam
+        updateButton.setDisable(false);
+        
+        // Reset the flag
+        isPopulatingFromPatient = false;
     }
 
     public void setHospital(Hospital hospital) {
@@ -212,7 +347,7 @@ public class LabExamScene {
         refreshTable();
         populateStaffCombos();
         populatePatientCombo();
-        resetFormAndSelection();   // ADDED
+        resetFormAndSelection();
     }
 
     // fills physician/staff ComboBoxes with only ACTIVE staff + a "None" option
@@ -255,7 +390,7 @@ public class LabExamScene {
         physicianComboBox.setItems(physicians);
         staffComboBox.setItems(assistants);
 
-        // default both to "None" in a blank form
+        // Set default to "None" which will show the placeholder
         physicianComboBox.setValue(NONE_STAFF);
         staffComboBox.setValue(NONE_STAFF);
 
@@ -271,8 +406,8 @@ public class LabExamScene {
         patientComboBox.setItems(
                 FXCollections.observableArrayList(hospital.getPatientList())
         );
+        // Clear selection but don't set value to maintain placeholder
         patientComboBox.getSelectionModel().clearSelection();
-        patientComboBox.setValue(null); // keep it empty by default → buttonCell shows prompt
     }
 
     // update staff combos from outside
@@ -289,38 +424,7 @@ public class LabExamScene {
         return selected;
     }
 
-    // UPDATED: sets items as "name | role" (or "None" for dummy item) + placeholder when empty
-    private void configureStaffComboDisplay(ComboBox<Staff> combo) {
-        combo.setCellFactory(cb -> new ListCell<>() {
-            @Override
-            protected void updateItem(Staff item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText(null);
-                } else if (item == NONE_STAFF) {
-                    setText("None");
-                } else {
-                    setText(item.getName() + " | " + item.getRole());
-                }
-            }
-        });
-
-        combo.setButtonCell(new ListCell<>() {
-            @Override
-            protected void updateItem(Staff item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    // This is what you expected from configureComboDisplays()
-                    setText("Select staff...");
-                } else if (item == NONE_STAFF) {
-                    setText("None");
-                } else {
-                    setText(item.getName() + " | " + item.getRole());
-                }
-            }
-        });
-    }
-    
+    // Updated: sets items as "name | role" (or "None" for dummy item) + placeholder when empty
     private void configureStaffComboDisplay(ComboBox<Staff> combo, String placeholder) {
         combo.setCellFactory(cb -> new ListCell<>() {
             @Override
@@ -351,10 +455,11 @@ public class LabExamScene {
         });
     }
 
-
-
     // patient combo + prompt text
     private void configurePatientComboDisplay() {
+        // Set prompt text
+        patientComboBox.setPromptText("Select patient...");
+        
         // list items
         patientComboBox.setCellFactory(cb -> new ListCell<Patient>() {
             @Override
@@ -439,15 +544,43 @@ public class LabExamScene {
         });
     }
 
-    // ADDED: reset form + selection + buttons
+    // reset form + selection + buttons
     private void resetFormAndSelection() {
+        // Set flag to prevent triggering patient selection listener
+        isPopulatingFromPatient = true;
+        
         examsTable.getSelectionModel().clearSelection();
         selectedExam = null;
         clearFields();
         updateButton.setDisable(true);
         deleteButton.setDisable(true);
+        
+        // Reset the flag
+        isPopulatingFromPatient = false;
     }
     
+    // Clear all fields and reset combo boxes to show placeholder text
+    private void clearFields() {
+        examIdField.clear();
+        
+        // Clear selections but maintain placeholder display
+        patientComboBox.getSelectionModel().clearSelection();
+        patientComboBox.setValue(null);
+        
+        examTypeComboBox.getSelectionModel().clearSelection();
+        examTypeComboBox.setValue(null);
+        
+        physicianComboBox.setValue(NONE_STAFF);
+        staffComboBox.setValue(NONE_STAFF);
+        
+        statusComboBox.getSelectionModel().clearSelection();
+        statusComboBox.setValue(null);
+        
+        resultsField.clear();
+        dateField.setValue(null);
+        remarksTextArea.clear();
+    }
+
     // ADD EXAM
     private void addExam() {
         System.out.println("Add Exam button clicked");
@@ -496,7 +629,7 @@ public class LabExamScene {
             newExam.setRemarks(remarksTextArea.getText());
 
             refreshTable();
-            resetFormAndSelection();  // ADDED
+            resetFormAndSelection();
             showAlert(Alert.AlertType.INFORMATION, "Success", "New lab exam added: " + newExam.getID());
 
         } catch (Exception e) {
@@ -506,50 +639,96 @@ public class LabExamScene {
     }
 
     private void updateExam() {
-        if (selectedExam == null) return;
-        if (!validateInputs()) return;
-
+        if (selectedExam == null) {
+            showAlert(Alert.AlertType.WARNING, "No Exam Selected", "Please select an exam to update.");
+            return;
+        }
+        
+        System.out.println("Updating exam: " + selectedExam.getID());
+        
+        // Skip validation for update since we're just updating existing data
+        Patient patient = patientComboBox.getValue();
         String type = examTypeComboBox.getValue();
 
         Staff physician = unwrapStaffSelection(physicianComboBox.getValue());
         Staff staff = unwrapStaffSelection(staffComboBox.getValue());
 
+        if (patient == null) {
+            showAlert(Alert.AlertType.ERROR, "Patient Not Selected", "Please select a patient.");
+            return;
+        }
+
+        if (type == null) {
+            showAlert(Alert.AlertType.ERROR, "Missing Type", "Please select an exam type.");
+            return;
+        }
+
+        // Check if patient has changed - if so, update it
+        if (!selectedExam.getPatient().equals(patient)) {
+            selectedExam.setPatient(patient);
+        }
+
+        // Update basic fields
         selectedExam.setPhysician(physician);
         selectedExam.setStaff(staff);
         selectedExam.setType(type);
 
+        // Update status with proper transitions
         String newStatus = statusComboBox.getValue();
-        if (newStatus != null) {
+        if (newStatus != null && !newStatus.equals(selectedExam.getStatus())) {
             String oldStatus = selectedExam.getStatus();
             selectedExam.setStatus(newStatus);
 
+            // Handle status transitions
             if (!newStatus.equals(oldStatus)) {
                 if (newStatus.equals(LabExam.ORDERED)) {
                     hospital.orderLabExam(selectedExam);
                 } else if (newStatus.equals(LabExam.IN_PROGRESS) && staff != null) {
                     hospital.assignLabExam(selectedExam, staff);
                 } else if (newStatus.equals(LabExam.COMPLETED)) {
-                    hospital.completeLabExam(selectedExam);
+                    // Only allow completion if exam is in progress or ordered
+                    if (selectedExam.canBeCompleted()) {
+                        selectedExam.markCompleted(resultsField.getText(), remarksTextArea.getText());
+                        hospital.completeLabExam(selectedExam);
+                    } else {
+                        showAlert(Alert.AlertType.WARNING, "Cannot Complete", 
+                            "Exam must be in IN-PROGRESS or ORDERED status to be marked as completed.");
+                        return;
+                    }
+                } else if (newStatus.equals(LabExam.CANCELLED)) {
+                    selectedExam.cancelExam();
                 }
             }
         }
 
+        // Update results and remarks
         selectedExam.setResults(resultsField.getText());
         selectedExam.setRemarks(remarksTextArea.getText());
 
+        // Update date
         LocalDate pickedDate = dateField.getValue();
         if (pickedDate != null) {
             String original = selectedExam.getDate_Requested();
             String timePart = "";
             if (original != null && original.length() > 10) {
                 timePart = original.substring(10);
+            } else {
+                // If no time part exists, use current time
+                timePart = " " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm"));
             }
             selectedExam.setDate_Requested(pickedDate.toString() + timePart);
         }
 
+        // Refresh the table to show updated data
         refreshTable();
-        resetFormAndSelection();  // ADDED
-        showAlert(Alert.AlertType.INFORMATION, "Updated", "Lab exam updated.");
+        
+        // Show success message
+        showAlert(Alert.AlertType.INFORMATION, "Success", "Lab exam updated successfully: " + selectedExam.getID());
+        
+        // Keep the selection and disable update button again
+        updateButton.setDisable(true);
+        
+        System.out.println("Exam updated successfully: " + selectedExam.getID());
     }
 
     private void deleteExam() {
@@ -567,44 +746,13 @@ public class LabExamScene {
             selectedExam.cancelExam();
             hospital.getAllLabExams().remove(selectedExam);
             refreshTable();
-            resetFormAndSelection();  // ADDED
+            resetFormAndSelection();
             showAlert(Alert.AlertType.INFORMATION, "Deleted", "Lab exam deleted.");
         } catch (Exception e) {
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Error", "Failed to delete exam: " + e.getMessage());
         }
     }
-
-    /*
-    private void completeExam() {
-        if (selectedExam == null) return;
-
-        if (!selectedExam.hasStaffAssigned()) {
-            showAlert(Alert.AlertType.WARNING, "Cannot Complete", "Please assign staff before completing the exam.");
-            return;
-        }
-
-        if (resultsField.getText().trim().isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Missing Results", "Please enter test results before completing the exam.");
-            return;
-        }
-
-        try {
-            if (selectedExam.completeExam(resultsField.getText(), remarksTextArea.getText())) {
-                hospital.completeLabExam(selectedExam);
-                refreshTable();
-                examsTable.getSelectionModel().select(selectedExam);
-                fillFields(selectedExam);
-                showAlert(Alert.AlertType.INFORMATION, "Completed", "Lab exam marked as completed.");
-            } else {
-                showAlert(Alert.AlertType.ERROR, "Cannot Complete", "Exam cannot be completed in its current status.");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            showAlert(Alert.AlertType.ERROR, "Error", "Failed to complete exam: " + e.getMessage());
-        }
-    }
-    */
 
     private void searchExam() {
         String query = searchField.getText().trim().toLowerCase();
@@ -642,27 +790,7 @@ public class LabExamScene {
         examsTable.refresh();
     }
 
-    private void clearFields() {
-        examIdField.clear();
-
-        patientComboBox.getSelectionModel().clearSelection();
-        patientComboBox.setValue(null);
-
-        examTypeComboBox.getSelectionModel().clearSelection();
-        examTypeComboBox.setValue(null);
-
-        physicianComboBox.setValue(NONE_STAFF);
-        staffComboBox.setValue(NONE_STAFF);
-
-        statusComboBox.getSelectionModel().clearSelection();
-        statusComboBox.setValue(null);
-
-        resultsField.clear();
-        dateField.setValue(null);
-        remarksTextArea.clear();
-    }
-
-    // checks basic fields and ensures not BOTH physician and staff are "None"
+    // checks basic fields for adding a new exam
     private boolean validateInputs() {
         Patient patient = patientComboBox.getValue();
         String type = examTypeComboBox.getValue();

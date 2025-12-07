@@ -37,17 +37,21 @@
             <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
                <!-- Profile Image Container -->
                <VBox alignment="CENTER" spacing="5" prefWidth="100">
-                  <!-- Circular profile picture placeholder -->
-                  <Circle radius="35" fill="#ff6b6b">
-                     <opacity>0.8</opacity>
-                  </Circle>
-                  <Label text="Image 1" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+                  <!-- Replace with actual image -->
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person1.jpg" />
+                     </image>
+                  </ImageView>
                </VBox>
                
                <!-- Name and Description -->
                <VBox spacing="5" prefWidth="650">
                   <HBox spacing="10" alignment="CENTER_LEFT">
-                     <Label text="NAME 1" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                     <Label text="James Randy Acabado" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
                         <font>
                            <Font name="Arial" size="20.0" />
                         </font>
@@ -62,19 +66,20 @@
             
             <!-- Person 2 -->
             <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
-               <!-- Profile Image Container -->
                <VBox alignment="CENTER" spacing="5" prefWidth="100">
-                  <!-- Circular profile picture placeholder -->
-                  <Circle radius="35" fill="#4ecdc4">
-                     <opacity>0.8</opacity>
-                  </Circle>
-                  <Label text="Image 2" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person2.jpg" />
+                     </image>
+                  </ImageView>
                </VBox>
                
-               <!-- Name and Description -->
                <VBox spacing="5" prefWidth="650">
                   <HBox spacing="10" alignment="CENTER_LEFT">
-                     <Label text="NAME 2" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                     <Label text="Paul Dylan Cruz" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
                         <font>
                            <Font name="Arial" size="20.0" />
                         </font>
@@ -89,19 +94,20 @@
             
             <!-- Person 3 -->
             <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
-               <!-- Profile Image Container -->
                <VBox alignment="CENTER" spacing="5" prefWidth="100">
-                  <!-- Circular profile picture placeholder -->
-                  <Circle radius="35" fill="#ffe66d">
-                     <opacity>0.8</opacity>
-                  </Circle>
-                  <Label text="Image 3" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person3.jpg" />
+                     </image>
+                  </ImageView>
                </VBox>
                
-               <!-- Name and Description -->
                <VBox spacing="5" prefWidth="650">
                   <HBox spacing="10" alignment="CENTER_LEFT">
-                     <Label text="NAME 3" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                     <Label text="Jericho Russ Gabion" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
                         <font>
                            <Font name="Arial" size="20.0" />
                         </font>
@@ -116,19 +122,20 @@
             
             <!-- Person 4 -->
             <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
-               <!-- Profile Image Container -->
                <VBox alignment="CENTER" spacing="5" prefWidth="100">
-                  <!-- Circular profile picture placeholder -->
-                  <Circle radius="35" fill="#1a936f">
-                     <opacity>0.8</opacity>
-                  </Circle>
-                  <Label text="Image 4" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person4.jpg" />
+                     </image>
+                  </ImageView>
                </VBox>
                
-               <!-- Name and Description -->
                <VBox spacing="5" prefWidth="650">
                   <HBox spacing="10" alignment="CENTER_LEFT">
-                     <Label text="NAME 4" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                     <Label text="Mark Erwin Espino" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
                         <font>
                            <Font name="Arial" size="20.0" />
                         </font>
@@ -143,19 +150,20 @@
             
             <!-- Person 5 -->
             <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
-               <!-- Profile Image Container -->
                <VBox alignment="CENTER" spacing="5" prefWidth="100">
-                  <!-- Circular profile picture placeholder -->
-                  <Circle radius="35" fill="#9d4edd">
-                     <opacity>0.8</opacity>
-                  </Circle>
-                  <Label text="Image 5" style="-fx-text-fill: #88d3ce; -fx-font-size: 9;" />
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person5.jpg" />
+                     </image>
+                  </ImageView>
                </VBox>
                
-               <!-- Name and Description -->
                <VBox spacing="5" prefWidth="650">
                   <HBox spacing="10" alignment="CENTER_LEFT">
-                     <Label text="NAME 5" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
+                     <Label text="Fae Ramos" style="-fx-text-fill: #f7fff7; -fx-font-weight: bold;">
                         <font>
                            <Font name="Arial" size="20.0" />
                         </font>
@@ -171,7 +179,7 @@
          </VBox>
          
          <!-- Footer -->
-         <Label text="Thank you!" layoutX="350.0" layoutY="750.0" 
+         <Label text="Thank you for your contributions!" layoutX="350.0" layoutY="750.0" 
                 style="-fx-text-fill: #88d3ce; -fx-font-size: 16;">
             <font>
                <Font name="Arial" size="18.0" />

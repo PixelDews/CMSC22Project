@@ -105,6 +105,9 @@ public class MainScene {
             if (!contentPane.getChildren().contains(homeRoot)) {
                 contentPane.getChildren().add(homeRoot);
             }
+            
+            String css = getClass().getResource("/tabs.css").toExternalForm();
+            contentPane.getStylesheets().add(css);
 
             // start on Home
             showHome();

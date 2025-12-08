@@ -25,7 +25,7 @@
       </ImageView>
       <Button fx:id="aboutBtn" alignment="CENTER" layoutX="209.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleAbout" prefHeight="30.0" prefWidth="136.8" styleClass="h1" text="About the App" />
       <Button fx:id="creditsBtn" alignment="CENTER" layoutX="361.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleCredits" prefHeight="30.0" prefWidth="88.0" styleClass="h1" text="Credits" />
-      <Button fx:id="continueBtn" alignment="CENTER" layoutX="137.0" layoutY="435.0" mnemonicParsing="false" onAction="#handleContinue" prefHeight="40.0" prefWidth="205.0" styleClass="h2" text="Continue to App" />
-   	  <Label layoutX="42.0" layoutY="338.0" prefHeight="72.0" prefWidth="406.0" styleClass="h4" text="Welcome to Mylah Doctors: Hospital Laboratory Digital Logbook. Manage hospital logs easier, faster, and more accurate than ever before. Explore your dashboard to begin!" textAlignment="CENTER" wrapText="true" />
+      <Button fx:id="continueBtn" alignment="CENTER" layoutX="137.0" layoutY="456.0" mnemonicParsing="false" onAction="#handleContinue" prefHeight="40.0" prefWidth="205.0" styleClass="h2" text="Continue to App" />
+   	  <Label layoutX="52.0" layoutY="325.0" prefHeight="103.0" prefWidth="377.0" styleClass="h4" text="Welcome to Mylah Doctors: Hospital Laboratory Digital Logbook. Manage hospital logs easier, faster, and more accurate than ever before. Explore your dashboard to begin!" textAlignment="CENTER" wrapText="true" />
    </children>
 </AnchorPane>

@@ -14,8 +14,8 @@ import java.time.format.DateTimeFormatter;
 import ui.LogbookScene;
 
 public class Hospital implements Serializable {
-    public static String USERNAME_LOGIN="a";
-    public static String PASSWORD_LOGIN="a";
+    public static String USERNAME_LOGIN="group5";
+    public static String PASSWORD_LOGIN="msmylah!";
 
 	private String name;
     private ArrayList<Staff> staffList;

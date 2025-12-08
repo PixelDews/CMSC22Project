@@ -17,6 +17,7 @@ import hospital.LogBook;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -171,7 +172,15 @@ public class LogbookScene {
     
     private void refreshTableView() {
         if (hospital == null) return;
-        logTable.setItems(hospital.getLogBook().getLogs());
+
+        ObservableList<Log> logs = hospital.getLogBook().getLogs();
+
+        SortedList<Log> sorted = new SortedList<>(logs,
+                (a, b) -> b.getTimestamp().compareTo(a.getTimestamp())
+        );
+        
+        logTable.setItems(sorted);
+        
         logTable.refresh();       //  refresh to reflect changes
         refreshComboBox();
     }
@@ -403,7 +412,7 @@ public class LogbookScene {
 	// setters and getters
     public void setLogBook(LogBook logBook) {
         this.logBook = logBook;
-        logTable.setItems(logBook.getLogs());  // bind once
+        refreshTableView();   
     }
 
 	

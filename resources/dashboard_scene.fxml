@@ -15,103 +15,132 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.DashboardScene">
-   <top>
-      <HBox alignment="CENTER" prefHeight="214.0" prefWidth="890.0" spacing="15.0" BorderPane.alignment="CENTER">
-         <children>
-            <StackPane layoutX="216.0" layoutY="10.0" prefHeight="180.0" prefWidth="180.0">
-               <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6e6e6e" height="180.0" stroke="#ffffff00" strokeType="INSIDE" width="180.0" />
-                  <AnchorPane prefHeight="150.0" prefWidth="150.0">
-                     <children>
-                        <ImageView fitHeight="36.0" fitWidth="33.0" layoutX="71.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/staff_icon.png" />
-                           </image>
-                        </ImageView>
-                        <Text layoutX="45.0" layoutY="168.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Staff" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
-                        <Text fx:id="staff_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
-                           <font>
-                              <Font size="48.0" />
-                           </font>
-                        </Text>
-                     </children>
-                  </AnchorPane>
-               </children>
-            </StackPane>
-            <StackPane layoutX="365.0" layoutY="15.0" prefHeight="180.0" prefWidth="180.0">
-               <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6e6e6e" height="180.0" stroke="#ffffff00" strokeType="INSIDE" width="180.0" />
-                  <AnchorPane prefHeight="150.0" prefWidth="150.0">
-                     <children>
-                        <ImageView fitHeight="36.0" fitWidth="33.0" layoutX="71.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/patient_icon.png" />
-                           </image>
-                        </ImageView>
-                        <Text layoutX="45.0" layoutY="168.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Patients" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
-                        <Text fx:id="patient_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
-                           <font>
-                              <Font size="48.0" />
-                           </font>
-                        </Text>
-                     </children>
-                  </AnchorPane>
-               </children>
-            </StackPane>
-            <StackPane layoutX="463.0" layoutY="15.0" prefHeight="180.0" prefWidth="180.0">
-               <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#6e6e6e" height="180.0" stroke="#ffffff00" strokeType="INSIDE" width="180.0" />
-                  <AnchorPane prefHeight="150.0" prefWidth="150.0">
-                     <children>
-                        <ImageView fitHeight="36.0" fitWidth="33.0" layoutX="71.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/labs_icon.png" />
-                           </image>
-                        </ImageView>
-                        <Text layoutX="42.0" layoutY="159.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Lab Exams and Requests" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
-                        <Text fx:id="lab_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
-                           <font>
-                              <Font size="48.0" />
-                           </font>
-                        </Text>
-                     </children>
-                  </AnchorPane>
-               </children>
-            </StackPane>
-         </children>
-         <BorderPane.margin>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="10.0" />
-         </BorderPane.margin>
-         <padding>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-         </padding>
-      </HBox>
-   </top>
+<BorderPane id="dashboardRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@dashboard.css" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.DashboardScene">
    <center>
-      <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
-            <VBox layoutX="215.0" layoutY="10.0" prefHeight="404.0" prefWidth="389.0" spacing="5.0">
+            <HBox alignment="CENTER" prefHeight="214.0" prefWidth="900.0" spacing="15.0">
                <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Lab Exam Distribution" textAlignment="CENTER" wrappingWidth="438.1366710662842" />
-                  <PieChart fx:id="lab_pie" prefHeight="374.0" prefWidth="438.0" />
+                  <StackPane layoutX="216.0" layoutY="10.0" prefHeight="180.0" prefWidth="180.0">
+                     <children>
+                        <Rectangle id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#6e6e6e" height="180.0" stroke="#ffffff00" strokeType="INSIDE" width="180.0" />
+                        <AnchorPane prefHeight="150.0" prefWidth="150.0">
+                           <children>
+                              <ImageView fitHeight="36.0" fitWidth="33.0" layoutX="71.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@images/credits_icon-white.png" />
+                                 </image>
+                              </ImageView>
+                              <Text id="counter" layoutX="44.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Staff" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
+                              <Text id="boldCounter" fx:id="staff_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
+                                 <font>
+                                    <Font size="48.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </StackPane>
+                  <StackPane layoutX="365.0" layoutY="15.0" prefHeight="180.0" prefWidth="180.0">
+                     <children>
+                        <Rectangle id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#6e6e6e" height="180.0" stroke="#ffffff00" strokeType="INSIDE" width="180.0" />
+                        <AnchorPane prefHeight="150.0" prefWidth="150.0">
+                           <children>
+                              <ImageView fitHeight="36.0" fitWidth="33.0" layoutX="71.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@images/icon-white.png" />
+                                 </image>
+                              </ImageView>
+                              <Text id="counter" layoutX="45.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Patients" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
+                              <Text id="boldCounter" fx:id="patient_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
+                                 <font>
+                                    <Font size="48.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </StackPane>
+                  <StackPane layoutX="463.0" layoutY="15.0" prefHeight="180.0" prefWidth="180.0">
+                     <children>
+                        <Rectangle id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#6e6e6e" height="180.0" stroke="#ffffff00" strokeType="INSIDE" width="180.0" />
+                        <AnchorPane prefHeight="150.0" prefWidth="150.0">
+                           <children>
+                              <ImageView fitHeight="36.0" fitWidth="33.0" layoutX="71.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@images/labs_icon.png" />
+                                 </image>
+                              </ImageView>
+                              <Text id="counter" layoutX="42.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Lab Exams and Requests" textAlignment="CENTER" wrappingWidth="90.93671226501465" />
+                              <Text id="boldCounter" fx:id="lab_text" layoutX="42.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="67" textAlignment="CENTER" wrappingWidth="90.93671226501465">
+                                 <font>
+                                    <Font size="48.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </StackPane>
                </children>
-            </VBox>
-            <VBox prefHeight="184.0" prefWidth="565.0" spacing="5.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </HBox>
+            <HBox prefHeight="386.0" prefWidth="900.0" spacing="5.0">
                <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Latest Logs" textAlignment="CENTER" wrappingWidth="436.5367088317871" VBox.vgrow="ALWAYS" />
-                  <TableView fx:id="log_table" prefHeight="388.0" prefWidth="437.0">
-                    <columns>
-                      <TableColumn fx:id="timestampCol" prefWidth="119.99998319149017" text="Timestamp" />
-                      <TableColumn fx:id="messageCol" prefWidth="316.7999969482422" text="Message" />
-                    </columns>
-                  </TableView>
+                  <VBox layoutX="215.0" layoutY="10.0" prefHeight="404.0" prefWidth="389.0" spacing="5.0">
+                     <children>
+                        <Text id="header" strokeType="OUTSIDE" strokeWidth="0.0" text="Lab Exam Distribution" textAlignment="CENTER" wrappingWidth="438.1366710662842">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
+                        </Text>
+                        <PieChart id="lab_pie" fx:id="lab_pie" prefHeight="374.0" prefWidth="438.0" />
+                     </children>
+                     <HBox.margin>
+                        <Insets bottom="10.0" />
+                     </HBox.margin>
+                  </VBox>
+                  <VBox prefHeight="184.0" prefWidth="460.0" spacing="5.0">
+                     <children>
+                        <Text id="header" strokeType="OUTSIDE" strokeWidth="0.0" text="Latest Logs" textAlignment="CENTER" wrappingWidth="436.5367088317871" VBox.vgrow="ALWAYS">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
+                        </Text>
+                        <TableView fx:id="log_table" prefHeight="388.0" prefWidth="437.0">
+                          <columns>
+                            <TableColumn fx:id="timestampCol" prefWidth="119.99998319149017" text="Timestamp" />
+                            <TableColumn fx:id="messageCol" prefWidth="335.19996032714846" text="Message" />
+                          </columns>
+                        </TableView>
+                     </children>
+                     <HBox.margin>
+                        <Insets bottom="10.0" />
+                     </HBox.margin>
+                  </VBox>
                </children>
-            </VBox>
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+            </HBox>
          </children>
-         <BorderPane.margin>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </BorderPane.margin>
-      </HBox>
+      </VBox>
    </center>
+   <top>
+      <Text id="header" strokeType="OUTSIDE" strokeWidth="0.0" text="System Dashboard" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="15.0" top="10.0" />
+         </BorderPane.margin>
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Text>
+   </top>
 </BorderPane>

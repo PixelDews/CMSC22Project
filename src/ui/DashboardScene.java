@@ -9,6 +9,7 @@ import hospital.Log;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.TableColumn;
@@ -83,7 +84,6 @@ public class DashboardScene {
         if (hospital == null) return;
 
         Map<String, Integer> examCounts = countExamsByType();
-        
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
         
         int totalExams = examCounts.values().stream().mapToInt(Integer::intValue).sum();
@@ -105,7 +105,14 @@ public class DashboardScene {
     
     private void refreshTableView() {
         if (hospital == null) return;
-        log_table.setItems(hospital.getLogBook().getLogs());
+        
+        ObservableList<Log> logs = hospital.getLogBook().getLogs();
+
+        SortedList<Log> sorted = new SortedList<>(logs,
+                (a, b) -> b.getTimestamp().compareTo(a.getTimestamp())
+        );
+
+        log_table.setItems(sorted);
         log_table.refresh();       //  refresh to reflect changes
     }
     

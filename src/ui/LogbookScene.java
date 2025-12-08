@@ -223,6 +223,8 @@ public class LogbookScene {
         AlertSystem.showAlert(Alert.AlertType.INFORMATION, "Success", "Log appended successfully.");
 
         refreshTableView();  
+        refreshComboBox();  // ADDED
+        clearFields();  // ADDED
     }
     
     

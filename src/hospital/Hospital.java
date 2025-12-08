@@ -27,6 +27,8 @@ public class Hospital implements Serializable {
     private int nextStaffID = 0;
     private int nextPatientID = 0;
     private int nextLabExamID = 0;
+    // ADDED: track LabRequest IDs per Hospital
+    private int nextLabRequestID = 0;
     
     public Hospital(String name, LogBook logBook) {
         this.name = name;
@@ -129,6 +131,8 @@ public class Hospital implements Serializable {
 
     // Adds a new lab request to the system (Added by Dylan)
     public void addLabRequest(LabRequest request) {
+    	// ADDED: assign an ID in hospital instead of inside LabRequest
+        request.setRequestId("REQ-" + (++nextLabRequestID));
         labRequests.add(request);
         this.logBook.addToLogbook(Log.SYSTEM, "Lab Request", "Added lab request: " + request.getRequestId());
     }

@@ -176,6 +176,7 @@ public class LabRequestScene {
         staffComboBox.setValue(request.getAssignedStaff());
         statusComboBox.setValue(request.getStatus());
         notesTextArea.setText(request.getNotes());
+        requestIdField.setText(request.getRequestId());
         
         // Disable patient selection during update (as per requirements)
         patientComboBox.setDisable(true);
@@ -322,6 +323,9 @@ public class LabRequestScene {
 
         LabRequest newRequest = new LabRequest(patient, examType, staff, status, notes);
         hospital.addLabRequest(newRequest);
+        
+        // ADDED: show the generated ID in the field
+        requestIdField.setText(newRequest.getRequestId());
         
         refreshAllData();
         clearForm();

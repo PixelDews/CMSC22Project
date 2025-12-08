@@ -13,7 +13,8 @@ public class LabRequest implements Serializable {
     private String notes;
     private String dateRequested;
     
-    private static int numOfRequests = 0;
+    // REMOVED
+//    private static int numOfRequests = 0;
     
     // Status constants for lab requests
     public static final String NEW = "New";
@@ -22,7 +23,7 @@ public class LabRequest implements Serializable {
     
     // Constructor - creates new lab request
     public LabRequest(Patient patient, String examType, Staff assignedStaff, String status, String notes) {
-        this.requestId = "REQ-" + (++numOfRequests);
+    	  // CHANGED: ID will be assigned by Hospital.addLabRequest(...)
         this.patient = patient;
         this.examType = examType;
         this.assignedStaff = assignedStaff;
@@ -54,6 +55,7 @@ public class LabRequest implements Serializable {
     public void setAssignedStaff(Staff assignedStaff) { this.assignedStaff = assignedStaff; }
     public void setStatus(String status) { this.status = status; }
     public void setNotes(String notes) { this.notes = notes; }
+    public void setRequestId (String id) { this.requestId = id; }
     
     // Static method for UI dropdown - available statuses
     public static String[] getAvailableStatuses() {

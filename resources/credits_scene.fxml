@@ -53,14 +53,14 @@
                   <HBox spacing="10" alignment="CENTER_LEFT">
                      <Label text="James Randy Acabado" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
                         <font>
-                           <Font name="Arial" size="20.0" />
+                           <Font name="Arial" size="24.0" />
                         </font>
                      </Label>
                      <Rectangle width="180" height="2" fill="#F472B6" />
                   </HBox>
-                  <Label text="Description" 
+                  <Label text="Backend developer, Laboratory Exam Scene"
                          wrapText="true" prefWidth="650" prefHeight="40"
-                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 13;" />
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
                </VBox>
             </HBox>
             
@@ -81,14 +81,14 @@
                   <HBox spacing="10" alignment="CENTER_LEFT">
                      <Label text="Paul Dylan Cruz" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
                         <font>
-                           <Font name="Arial" size="20.0" />
+                           <Font name="Arial" size="24.0" />
                         </font>
                      </Label>
                      <Rectangle width="180" height="2" fill="#A78BFA" />
                   </HBox>
-                  <Label text="Description" 
+                  <Label text="Backend developer, Laboratory Request Scene" 
                          wrapText="true" prefWidth="650" prefHeight="40"
-                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 13;" />
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
                </VBox>
             </HBox>
             
@@ -109,14 +109,14 @@
                   <HBox spacing="10" alignment="CENTER_LEFT">
                      <Label text="Jericho Russ Gabion" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
                         <font>
-                           <Font name="Arial" size="20.0" />
+                           <Font name="Arial" size="24.0" />
                         </font>
                      </Label>
                      <Rectangle width="180" height="2" fill="#C084FC" />
                   </HBox>
-                  <Label text="Description" 
+                  <Label text="Backend developer, Staff Scene" 
                          wrapText="true" prefWidth="650" prefHeight="40"
-                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 13;" />
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
                </VBox>
             </HBox>
             
@@ -137,14 +137,14 @@
                   <HBox spacing="10" alignment="CENTER_LEFT">
                      <Label text="Mark Erwin Pesino" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
                         <font>
-                           <Font name="Arial" size="20.0" />
+                           <Font name="Arial" size="24.0" />
                         </font>
                      </Label>
                      <Rectangle width="180" height="2" fill="#E879F9" />
                   </HBox>
-                  <Label text="Description" 
+                  <Label text="Backend developer, Logbook Scene" 
                          wrapText="true" prefWidth="650" prefHeight="40"
-                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 13;" />
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
                </VBox>
             </HBox>
             
@@ -165,14 +165,14 @@
                   <HBox spacing="10" alignment="CENTER_LEFT">
                      <Label text="Fae Ramos" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
                         <font>
-                           <Font name="Arial" size="20.0" />
+                           <Font name="Arial" size="24.0" />
                         </font>
                      </Label>
                      <Rectangle width="180" height="2" fill="#8B5CF6" />
                   </HBox>
-                  <Label text="Description" 
+                  <Label text="Frontend Developer, Patient Scene" 
                          wrapText="true" prefWidth="650" prefHeight="40"
-                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 13;" />
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
                </VBox>
             </HBox>
             

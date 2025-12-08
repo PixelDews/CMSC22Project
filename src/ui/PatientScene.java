@@ -107,10 +107,10 @@ public class PatientScene {
         // pressing Enter in the name field will try to add a new patient
         nameField.setOnAction(e -> addPatient());
         
-        filterSexCombo.getItems().addAll("Male", "Female");
+        filterSexCombo.getItems().addAll(Patient.MALE, Patient.FEMALE);
         filterSexCombo.setOnAction(e -> searchPatient());
 
-        filterStatusCombo.getItems().addAll("No pending exams", "Pending Exams");
+        filterStatusCombo.getItems().addAll(Patient.HAS_PENDING, Patient.NO_PENDING);
         filterStatusCombo.setOnAction(e -> searchPatient());
 
         // reset button clears search field and reloads full table

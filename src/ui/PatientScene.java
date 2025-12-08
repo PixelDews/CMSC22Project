@@ -346,20 +346,13 @@ public class PatientScene {
         for (Patient p : fullList) {
 
             // TEXT FILTER: ONLY ID + NAME
-            boolean matchText =
-                    q.isEmpty() ||
-                    p.getID().toLowerCase().contains(q) ||
-                    p.getName().toLowerCase().contains(q);
+            boolean matchText = q.isEmpty() || p.getID().toLowerCase().contains(q) || p.getName().toLowerCase().contains(q);
 
             // SEX FILTER (from combo box)
-            boolean matchSex =
-                    sexFilter == null || sexFilter.isEmpty()
-                            || p.getSex().equalsIgnoreCase(sexFilter);
+            boolean matchSex = sexFilter == null || sexFilter.isEmpty() || p.getSex().equalsIgnoreCase(sexFilter);
 
             // STATUS FILTER (from combo box2)
-            boolean matchStatus =
-                    statusFilter == null || statusFilter.isEmpty()
-                            || p.getStatus().equalsIgnoreCase(statusFilter);
+            boolean matchStatus = statusFilter == null || statusFilter.isEmpty() || p.getStatus().equalsIgnoreCase(statusFilter);
 
             if (matchText && matchSex && matchStatus) {
                 filtered.add(p);

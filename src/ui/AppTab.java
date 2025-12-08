@@ -102,14 +102,10 @@ public class AppTab extends TabPane {
 	public LogbookScene getLogbookController() { return logbookController; }
 	public void setLogbookController(LogbookScene logbookController) { this.logbookController = logbookController; }
 
-
 	public LabRequestScene getLabRequestController() { return labRequestController; }
-
 	public void setLabRequestController(LabRequestScene labRequestController) { this.labRequestController = labRequestController; }
 
-
 	public LabExamScene getLabExamController() { return labExamController; }
-
 	public void setLabExamController(LabExamScene labExamController) { this.labExamController = labExamController; }
 	
 }

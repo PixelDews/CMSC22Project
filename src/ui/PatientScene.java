@@ -111,7 +111,6 @@ public class PatientScene {
         filterSexCombo.getItems().addAll(Patient.MALE, Patient.FEMALE);
         filterSexCombo.setOnAction(e -> searchPatient());
 
-        // UPDATED
         filterStatusCombo.getItems().addAll(Patient.HAS_PENDING, Patient.NO_PENDING);
         filterStatusCombo.setOnAction(e -> searchPatient());
 

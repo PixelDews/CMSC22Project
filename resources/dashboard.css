@@ -1,5 +1,5 @@
 .root {
-	-fx-font-family: "Tahoma";
+	-fx-font-family: "Poppins";
 }
 
 .label {
@@ -27,7 +27,7 @@
 
 #header{
 	-fx-font-weight: bold; 
-	-fx-fill: #34293D;
+	-fx-fill: #d51920;
 }
 
 #lab_pie .default-color0.chart-pie {

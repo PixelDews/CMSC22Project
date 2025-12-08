@@ -10,6 +10,23 @@
     -fx-text-fill: #34293D;
 }
 
+.t1 {
+	-fx-font-size: 24px;
+	-fx-font-weight: bold;
+    -fx-text-fill: #d51920;
+}
+
+.t2 {
+	-fx-font-size: 12px;
+	-fx-font-weight: bold;
+    -fx-text-fill: #d51920;
+}
+
+.t3 {
+	-fx-font-size: 12px;
+    -fx-text-fill: #34293D;
+}
+
 /* =========================================================
    BUTTONS
    ========================================================= */

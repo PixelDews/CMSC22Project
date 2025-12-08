@@ -134,7 +134,7 @@
       </VBox>
    </center>
    <top>
-      <Text id="header" strokeType="OUTSIDE" strokeWidth="0.0" text="System Dashboard" BorderPane.alignment="CENTER">
+      <Text id="header" strokeType="OUTSIDE" strokeWidth="0.0" text="SYSTEM DASHBOARD" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="15.0" top="10.0" />
          </BorderPane.margin>

@@ -170,21 +170,31 @@ public class LogbookScene {
     }
 
     
+    
     private void refreshTableView() {
         if (hospital == null) return;
-
+        
         ObservableList<Log> logs = hospital.getLogBook().getLogs();
 
-        SortedList<Log> sorted = new SortedList<>(logs,
-                (a, b) -> b.getTimestamp().compareTo(a.getTimestamp())
-        );
-        
+        SortedList<Log> sorted = new SortedList<>(logs); 
+        sorted.comparatorProperty().bind(logTable.comparatorProperty());
+
         logTable.setItems(sorted);
+
+        TableColumn<Log, ?> timestampColumn = (TableColumn<Log, ?>) logTable.getColumns().stream()
+            .filter(col -> col.getId().equals("timestampCol")) 
+            .findFirst()
+            .orElse(null);
+
+        if (timestampColumn != null) {
+            timestampColumn.setSortType(TableColumn.SortType.DESCENDING);
+
+            logTable.getSortOrder().clear();
+            logTable.getSortOrder().add(timestampColumn);
+            logTable.sort();
+        }
         
-        logTable.refresh();       //  refresh to reflect changes
-        refreshComboBox();
     }
-    
     
     private void getInputAddtoLog() {
     	

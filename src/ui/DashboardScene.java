@@ -84,6 +84,7 @@ public class DashboardScene {
         if (hospital == null) return;
 
         Map<String, Integer> examCounts = countExamsByType();
+        
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
         
         int totalExams = examCounts.values().stream().mapToInt(Integer::intValue).sum();
@@ -108,14 +109,25 @@ public class DashboardScene {
         
         ObservableList<Log> logs = hospital.getLogBook().getLogs();
 
-        SortedList<Log> sorted = new SortedList<>(logs,
-                (a, b) -> b.getTimestamp().compareTo(a.getTimestamp())
-        );
+        SortedList<Log> sorted = new SortedList<>(logs); 
+        sorted.comparatorProperty().bind(log_table.comparatorProperty());
 
         log_table.setItems(sorted);
-        log_table.refresh();       //  refresh to reflect changes
+
+        TableColumn<Log, ?> timestampColumn = (TableColumn<Log, ?>) log_table.getColumns().stream()
+            .filter(col -> col.getId().equals("timestampCol")) 
+            .findFirst()
+            .orElse(null);
+
+        if (timestampColumn != null) {
+            timestampColumn.setSortType(TableColumn.SortType.DESCENDING);
+
+            log_table.getSortOrder().clear();
+            log_table.getSortOrder().add(timestampColumn);
+            log_table.sort();
+        }
+        
     }
-    
 
 
 	public Hospital getHospital() {

@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.application.*;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.text.Font;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -24,6 +25,10 @@ public class MainApp extends Application {
 		
 		try
 		{	
+			Font.loadFont(getClass().getResourceAsStream("/fonts/Poppins-Regular.ttf"), 14);
+			Font.loadFont(getClass().getResourceAsStream("/fonts/Poppins-Bold.ttf"), 14);
+			Font.loadFont(getClass().getResourceAsStream("/fonts/Poppins-BoldItalic.ttf"), 14);
+
 			AppTab appTab = new AppTab();
             LogBook logBook;
 

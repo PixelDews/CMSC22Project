@@ -57,6 +57,7 @@ public class AppTab extends TabPane {
 		    tabLogbook.setClosable(false);
 		    
 		    this.getTabs().addAll(tabStaff, tabPatient, tabLabExs, tabLabReqs, tabLogbook);
+		    this.getStylesheets().add(getClass().getResource("/application.css").toExternalForm());
 		    
 		    // ADDED: refresh combos whenever labexams tab is selected
 		    tabLabExs.setOnSelectionChanged(event -> {

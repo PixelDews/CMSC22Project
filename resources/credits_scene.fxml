@@ -135,7 +135,7 @@
                
                <VBox spacing="5" prefWidth="650">
                   <HBox spacing="10" alignment="CENTER_LEFT">
-                     <Label text="Mark Erwin Espino" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
+                     <Label text="Mark Erwin Pesino" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
                         <font>
                            <Font name="Arial" size="20.0" />
                         </font>

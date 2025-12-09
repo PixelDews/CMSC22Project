@@ -2,6 +2,7 @@ package ui;
 
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -411,10 +412,11 @@ public class LogbookScene {
         }
         
         try {
-            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("EEE MMM dd HH:mm:ss zzz yyyy", Locale.ENGLISH);
-            ZonedDateTime zdt = ZonedDateTime.parse(ts, fmt);
-            return zdt.toLocalDate();
+            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH);
+            LocalDateTime ldt = LocalDateTime.parse(ts, fmt);
+            return ldt.toLocalDate();
         } catch (Exception ex) {
+        	System.out.println(ex);
             // if parsing fails, just skip date filtering for this log
             return null;
         }

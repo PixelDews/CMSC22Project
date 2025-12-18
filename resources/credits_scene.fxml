@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ScrollPane?>
+
+<ScrollPane fitToWidth="true" prefHeight="700.0" prefWidth="900.0" 
+            style="-fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1">
+   
+   <content>
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" 
+                 prefHeight="800.0" prefWidth="900.0" 
+                 style="-fx-background-color: #34293D;">
+         
+         <!-- Title Section - Centered at top -->
+         <VBox alignment="CENTER" layoutX="0" layoutY="20.0" spacing="10" prefWidth="900">
+            <Label text="CREDITS" style="-fx-text-fill: #E6D0FF;">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="48.0" />
+               </font>
+            </Label>
+            <Rectangle width="300" height="3" fill="#A78BFA" />
+         </VBox>
+         
+         <!-- Credits Container -->
+         <VBox layoutX="50.0" layoutY="120.0" spacing="20" prefWidth="800">
+            
+            <!-- Person 1 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <!-- Profile Image Container -->
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <!-- Replace with actual image -->
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person1.jpg" />
+                     </image>
+                  </ImageView>
+               </VBox>
+               
+               <!-- Name and Description -->
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="James Randy Acabado" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="24.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#F472B6" />
+                  </HBox>
+                  <Label text="Backend developer, Laboratory Exam Scene"
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 2 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person2.jpg" />
+                     </image>
+                  </ImageView>
+               </VBox>
+               
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="Paul Dylan Cruz" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="24.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#A78BFA" />
+                  </HBox>
+                  <Label text="Backend developer, Laboratory Request Scene" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 3 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person3.jpg" />
+                     </image>
+                  </ImageView>
+               </VBox>
+               
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="Jericho Russ Gabion" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="24.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#C084FC" />
+                  </HBox>
+                  <Label text="Backend developer, Staff Scene" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 4 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person4.jpg" />
+                     </image>
+                  </ImageView>
+               </VBox>
+               
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="Mark Erwin Pesino" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="24.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#E879F9" />
+                  </HBox>
+                  <Label text="Backend developer, Logbook Scene" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
+               </VBox>
+            </HBox>
+            
+            <!-- Person 5 -->
+            <HBox spacing="20" alignment="CENTER_LEFT" prefWidth="800">
+               <VBox alignment="CENTER" spacing="5" prefWidth="100">
+                  <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                     <clip>
+                        <Circle radius="35" centerX="35" centerY="35" />
+                     </clip>
+                     <image>
+                        <Image url="@person5.jpg" />
+                     </image>
+                  </ImageView>
+               </VBox>
+               
+               <VBox spacing="5" prefWidth="650">
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="Fae Ramos" style="-fx-text-fill: #F5EFFF; -fx-font-weight: bold;">
+                        <font>
+                           <Font name="Arial" size="24.0" />
+                        </font>
+                     </Label>
+                     <Rectangle width="180" height="2" fill="#8B5CF6" />
+                  </HBox>
+                  <Label text="Frontend Developer, Patient Scene" 
+                         wrapText="true" prefWidth="650" prefHeight="40"
+                         style="-fx-text-fill: #D9C7FF; -fx-font-style: italic; -fx-font-size: 15;" />
+               </VBox>
+            </HBox>
+            
+         </VBox>
+         
+         <!-- Footer -->
+         <Label text="Thank you for your contributions!" layoutX="350.0" layoutY="750.0" 
+                style="-fx-text-fill: #C084FC; -fx-font-size: 16;">
+            <font>
+               <Font name="Arial" size="18.0" />
+            </font>
+         </Label>
+         
+      </AnchorPane>
+   </content>
+</ScrollPane>

@@ -1,0 +1,81 @@
+.root {
+	-fx-font-family: "Poppins";
+}
+
+.label {
+	-fx-font-size: 12px;
+	-fx-text-fill: #34293D;
+}
+
+.text {
+	-fx-font-size: 12px;
+	-fx-text-fill: #34293D;
+}
+
+#rectangle {
+    -fx-fill: #EA484E;
+}
+
+#counter {
+	-fx-fill: white;
+}
+
+#boldCounter {
+	-fx-fill: white;
+    -fx-font-weight: bold; 
+}
+
+#header{
+	-fx-font-weight: bold; 
+	-fx-fill: #d51920;
+}
+
+#lab_pie .default-color0.chart-pie {
+    -fx-pie-color: #a31c21;
+}
+
+#lab_pie .default-color1.chart-pie {
+    -fx-pie-color: #ff9195; 
+}
+
+#lab_pie .default-color2.chart-pie {
+    -fx-pie-color: #d199ff; 
+}
+
+#lab_pie .default-color3.chart-pie {
+    -fx-pie-color: #ff2e36;
+}
+
+#lab_pie .default-color4.chart-pie {
+    -fx-pie-color: #b357ff; 
+}
+
+#lab_pie .default-color5.chart-pie {
+    -fx-pie-color: #6b22a8; 
+}
+
+
+#lab_pie .default-color6.chart-pie {
+    -fx-pie-color: #430873; 
+}
+
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header,
+.table-view .column-header-background {
+    -fx-background-color: #EA484E;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell {
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

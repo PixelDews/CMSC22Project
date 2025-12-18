@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="628.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/21.0.9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.MainScene">
+   <left>
+      <AnchorPane prefHeight="200.0" prefWidth="150.0" styleClass="root" stylesheets="@application.css" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fx:id="mainLogo" fitHeight="51.0" fitWidth="113.0" layoutX="24.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/logo.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="homeBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="113.0" mnemonicParsing="false" onAction="#showHome" prefHeight="45.0" prefWidth="150.0" styleClass="nav-button" text="Dashboard">
+               <graphic>
+                  <ImageView fx:id="homeIcon" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/home_icon-white.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <padding>
+                  <Insets left="20.0" />
+               </padding></Button>
+            <Button fx:id="managementBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="158.0" mnemonicParsing="false" onAction="#showManagement" prefHeight="45.0" prefWidth="150.0" styleClass="nav-button" text="Management">
+               <graphic>
+                  <ImageView fx:id="managementIcon" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/management_icon-white.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <padding>
+                  <Insets left="20.0" />
+               </padding></Button>
+            <Button fx:id="aboutBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="203.0" mnemonicParsing="false" onAction="#showAbout" prefHeight="45.0" prefWidth="150.0" styleClass="nav-button" text="About">
+               <graphic>
+                  <ImageView fx:id="aboutIcon" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/about_icon-white.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <padding>
+                  <Insets left="20.0" />
+               </padding></Button>
+            <Button fx:id="creditsBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="248.0" mnemonicParsing="false" onAction="#showCredits" prefHeight="45.0" prefWidth="150.0" styleClass="nav-button" text="Credits">
+               <graphic>
+                  <ImageView fx:id="creditsIcon" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/credits_icon-white.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <padding>
+                  <Insets left="20.0" />
+               </padding></Button>
+         </children>
+      </AnchorPane>
+   </left>
+   <right>
+      <StackPane fx:id="contentPane" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@application.css" BorderPane.alignment="BOTTOM_CENTER" />
+   </right>
+</BorderPane>

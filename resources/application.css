@@ -1,0 +1,145 @@
+.root {
+	-fx-background-color: #34293D;
+	-fx-font-family: "Poppins";
+}
+
+.label {
+	-fx-font-size: 12px;
+	-fx-text-fill: #34293D;
+}
+
+.h1 {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.h2 {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.h3 {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.h4 {
+    -fx-font-size: 12px;
+    -fx-text-fill: white;
+}
+
+.button {
+    -fx-background-color: #EA484E;
+    -fx-border-radius: 15px;
+    -fx-background-radius: 15px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #d51920;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-border-radius: 0px;
+    -fx-background-radius: 0px;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.nav-button:hover, .nav-button.active {
+    -fx-background-color: #EA484E;
+    -fx-text-fill: white;
+}
+
+.text-field,
+.password-field {
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-prompt-text-fill: derive(#34293D, 90%);
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+
+/* TAB PANE BACKGROUND → PINK */
+.tab-pane .tab-header-area {
+    -fx-background-color: #EA484E; /* pink bar */
+}
+
+/* REMOVE DEFAULT BORDER */
+.tab-pane .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* UNSELECTED TAB → PINK BACKGROUND */
+.tab-pane .tab {
+    -fx-background-color: #EA484E;
+    -fx-padding: 0 20;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* HOVER */
+.tab-pane .tab:hover {
+    -fx-background-color: #d63c42;
+}
+
+/* Remove the bottom border/underline of selected tab */
+.tab-pane .tab:selected {
+    -fx-background-color: #f4f4f4; /* same as content background */
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 0 20;
+    -fx-background-insets: 0 0 -1 0; /* pull the background down 1px to cover the line */
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #EA484E;  /* pink text */
+}
+
+/* Optional: remove focus outline which can sometimes look like a line */
+.tab-pane .tab:selected:focused {
+    -fx-border-color: transparent;
+}
+
+/* FIX 1: Remove blue outline + pink line */
+.tab:focused, .tab:selected:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* FIX 2: Force same height so no line shows */
+.tab-pane {
+    -fx-tab-min-height: 28px;
+    -fx-tab-max-height: 28px;
+}
+
+/* FIX 3: Ensure selected tab has no border of any kind */
+.tab-pane .tab:selected {
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+}
+
+/* Remove all focus effects for tabs */
+.tab, 
+.tab:selected, 
+.tab:focused, 
+.tab:selected:focused {
+    -fx-focus-color: transparent;       /* main focus ring */
+    -fx-faint-focus-color: transparent; /* subtle glow */
+}
